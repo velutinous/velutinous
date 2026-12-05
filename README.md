@@ -25,16 +25,19 @@
 - 🏁 Recent builds: **privateparty.cc** and the **Extreme BHP** track days & events site
 - 💬 Ask me about: web performance, static sites, Cloudflare, members-only areas
 
-### 🚀 Featured project
+### 🚀 Featured projects
 
-<a href="https://github.com/bossalone/pages-gate">
-  <img src="https://img.shields.io/badge/pages--gate-Password--protect%20a%20Cloudflare%20Pages%20site%20with%20one%20file-7F5AF0?style=for-the-badge&logo=cloudflare&logoColor=white" alt="pages-gate" />
-</a>
-<a href="https://github.com/bossalone/pages-gate/stargazers">
-  <img src="https://img.shields.io/github/stars/bossalone/pages-gate?style=for-the-badge&color=2CB67D&label=Stars" alt="pages-gate stars" />
-</a>
+<a href="https://github.com/bossalone/claude-web-skills"><img src="https://img.shields.io/badge/claude--web--skills-Claude%20Code%20skills%20for%20web%20developers-7F5AF0?style=for-the-badge&logo=anthropic&logoColor=white" alt="claude-web-skills" /></a>
+<a href="https://github.com/bossalone/claude-web-skills/stargazers"><img src="https://img.shields.io/github/stars/bossalone/claude-web-skills?style=for-the-badge&color=2CB67D&label=Stars" alt="claude-web-skills stars" /></a>
 
-🔐 A single middleware file that puts a clean password page in front of any Cloudflare Pages site. Zero dependencies, signed cookies, fully tested. If it's useful to you, a ⭐ is appreciated.
+⚡ Five Claude Code skills that review a website like a senior developer would: launch readiness, speed, accessibility, SEO and Cloudflare Pages config.
+
+<a href="https://github.com/bossalone/pages-gate"><img src="https://img.shields.io/badge/pages--gate-Password--protect%20a%20Cloudflare%20Pages%20site%20with%20one%20file-7F5AF0?style=for-the-badge&logo=cloudflare&logoColor=white" alt="pages-gate" /></a>
+<a href="https://github.com/bossalone/pages-gate/stargazers"><img src="https://img.shields.io/github/stars/bossalone/pages-gate?style=for-the-badge&color=2CB67D&label=Stars" alt="pages-gate stars" /></a>
+
+🔐 A single middleware file that puts a clean password page in front of any Cloudflare Pages site. Zero dependencies, signed cookies, fully tested.
+
+If either is useful to you, a ⭐ is appreciated.
 
 ### 🛠️ Tech I use
 
