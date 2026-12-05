@@ -27,6 +27,11 @@
 
 ### 🚀 Featured projects
 
+<a href="https://github.com/bossalone/claude-guard"><img src="https://img.shields.io/badge/claude--guard-A%20safety%20net%20for%20Claude%20Code-7F5AF0?style=for-the-badge&logo=anthropic&logoColor=white" alt="claude-guard" /></a>
+<a href="https://github.com/bossalone/claude-guard/stargazers"><img src="https://img.shields.io/github/stars/bossalone/claude-guard?style=for-the-badge&color=2CB67D&label=Stars" alt="claude-guard stars" /></a>
+
+🛡️ A one-file hook that stops Claude Code from running destructive commands, reading your secrets or writing API keys into your code.
+
 <a href="https://github.com/bossalone/claude-web-skills"><img src="https://img.shields.io/badge/claude--web--skills-Claude%20Code%20skills%20for%20web%20developers-7F5AF0?style=for-the-badge&logo=anthropic&logoColor=white" alt="claude-web-skills" /></a>
 <a href="https://github.com/bossalone/claude-web-skills/stargazers"><img src="https://img.shields.io/github/stars/bossalone/claude-web-skills?style=for-the-badge&color=2CB67D&label=Stars" alt="claude-web-skills stars" /></a>
 
@@ -37,7 +42,7 @@
 
 🔐 A single middleware file that puts a clean password page in front of any Cloudflare Pages site. Zero dependencies, signed cookies, fully tested.
 
-If either is useful to you, a ⭐ is appreciated.
+If any of these is useful to you, a ⭐ is appreciated.
 
 ### 🛠️ Tech I use
 
