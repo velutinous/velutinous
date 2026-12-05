@@ -10,6 +10,12 @@
   </a>
 </p>
 
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=bossalone&label=Profile%20views&color=7F5AF0&style=for-the-badge" alt="Profile views" />
+  <a href="https://github.com/bossalone?tab=followers"><img src="https://img.shields.io/github/followers/bossalone?label=Followers&style=for-the-badge&color=2CB67D" alt="Followers" /></a>
+  <a href="https://github.com/bossalone?tab=stars"><img src="https://img.shields.io/github/stars/bossalone?label=Stars&style=for-the-badge&color=7F5AF0" alt="Stars" /></a>
+</p>
+
 ---
 
 ### 🧑‍💻 About me
@@ -23,6 +29,31 @@
 
 <p align="left">
   <img src="https://skillicons.dev/icons?i=js,html,css,nodejs,cloudflare,git,github,vscode&theme=dark" alt="JavaScript, HTML, CSS, Node.js, Cloudflare, Git, GitHub, VS Code" />
+</p>
+
+### 📊 GitHub stats
+
+<p align="center">
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=bossalone&show_icons=true&count_private=true&include_all_commits=true&hide_border=true&bg_color=0D1117&title_color=7F5AF0&icon_color=2CB67D&text_color=C9D1D9&rank_icon=github" alt="GitHub stats" />
+  <img height="170" src="https://streak-stats.demolab.com?user=bossalone&hide_border=true&background=0D1117&ring=7F5AF0&fire=2CB67D&currStrkLabel=7F5AF0&sideLabels=C9D1D9&dates=8B949E&currStrkNum=FFFFFF&sideNums=FFFFFF&stroke=30363D" alt="Contribution streak" />
+</p>
+
+<p align="center">
+  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=bossalone&bg_color=0D1117&color=C9D1D9&line=7F5AF0&point=2CB67D&area=true&area_color=7F5AF0&hide_border=true&custom_title=Contribution%20activity" alt="Contribution activity graph" />
+</p>
+
+<p align="center">
+  <img src="https://github-profile-trophy.vercel.app/?username=bossalone&theme=darkhub&no-frame=true&no-bg=true&margin-w=6&column=7" alt="Trophies" />
+</p>
+
+### 🐍 Contribution snake
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bossalone/bossalone/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bossalone/bossalone/output/github-snake.svg" />
+    <img alt="Snake eating my contribution graph" src="https://raw.githubusercontent.com/bossalone/bossalone/output/github-snake-dark.svg" />
+  </picture>
 </p>
 
 ### 🔗 See my work
