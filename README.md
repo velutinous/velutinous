@@ -32,6 +32,10 @@
 
 I design and build production websites on **Cloudflare Pages**, including event sites and members-only areas such as **[privateparty.cc](https://privateparty.cc)** and the **Extreme BHP** track days and events site.
 
+### 📬 Get in touch
+
+For project enquiries, email **[bye@privateparty.cc](mailto:bye@privateparty.cc)**.
+
 ### 🛠️ Tech I use
 
 <p align="left">
