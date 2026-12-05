@@ -1,10 +1,6 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7F5AF0,100:2CB67D&height=200&section=header&text=Hi,%20I'm%20Luca%20%F0%9F%91%8B&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=38" alt="Hi, I'm Luca" width="100%" />
-</p>
-
-<p align="center">
-  <a href="https://github.com/velutinous">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=7F5AF0&center=true&vCenter=true&width=720&lines=I+build+fast%2C+secure+websites;Open-source+tools+for+web+security;Safer+AI-assisted+development;Tested%2C+documented%2C+shipped" alt="I build fast, secure websites and open-source developer tools" />
+  <a href="https://github.com/velutinous/siterisk">
+    <img src="assets/hero.svg" alt="Hi, I'm Luca. I build fast, secure websites and tools that keep teams safe." width="100%" />
   </a>
 </p>
 
@@ -52,8 +48,4 @@ I design and build production websites on **Cloudflare Pages**, including event 
 
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=velutinous&hide_border=true&background=0D1117&ring=7F5AF0&fire=2CB67D&currStrkLabel=7F5AF0&sideLabels=C9D1D9&dates=8B949E&currStrkNum=FFFFFF&sideNums=FFFFFF&stroke=30363D" alt="Contribution streak" />
-</p>
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2CB67D,100:7F5AF0&height=100&section=footer" width="100%" alt="" />
 </p>
