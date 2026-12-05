@@ -25,6 +25,14 @@
 | ⚡ **[claude-web-skills](https://github.com/velutinous/claude-web-skills)** | Launch, speed, accessibility and SEO reviews are slow and easy to skip. | Five one-command reviews that give a consistent, evidence-based report on any website. |
 | 🔐 **[pages-gate](https://github.com/velutinous/pages-gate)** | Putting a password on a staging or client preview site usually means heavy setup. | One file, no dependencies, signed sessions. Live in under a minute. |
 
+### 🧩 How these fit together
+
+They are three strands of one goal: ship small, dependable web software and keep it healthy in production.
+
+- **Launch and run a site safely** — [siterisk](https://github.com/velutinous/siterisk) scans it for exposed mistakes, [shipcheck](https://github.com/velutinous/shipcheck) gives a pre-launch go/no-go, [statuslight](https://github.com/velutinous/statuslight) watches it once it's live, and [pages-gate](https://github.com/velutinous/pages-gate) and [litesearch](https://github.com/velutinous/litesearch) add a password wall and in-browser search to the static sites I build.
+- **Work well with AI tooling** — [claude-guard](https://github.com/velutinous/claude-guard) keeps an AI assistant from running destructive commands, [sitecheck-mcp](https://github.com/velutinous/sitecheck-mcp) hands it those scanners safely, and [ownproof](https://github.com/velutinous/ownproof) is a safe lab for learning the attacks these defend against.
+- **Understand the fundamentals** — [gradlab](https://github.com/velutinous/gradlab) builds a neural-network engine from scratch, so the AI work rests on how the maths actually works, not on a framework.
+
 ### ✅ How I work
 
 - **Tested.** Every project ships with automated tests that run on each change.
