@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/velutinous/siterisk">
+  <a href="https://velutinous.github.io/siterisk/">
     <img src="assets/hero.svg" alt="Hi, I'm Luca. I build fast, secure websites and tools that keep teams safe." width="100%" />
   </a>
 </p>
@@ -14,7 +14,7 @@
 
 | Project | The problem it solves | Highlights |
 |---|---|---|
-| 🔎 **[siterisk](https://github.com/velutinous/siterisk)** | Teams rarely know how exposed their website is until something goes wrong. | Scans any site in seconds and returns an A to F grade with a plain-English fix for every finding. Runs in CI to block risky releases. |
+| 🔎 **[siterisk](https://github.com/velutinous/siterisk)** | Teams rarely know how exposed their website is until something goes wrong. | Scans any site in seconds and returns an A to F grade with a plain-English fix for every finding. Runs in CI to block risky releases. **[See the live demo](https://velutinous.github.io/siterisk/)**. |
 | 🛡️ **[claude-guard](https://github.com/velutinous/claude-guard)** | AI coding assistants run real commands and can delete work or leak credentials. | A one-file safety net that blocks destructive commands and secret leaks before they happen. Over 100 tested cases. |
 | ⚡ **[claude-web-skills](https://github.com/velutinous/claude-web-skills)** | Launch, speed, accessibility and SEO reviews are slow and easy to skip. | Five one-command reviews that give a consistent, evidence-based report on any website. |
 | 🔐 **[pages-gate](https://github.com/velutinous/pages-gate)** | Putting a password on a staging or client preview site usually means heavy setup. | One file, no dependencies, signed sessions. Live in under a minute. |
