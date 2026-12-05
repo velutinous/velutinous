@@ -25,6 +25,17 @@
 - 🏁 Recent builds: **privateparty.cc** and the **Extreme BHP** track days & events site
 - 💬 Ask me about: web performance, static sites, Cloudflare, members-only areas
 
+### 🚀 Featured project
+
+<a href="https://github.com/bossalone/pages-gate">
+  <img src="https://img.shields.io/badge/pages--gate-Password--protect%20a%20Cloudflare%20Pages%20site%20with%20one%20file-7F5AF0?style=for-the-badge&logo=cloudflare&logoColor=white" alt="pages-gate" />
+</a>
+<a href="https://github.com/bossalone/pages-gate/stargazers">
+  <img src="https://img.shields.io/github/stars/bossalone/pages-gate?style=for-the-badge&color=2CB67D&label=Stars" alt="pages-gate stars" />
+</a>
+
+🔐 A single middleware file that puts a clean password page in front of any Cloudflare Pages site. Zero dependencies, signed cookies, fully tested. If it's useful to you, a ⭐ is appreciated.
+
 ### 🛠️ Tech I use
 
 <p align="left">
@@ -34,16 +45,20 @@
 ### 📊 GitHub stats
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=bossalone&show_icons=true&count_private=true&include_all_commits=true&hide_border=true&bg_color=0D1117&title_color=7F5AF0&icon_color=2CB67D&text_color=C9D1D9&rank_icon=github" alt="GitHub stats" />
-  <img height="170" src="https://streak-stats.demolab.com?user=bossalone&hide_border=true&background=0D1117&ring=7F5AF0&fire=2CB67D&currStrkLabel=7F5AF0&sideLabels=C9D1D9&dates=8B949E&currStrkNum=FFFFFF&sideNums=FFFFFF&stroke=30363D" alt="Contribution streak" />
+  <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=bossalone&theme=tokyonight" alt="Profile details and contribution activity" />
 </p>
 
 <p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=bossalone&bg_color=0D1117&color=C9D1D9&line=7F5AF0&point=2CB67D&area=true&area_color=7F5AF0&hide_border=true&custom_title=Contribution%20activity" alt="Contribution activity graph" />
+  <img height="180" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=bossalone&theme=tokyonight" alt="GitHub stats" />
+  <img height="180" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=bossalone&theme=tokyonight" alt="Top languages" />
 </p>
 
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=bossalone&theme=darkhub&no-frame=true&no-bg=true&margin-w=6&column=7" alt="Trophies" />
+  <img src="https://streak-stats.demolab.com?user=bossalone&hide_border=true&background=0D1117&ring=7F5AF0&fire=2CB67D&currStrkLabel=7F5AF0&sideLabels=C9D1D9&dates=8B949E&currStrkNum=FFFFFF&sideNums=FFFFFF&stroke=30363D" alt="Contribution streak" />
+</p>
+
+<p align="center">
+  <img src="https://github-trophies.vercel.app/?username=bossalone&theme=darkhub&no-frame=true&no-bg=true&margin-w=6&column=6" alt="Trophies" />
 </p>
 
 ### 🐍 Contribution snake
