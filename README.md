@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/metrics.svg" alt="At a glance: 22 public projects, 17 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
+  <img src="assets/metrics.svg" alt="At a glance: 23 public projects, 18 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
 </p>
 
 <p align="center">
@@ -48,6 +48,10 @@
     <td width="50%"><a href="https://velutinous.github.io/miniraft/demo/"><img src="assets/cards/miniraft.png" alt="miniraft — the Raft consensus algorithm from scratch; elect a leader, replicate a log, survive a network partition" /></a></td>
   </tr>
 </table>
+
+<p align="center">
+  <a href="https://velutinous.github.io/cidrlab/demo/"><img src="assets/cards/cidrlab.png" alt="cidrlab — an IPv4/IPv6 subnet and VLSM planner from scratch; carve an address block into named subnets and see the allocation as a map" width="98%" /></a>
+</p>
 
 ## 🚀 Ship and run websites
 
