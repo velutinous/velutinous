@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/metrics.svg" alt="At a glance: 19 public projects, 14 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
+  <img src="assets/metrics.svg" alt="At a glance: 20 public projects, 15 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
 </p>
 
 <p align="center">
@@ -37,6 +37,10 @@
     <td width="50%"><a href="https://velutinous.github.io/minidns/demo/"><img src="assets/cards/minidns.png" alt="minidns — a DNS resolver built from the raw bytes up; watch a packet decode live" /></a></td>
   </tr>
 </table>
+
+<p align="center">
+  <a href="https://velutinous.github.io/regexlab/demo/"><img src="assets/cards/regexlab.png" alt="regexlab — a regex engine built from scratch; watch a pattern run as a linear-time NFA with no backtracking" width="98%" /></a>
+</p>
 
 ## 🚀 Ship and run websites
 
