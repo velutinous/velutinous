@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 62" width="1200" height="62" role="img" aria-label="Context line: MCP servers. 5 stations.">
+  <style>.sans{font-family:-apple-system,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;}.mono{font-family:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Liberation Mono",monospace;}</style>
+  <rect x="0" y="0" width="151" height="27" rx="5" fill="#7B5BEA"/>
+  <text class="sans" x="75.5" y="19" font-size="15" font-weight="800" letter-spacing="1.6" text-anchor="middle" fill="#FFFFFF">CONTEXT LINE</text>
+  <text class="sans" x="165" y="19" font-size="16" fill="#5A6170">MCP servers</text>
+  <text class="mono" x="1200" y="19" font-size="13" text-anchor="end" fill="#5A6170">05 stations</text>
+  <path d="M14 46H1186" stroke="#7B5BEA" stroke-width="8"/>
+  <path d="M14 35v22M1186 35v22" stroke="#7B5BEA" stroke-width="8"/>
+  <path d="M131.2 43v-10" stroke="#7B5BEA" stroke-width="5.5"/>
+  <path d="M365.6 43v-10" stroke="#7B5BEA" stroke-width="5.5"/>
+  <path d="M600 43v-10" stroke="#7B5BEA" stroke-width="5.5"/>
+  <circle cx="834.4" cy="46" r="8" fill="#ffffff" stroke="#15171C" stroke-width="2.8"/>
+  <circle cx="1068.8" cy="46" r="8" fill="#ffffff" stroke="#15171C" stroke-width="2.8"/>
+</svg>

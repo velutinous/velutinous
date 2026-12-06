@@ -1,0 +1,414 @@
+{
+  "lines": [
+    {
+      "id": "wire",
+      "name": "Wire",
+      "sub": "protocols, from the raw bytes up",
+      "stations": [
+        "minidns",
+        "miniws",
+        "miniresp",
+        "minilb",
+        "certwatch",
+        "cidrlab"
+      ]
+    },
+    {
+      "id": "engine",
+      "name": "Engine",
+      "sub": "engines and algorithms, from scratch",
+      "stations": [
+        "gradlab",
+        "quill",
+        "regexlab",
+        "difflab",
+        "miniraft",
+        "litesearch"
+      ]
+    },
+    {
+      "id": "ship",
+      "name": "Ship",
+      "sub": "launch and run websites",
+      "stations": [
+        "richdata",
+        "addtocal",
+        "litesearch",
+        "cfpages-lint",
+        "statuslight",
+        "certwatch",
+        "shipcheck",
+        "pages-gate",
+        "siterisk",
+        "sitecheck-mcp"
+      ]
+    },
+    {
+      "id": "guard",
+      "name": "Guard",
+      "sub": "security",
+      "stations": [
+        "ownproof",
+        "pages-gate",
+        "siterisk",
+        "claude-guard",
+        "secretsentry"
+      ]
+    },
+    {
+      "id": "context",
+      "name": "Context",
+      "sub": "MCP servers",
+      "stations": [
+        "datapeek",
+        "findmcp",
+        "recall",
+        "sitecheck-mcp",
+        "repomap"
+      ]
+    },
+    {
+      "id": "toolkit",
+      "name": "Toolkit",
+      "sub": "Claude Code plugins, skills and hooks",
+      "stations": [
+        "claude-web-skills",
+        "autoformat",
+        "testwatch",
+        "commitcraft",
+        "changelogger",
+        "envcheck",
+        "licensecheck",
+        "mdlink",
+        "secretsentry",
+        "claude-guard",
+        "repomap"
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "addtocal",
+      "lines": [
+        "ship"
+      ],
+      "grid": "A2",
+      "tag": "RFC 5545",
+      "demo": true
+    },
+    {
+      "id": "autoformat",
+      "lines": [
+        "toolkit"
+      ],
+      "grid": "B4",
+      "tag": "PostToolUse",
+      "demo": false
+    },
+    {
+      "id": "certwatch",
+      "lines": [
+        "wire",
+        "ship"
+      ],
+      "grid": "C3",
+      "tag": "X.509 · DER",
+      "demo": true
+    },
+    {
+      "id": "cfpages-lint",
+      "lines": [
+        "ship"
+      ],
+      "grid": "B3",
+      "tag": "_headers",
+      "demo": true
+    },
+    {
+      "id": "changelogger",
+      "lines": [
+        "toolkit"
+      ],
+      "grid": "C4",
+      "tag": "skill",
+      "demo": false
+    },
+    {
+      "id": "cidrlab",
+      "lines": [
+        "wire"
+      ],
+      "grid": "C3",
+      "tag": "VLSM",
+      "demo": true
+    },
+    {
+      "id": "claude-guard",
+      "lines": [
+        "guard",
+        "toolkit"
+      ],
+      "grid": "E4",
+      "tag": "PreToolUse",
+      "demo": false
+    },
+    {
+      "id": "claude-web-skills",
+      "lines": [
+        "toolkit"
+      ],
+      "grid": "A4",
+      "tag": "5 skills",
+      "demo": false
+    },
+    {
+      "id": "commitcraft",
+      "lines": [
+        "toolkit"
+      ],
+      "grid": "C4",
+      "tag": "skill",
+      "demo": false
+    },
+    {
+      "id": "datapeek",
+      "lines": [
+        "context"
+      ],
+      "grid": "E1",
+      "tag": "SQL SELECT",
+      "demo": true
+    },
+    {
+      "id": "difflab",
+      "lines": [
+        "engine"
+      ],
+      "grid": "B2",
+      "tag": "Myers O(ND)",
+      "demo": true
+    },
+    {
+      "id": "envcheck",
+      "lines": [
+        "toolkit"
+      ],
+      "grid": "C4",
+      "tag": "skill",
+      "demo": false
+    },
+    {
+      "id": "findmcp",
+      "lines": [
+        "context"
+      ],
+      "grid": "E1",
+      "tag": "BM25 search",
+      "demo": true
+    },
+    {
+      "id": "gradlab",
+      "lines": [
+        "engine"
+      ],
+      "grid": "A1",
+      "tag": "autodiff",
+      "demo": true
+    },
+    {
+      "id": "licensecheck",
+      "lines": [
+        "toolkit"
+      ],
+      "grid": "D4",
+      "tag": "SPDX",
+      "demo": false
+    },
+    {
+      "id": "litesearch",
+      "lines": [
+        "engine",
+        "ship"
+      ],
+      "grid": "B3",
+      "tag": "BM25",
+      "demo": true
+    },
+    {
+      "id": "mdlink",
+      "lines": [
+        "toolkit"
+      ],
+      "grid": "D4",
+      "tag": "anchors",
+      "demo": false
+    },
+    {
+      "id": "minidns",
+      "lines": [
+        "wire"
+      ],
+      "grid": "B1",
+      "tag": "RFC 1035",
+      "demo": true
+    },
+    {
+      "id": "minilb",
+      "lines": [
+        "wire"
+      ],
+      "grid": "C2",
+      "tag": "health checks",
+      "demo": true
+    },
+    {
+      "id": "miniraft",
+      "lines": [
+        "engine"
+      ],
+      "grid": "B2",
+      "tag": "Raft",
+      "demo": true
+    },
+    {
+      "id": "miniresp",
+      "lines": [
+        "wire"
+      ],
+      "grid": "C2",
+      "tag": "RESP",
+      "demo": true
+    },
+    {
+      "id": "miniws",
+      "lines": [
+        "wire"
+      ],
+      "grid": "C1",
+      "tag": "RFC 6455",
+      "demo": true
+    },
+    {
+      "id": "ownproof",
+      "lines": [
+        "guard"
+      ],
+      "grid": "D1",
+      "tag": "proof-gated",
+      "demo": false
+    },
+    {
+      "id": "pages-gate",
+      "lines": [
+        "ship",
+        "guard"
+      ],
+      "grid": "D3",
+      "tag": "password gate",
+      "demo": false
+    },
+    {
+      "id": "quill",
+      "lines": [
+        "engine"
+      ],
+      "grid": "A1",
+      "tag": "bytecode VM",
+      "demo": true
+    },
+    {
+      "id": "recall",
+      "lines": [
+        "context"
+      ],
+      "grid": "F2",
+      "tag": "memory",
+      "demo": true
+    },
+    {
+      "id": "regexlab",
+      "lines": [
+        "engine"
+      ],
+      "grid": "B1",
+      "tag": "NFA · O(n)",
+      "demo": true
+    },
+    {
+      "id": "repomap",
+      "lines": [
+        "context",
+        "toolkit"
+      ],
+      "grid": "F4",
+      "tag": "symbols",
+      "demo": false
+    },
+    {
+      "id": "richdata",
+      "lines": [
+        "ship"
+      ],
+      "grid": "A2",
+      "tag": "JSON-LD",
+      "demo": true
+    },
+    {
+      "id": "secretsentry",
+      "lines": [
+        "guard",
+        "toolkit"
+      ],
+      "grid": "D4",
+      "tag": "PreToolUse",
+      "demo": false
+    },
+    {
+      "id": "shipcheck",
+      "lines": [
+        "ship"
+      ],
+      "grid": "D3",
+      "tag": "pre-launch",
+      "demo": true
+    },
+    {
+      "id": "sitecheck-mcp",
+      "lines": [
+        "ship",
+        "context"
+      ],
+      "grid": "F3",
+      "tag": "MCP · no SDK",
+      "demo": false
+    },
+    {
+      "id": "siterisk",
+      "lines": [
+        "ship",
+        "guard"
+      ],
+      "grid": "E3",
+      "tag": "A–F grade",
+      "demo": true
+    },
+    {
+      "id": "statuslight",
+      "lines": [
+        "ship"
+      ],
+      "grid": "C3",
+      "tag": "uptime",
+      "demo": true
+    },
+    {
+      "id": "testwatch",
+      "lines": [
+        "toolkit"
+      ],
+      "grid": "B4",
+      "tag": "PostToolUse",
+      "demo": false
+    }
+  ]
+}

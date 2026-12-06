@@ -1,270 +1,356 @@
-// Builds assets/hero.svg — a transit-map "network" banner for the profile.
-// Each line is a domain; each station is a real project; interchanges are
-// where domains meet. Signal pulses and trains ride the lines (CSS only,
-// with a reduced-motion fallback). Pure string generation, zero deps.
+// Builds the profile's network map: every public project as a station on a
+// transit diagram. Lines are domains; a station sits on two lines only when
+// the project really belongs to both (certwatch parses DER bytes AND is a
+// site-ops tool; sitecheck-mcp is an MCP server built on siterisk + shipcheck).
 //
-//   node scripts/build-network.mjs            # writes assets/hero.svg
+//   node scripts/build-network.mjs
 //
-// Geometry is octolinear (segments at 0/45/90°) like a real metro map;
-// corners are rounded by roundedPath(). Edit LINES below to retune.
+// Writes assets/network-dark.svg, assets/network-light.svg and
+// assets/network.json (station -> lines + grid reference, used for the index
+// table in the README). Pure string generation, zero dependencies.
+//
+// Coordinates below are in grid units (U px each); geometry is octolinear.
 
 import { writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const W = 1200;
-const H = 470;
+const W = 1200, H = 756;
+const U = 42, X0 = 20, Y0 = -40;
+const LW = 8;            // line width
+const D = LW;            // offset between two lines sharing track
+const MAP_TOP = 92, MAP_BOTTOM = 638;
+const px = (x) => X0 + x * U;
+const py = (y) => Y0 + y * U;
+const r1 = (n) => Math.round(n * 10) / 10;
 
-// ---- palette (cohesive with the rest of the profile) ----------------------
-const BG0 = "#0B0B14";
-const BG1 = "#0E1420";
-const INK = "#E9E9F2";
-const DIM = "#8B8BA3";
-const FAINT = "#5A5A72";
-
-// ---- the network ----------------------------------------------------------
-// Each line: color, name, count badge, the octolinear point path, and the
-// stations drawn on it. Station `o` = label offset direction.
+// ---- lines ------------------------------------------------------------------
+// pts: [x, y] in units, optional [x, y, dxPx, dyPx] for shared-track offsets.
 const LINES = [
-  {
-    id: "sys",
-    name: "Systems, from scratch",
-    color: "#FF8A5B",
-    count: 10,
-    pts: [[392, 356], [540, 356], [600, 296], [600, 206], [600, 150], [784, 150], [1066, 150]],
-    stations: [
-      { x: 392, y: 356, name: "quill", o: "b" },
-      { x: 540, y: 356, name: "gradlab", o: "b" },
-      { x: 784, y: 150, name: "miniraft", o: "a" },
-      { x: 1066, y: 150, name: "difflab", o: "r" },
-    ],
-  },
-  {
-    id: "ship",
-    name: "Ship & run websites",
-    color: "#2CE59B",
-    count: 9,
-    pts: [[340, 206], [600, 206], [1080, 206]],
-    stations: [
-      { x: 340, y: 206, name: "siterisk", o: "l" },
-      { x: 820, y: 206, name: "statuslight", o: "a" },
-      { x: 1080, y: 206, name: "certwatch", o: "r" },
-    ],
-  },
-  {
-    id: "ai",
-    name: "AI tooling (MCP)",
-    color: "#9B7BFF",
-    count: 7,
-    pts: [[392, 130], [548, 130], [646, 228], [646, 250], [710, 312], [988, 312]],
-    stations: [
-      { x: 392, y: 130, name: "datapeek", o: "a" },
-      { x: 548, y: 130, name: "findmcp", o: "a" },
-      { x: 988, y: 312, name: "recall", o: "r" },
-    ],
-  },
-  {
-    id: "cc",
-    name: "Claude Code toolkit",
-    color: "#4CC2FF",
-    count: 9,
-    pts: [[448, 330], [590, 330], [646, 274], [646, 250], [900, 250], [1000, 250]],
-    stations: [
-      { x: 448, y: 330, name: "secretsentry", o: "a" },
-      { x: 1000, y: 250, name: "repomap", o: "r" },
-    ],
-  },
+  { id: "wire", name: "Wire", sub: "protocols, from the raw bytes up",
+    pts: [[8.5, 4.5], [11.6, 4.5], [13, 5.9], [13, 11.9]], flag: "W" },
+  { id: "engine", name: "Engine", sub: "engines and algorithms, from scratch",
+    pts: [[2.2, 4.5], [4.9, 4.5], [6, 5.6], [6, 10]], flag: "W" },
+  { id: "ship", name: "Ship", sub: "launch and run websites",
+    pts: [[2.4, 8], [4.4, 10], [24, 10]], flag: "W" },
+  { id: "guard", name: "Guard", sub: "security",
+    pts: [[17.5, 6.1], [17.5, 10, 0, D], [19.75, 10, 0, D], [19.75, 13.7, 0, -D], [17.5, 13.7, 0, -D]],
+    flag: "N", radius: 9 },
+  { id: "context", name: "Context", sub: "MCP servers",
+    pts: [[19.5, 4.5], [22.7, 4.5], [24, 5.8], [24, 13.7]], flag: "W" },
+  { id: "toolkit", name: "Toolkit", sub: "Claude Code plugins, skills and hooks",
+    pts: [[2.6, 14.6], [8.1, 14.6], [9, 13.7], [24, 13.7]], flag: "W" },
 ];
 
-// Interchanges — where lines meet. Drawn on top as double-ring stations.
-const INTERCHANGES = [
-  { x: 600, y: 206, name: "" }, // sys × ship
-  { x: 646, y: 250, name: "velutinous", hub: true }, // ai × cc
-];
+// ---- stations ---------------------------------------------------------------
+// [id, x, y, labelPos, tag, liveDemo, lines, opts]
+// opts.cap: "v" = interchange capsule spanning two parallel tracks; dy = centre shift (px)
+const STATIONS = [
+  // Engine
+  ["gradlab", 2.2, 4.5, "N", "autodiff", 1, ["engine"]],
+  ["quill", 4.2, 4.5, "N", "bytecode VM", 1, ["engine"]],
+  ["regexlab", 6, 6.3, "E", "NFA · O(n)", 1, ["engine"]],
+  ["difflab", 6, 7.5, "E", "Myers O(ND)", 1, ["engine"]],
+  ["miniraft", 6, 8.7, "E", "Raft", 1, ["engine"]],
+  ["litesearch", 6, 10, "SW", "BM25", 1, ["engine", "ship"]],
+  // Wire
+  ["minidns", 8.5, 4.5, "N", "RFC 1035", 1, ["wire"]],
+  ["miniws", 10.6, 4.5, "N", "RFC 6455", 1, ["wire"]],
+  ["miniresp", 13, 6.7, "E", "RESP", 1, ["wire"]],
+  ["minilb", 13, 8.3, "E", "health checks", 1, ["wire"]],
+  ["certwatch", 13, 10, "SE", "X.509 · DER", 1, ["wire", "ship"]],
+  ["cidrlab", 13, 11.9, "E", "VLSM", 1, ["wire"]],
+  // Ship
+  ["richdata", 2.4, 8, "N", "JSON-LD", 1, ["ship"]],
+  ["addtocal", 3.4, 9, "SW", "RFC 5545", 1, ["ship"]],
+  ["cfpages-lint", 8.8, 10, "S", "_headers", 1, ["ship"]],
+  ["statuslight", 10.9, 10, "N", "uptime", 1, ["ship"]],
+  ["shipcheck", 15.25, 10, "N", "pre-launch", 1, ["ship"]],
+  ["pages-gate", 17.5, 10, "S", "password gate", 0, ["ship", "guard"], { cap: "v", dy: D / 2 }],
+  ["siterisk", 19.75, 10, "N", "A–F grade", 1, ["ship", "guard"], { cap: "v", dy: D / 2 }],
+  ["sitecheck-mcp", 24, 10, "SW", "MCP · no SDK", 0, ["ship", "context"]],
+  // Guard
+  ["ownproof", 17.5, 6.1, "E", "proof-gated", 0, ["guard"]],
+  ["claude-guard", 19.75, 13.7, "SE", "PreToolUse", 0, ["guard", "toolkit"], { cap: "v", dy: -D / 2 }],
+  ["secretsentry", 17.5, 13.7, "S", "PreToolUse", 0, ["guard", "toolkit"], { cap: "v", dy: -D / 2 }],
+  // Context
+  ["datapeek", 19.5, 4.5, "N", "SQL SELECT", 1, ["context"]],
+  ["findmcp", 21.6, 4.5, "N", "BM25 search", 1, ["context"]],
+  ["recall", 24, 7.6, "E", "memory", 1, ["context"]],
+  ["repomap", 24, 13.7, "E", "symbols", 0, ["context", "toolkit"]],
+  // Toolkit
+  ["claude-web-skills", 2.6, 14.6, "S", "5 skills", 0, ["toolkit"]],
+  ["autoformat", 4.6, 14.6, "N", "PostToolUse", 0, ["toolkit"]],
+  ["testwatch", 6.5, 14.6, "S", "PostToolUse", 0, ["toolkit"]],
+  ["commitcraft", 9.5, 13.7, "N", "skill", 0, ["toolkit"]],
+  ["changelogger", 11.2, 13.7, "S", "skill", 0, ["toolkit"]],
+  ["envcheck", 12.9, 13.7, "N", "skill", 0, ["toolkit"]],
+  ["licensecheck", 14.5, 13.7, "S", "SPDX", 0, ["toolkit"]],
+  ["mdlink", 16, 13.7, "N", "anchors", 0, ["toolkit"]],
+].map(([id, x, y, pos, tag, demo, lines, opts]) => ({ id, x, y, pos, tag, demo: !!demo, lines, ...(opts || {}) }));
 
-// ---- geometry helpers -----------------------------------------------------
+// ---- themes -----------------------------------------------------------------
+const THEMES = {
+  dark: {
+    bg: "#0A0D13", ink: "#EEF1F6", dim: "#98A2B3", faint: "#525B6B",
+    grid: "#FFFFFF", gridOp: 0.045, border: "#FFFFFF", borderOp: 0.1,
+    ringStroke: "#FFFFFF", ringFill: "#0A0D13", train: "#FFFFFF", flagInk: "#0A0D13",
+    lines: { wire: "#FF6B4A", engine: "#F5B73B", ship: "#2CC98A", guard: "#F0539B", context: "#A084FF", toolkit: "#3DA9FC" },
+  },
+  light: {
+    bg: "#FBFAF6", ink: "#15171C", dim: "#5A6170", faint: "#A3A199",
+    grid: "#000000", gridOp: 0.05, border: "#000000", borderOp: 0.12,
+    ringStroke: "#15171C", ringFill: "#FFFFFF", train: "#FFFFFF", flagInk: "#FFFFFF",
+    lines: { wire: "#E24A2B", engine: "#D9980F", ship: "#149E68", guard: "#D6337F", context: "#7B5BEA", toolkit: "#1E86DB" },
+  },
+};
+
+// ---- geometry ---------------------------------------------------------------
+const toPx = (p) => [px(p[0]) + (p[2] || 0), py(p[1]) + (p[3] || 0)];
+
 function roundedPath(points, radius) {
-  if (points.length < 2) return "";
   const p = points;
-  let d = `M ${p[0][0]} ${p[0][1]}`;
+  let d = `M ${r1(p[0][0])} ${r1(p[0][1])}`;
   for (let i = 1; i < p.length - 1; i++) {
-    const [x0, y0] = p[i - 1];
-    const [x1, y1] = p[i];
-    const [x2, y2] = p[i + 1];
-    // vector in, vector out
-    const inLen = Math.hypot(x1 - x0, y1 - y0);
-    const outLen = Math.hypot(x2 - x1, y2 - y1);
-    const r = Math.min(radius, inLen / 2, outLen / 2);
-    const ix = x1 - ((x1 - x0) / inLen) * r;
-    const iy = y1 - ((y1 - y0) / inLen) * r;
-    const ox = x1 + ((x2 - x1) / outLen) * r;
-    const oy = y1 + ((y2 - y1) / outLen) * r;
-    d += ` L ${round(ix)} ${round(iy)} Q ${x1} ${y1} ${round(ox)} ${round(oy)}`;
+    const [x0, y0] = p[i - 1], [x1, y1] = p[i], [x2, y2] = p[i + 1];
+    const a = Math.hypot(x1 - x0, y1 - y0), b = Math.hypot(x2 - x1, y2 - y1);
+    const r = Math.min(radius, a / 2, b / 2);
+    d += ` L ${r1(x1 - ((x1 - x0) / a) * r)} ${r1(y1 - ((y1 - y0) / a) * r)}`;
+    d += ` Q ${r1(x1)} ${r1(y1)} ${r1(x1 + ((x2 - x1) / b) * r)} ${r1(y1 + ((y2 - y1) / b) * r)}`;
   }
-  const last = p[p.length - 1];
-  d += ` L ${last[0]} ${last[1]}`;
-  return d;
+  const l = p[p.length - 1];
+  return d + ` L ${r1(l[0])} ${r1(l[1])}`;
 }
-const round = (n) => Math.round(n * 10) / 10;
+const pathLen = (p) => p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0);
+const mono = (s, size) => s.length * size * 0.6;
 
-// label placement around a station
-function labelAttrs(o) {
-  switch (o) {
-    case "a": return { dx: 0, dy: -18, anchor: "middle" };
-    case "b": return { dx: 0, dy: 30, anchor: "middle" };
-    case "l": return { dx: -16, dy: 5, anchor: "end" };
-    case "r": return { dx: 16, dy: 5, anchor: "start" };
-    default: return { dx: 0, dy: -18, anchor: "middle" };
-  }
+const DIR = {
+  N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0],
+  NE: [0.707, -0.707], SE: [0.707, 0.707], SW: [-0.707, 0.707], NW: [-0.707, -0.707],
+};
+
+function gridRef(s) {
+  const col = "ABCDEF"[Math.min(5, Math.floor(px(s.x) / 200))];
+  const row = 1 + Math.min(3, Math.max(0, Math.floor((py(s.y) - MAP_TOP) / ((MAP_BOTTOM - MAP_TOP) / 4))));
+  return col + row;
 }
 
-// ---- svg assembly ---------------------------------------------------------
-function build() {
-  const defs = [];
-  const style = [];
-  const body = [];
+// ---- render -----------------------------------------------------------------
+function render(themeName) {
+  const T = THEMES[themeName];
+  const out = [];
+  const css = [];
+  const isIx = (s) => s.lines.length > 1;
 
-  // line paths (base glow + solid)
-  LINES.forEach((ln) => {
-    const d = roundedPath(ln.pts, 26);
-    body.push(
-      `<path d="${d}" fill="none" stroke="${ln.color}" stroke-opacity=".16" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`,
-      `<path id="p_${ln.id}" d="${d}" fill="none" stroke="${ln.color}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`
-    );
-    // signal pulse: a short bright dash that travels the line
-    const totalLen = pathLen(ln.pts, 26);
-    style.push(
-      `.pulse_${ln.id}{stroke-dasharray:46 ${Math.round(totalLen)};stroke-dashoffset:${Math.round(totalLen) + 46};animation:run_${ln.id} 7s linear infinite;}`,
-      `@keyframes run_${ln.id}{to{stroke-dashoffset:-${46};}}`
-    );
-    body.push(
-      `<path class="pulse_${ln.id}" d="${d}" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="5.5" stroke-linecap="round"/>`
-    );
-  });
+  // grid + references
+  const rowH = (MAP_BOTTOM - MAP_TOP) / 4;
+  const g = [];
+  for (let i = 1; i < 6; i++) g.push(`<path d="M${i * 200} ${MAP_TOP}V${MAP_BOTTOM}"/>`);
+  for (let j = 1; j < 4; j++) g.push(`<path d="M0 ${MAP_TOP + j * rowH}H${W}"/>`);
+  out.push(`<g stroke="${T.grid}" stroke-opacity="${T.gridOp}" stroke-dasharray="2 6">${g.join("")}</g>`);
+  const refs = [];
+  for (let i = 0; i < 6; i++) {
+    const x = i * 200 + 100;
+    refs.push(`<text x="${x}" y="${MAP_TOP + 5}" text-anchor="middle">${"ABCDEF"[i]}</text>`);
+    refs.push(`<text x="${x}" y="${MAP_BOTTOM - 7}" text-anchor="middle">${"ABCDEF"[i]}</text>`);
+  }
+  for (let j = 0; j < 4; j++) {
+    const y = MAP_TOP + j * rowH + rowH / 2 + 4;
+    refs.push(`<text x="14" y="${y}" text-anchor="middle">${j + 1}</text>`);
+    refs.push(`<text x="${W - 14}" y="${y}" text-anchor="middle">${j + 1}</text>`);
+  }
+  out.push(`<g class="mono" font-size="11" fill="${T.faint}">${refs.join("")}</g>`);
 
-  // stations
-  LINES.forEach((ln) => {
-    ln.stations.forEach((s) => {
-      body.push(station(s.x, s.y, ln.color));
-      body.push(stationLabel(s.x, s.y, s.name, s.o));
+  // lines
+  LINES.forEach((ln, i) => {
+    const pts = ln.pts.map(toPx);
+    const d = roundedPath(pts, ln.radius || 20);
+    const color = T.lines[ln.id];
+    out.push(`<path d="${d}" fill="none" stroke="${color}" stroke-width="${LW}" stroke-linecap="butt" stroke-linejoin="round"/>`);
+    // trains: two per line, travelling in opposite directions
+    const len = pathLen(pts);
+    const dash = r1((26 / len) * 1000);
+    const dur = Math.round(len / 46);
+    css.push(
+      `.t_${ln.id}{stroke-dasharray:${dash} ${1000 - dash};animation:t_${ln.id} ${dur}s linear infinite;}`,
+      `.t_${ln.id}.b{animation-direction:reverse;animation-delay:-${Math.round(dur * 0.37)}s;}`,
+      `@keyframes t_${ln.id}{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}`
+    );
+    out.push(
+      `<path class="train t_${ln.id}" d="${d}" pathLength="1000" fill="none" stroke="${T.train}" stroke-width="3.6" stroke-linecap="round"/>`,
+      `<path class="train t_${ln.id} b" d="${d}" pathLength="1000" fill="none" stroke="${T.train}" stroke-width="3.6" stroke-linecap="round"/>`
+    );
+    // terminus bars + line flag at the first end
+    const ends = [[pts[0], pts[1], ln.pts[0]], [pts[pts.length - 1], pts[pts.length - 2], ln.pts[ln.pts.length - 1]]];
+    ends.forEach(([e, n, raw], k) => {
+      const st = STATIONS.find((s) => s.x === raw[0] && s.y === raw[1]);
+      if (st && isIx(st)) return;
+      const vx = e[0] - n[0], vy = e[1] - n[1], vl = Math.hypot(vx, vy);
+      const nx = -vy / vl, ny = vx / vl;
+      out.push(`<path d="M${r1(e[0] - nx * 11)} ${r1(e[1] - ny * 11)}L${r1(e[0] + nx * 11)} ${r1(e[1] + ny * 11)}" stroke="${color}" stroke-width="${LW}" stroke-linecap="butt"/>`);
+      if (k === 0) {
+        const label = ln.name.toUpperCase();
+        const fw = Math.round(label.length * 7.4 + 16);
+        let fx, fy;
+        if (ln.flag === "N") { fx = e[0] - fw / 2; fy = e[1] - 34; }
+        else { fx = e[0] - 16 - fw; fy = e[1] - 9.5; }
+        out.push(
+          `<rect x="${r1(fx)}" y="${r1(fy)}" width="${fw}" height="19" rx="4" fill="${color}"/>`,
+          `<text class="sans" x="${r1(fx + fw / 2)}" y="${r1(fy + 13.5)}" font-size="10.5" font-weight="800" letter-spacing="1.2" text-anchor="middle" fill="${T.flagInk}">${label}</text>`
+        );
+      }
     });
   });
 
-  // interchanges on top
-  INTERCHANGES.forEach((ix) => {
-    body.push(interchange(ix.x, ix.y, ix.hub));
-    if (ix.name) {
-      // A small dark pill above the hub keeps the label legible over the lines.
-      const tw = approxW(ix.name, 18) + 28;
-      const px = ix.x - tw / 2;
-      const py = ix.y - 82;
-      body.push(
-        `<g><rect x="${round(px)}" y="${py}" width="${tw}" height="30" rx="15" fill="${BG0}" fill-opacity=".82" stroke="#FFFFFF" stroke-opacity=".16"/>` +
-          `<text class="sans" x="${ix.x}" y="${py + 20}" font-size="17" font-weight="800" text-anchor="middle" fill="${INK}" letter-spacing=".2">${ix.name}</text></g>`
-      );
+  // stations
+  STATIONS.forEach((s) => {
+    const x = px(s.x), y = py(s.y) + (s.dy || 0);
+    const color = T.lines[s.lines[0]];
+    const [dx, dy] = DIR[s.pos];
+    const ix = isIx(s);
+    const term = LINES.some((l) => {
+      const a = l.pts[0], b = l.pts[l.pts.length - 1];
+      return (a[0] === s.x && a[1] === s.y) || (b[0] === s.x && b[1] === s.y);
+    });
+    if (ix) {
+      const dot = s.demo ? `<circle cx="${x}" cy="${r1(y)}" r="3.4" fill="${T.ringStroke}"/>` : "";
+      if (s.cap) {
+        out.push(`<rect x="${x - 9.5}" y="${r1(y - 13.5)}" width="19" height="27" rx="9.5" fill="${T.ringFill}" stroke="${T.ringStroke}" stroke-width="3.2"/>${dot}`);
+      } else {
+        out.push(`<circle cx="${x}" cy="${y}" r="9.5" fill="${T.ringFill}" stroke="${T.ringStroke}" stroke-width="3.2"/>${dot}`);
+      }
+    } else if (!term) {
+      const a = LW / 2 - 1, b = LW / 2 + 7;
+      out.push(`<path d="M${r1(x + dx * a)} ${r1(y + dy * a)}L${r1(x + dx * b)} ${r1(y + dy * b)}" stroke="${color}" stroke-width="5.5"/>`);
     }
+    // label
+    const gap = s.cap ? 22 : ix ? 18 : term ? 16 : 14;
+    let tx, ty, anchor, tagDy;
+    if (s.pos === "N") { tx = x; ty = y - gap; anchor = "middle"; tagDy = -16; }
+    else if (s.pos === "S") { tx = x; ty = y + gap + 12; anchor = "middle"; tagDy = 15; }
+    else if (s.pos === "E") { tx = x + gap + 3; ty = y + 5; anchor = "start"; tagDy = 15; }
+    else if (s.pos === "W") { tx = x - gap - 3; ty = y + 5; anchor = "end"; tagDy = 15; }
+    else if (s.pos === "SE") { tx = x + gap - 3; ty = y + gap + 9; anchor = "start"; tagDy = 15; }
+    else if (s.pos === "SW") { tx = x - gap + 3; ty = y + gap + 9; anchor = "end"; tagDy = 15; }
+    else { tx = x + gap - 3; ty = y - gap + 2; anchor = "start"; tagDy = -16; }
+    const live = s.demo ? `<tspan font-size="8" dy="-2.5" fill="${T.ink}"> ●</tspan>` : "";
+    out.push(
+      `<text class="mono" x="${r1(tx)}" y="${r1(ty)}" font-size="15.5" font-weight="700" text-anchor="${anchor}" fill="${T.ink}">${s.id}${live}</text>`,
+      `<text class="mono" x="${r1(tx)}" y="${r1(ty + tagDy)}" font-size="11" text-anchor="${anchor}" fill="${T.dim}">${s.tag}</text>`
+    );
   });
 
-  // title cartouche (top-left)
-  body.push(titleBlock());
-  // legend (bottom)
-  body.push(legend());
+  // title band
+  const nIx = STATIONS.filter(isIx).length;
+  const nLive = STATIONS.filter((s) => s.demo).length;
+  out.push(`<g>
+    <text class="sans" x="40" y="58" font-size="40" font-weight="800" letter-spacing="-1.2" fill="${T.ink}">Luca</text>
+    <text class="mono" x="142" y="40" font-size="12.5" font-weight="700" letter-spacing="3.2" fill="${T.ink}">NETWORK MAP</text>
+    <text class="sans" x="142" y="60" font-size="13.5" fill="${T.dim}">Every station is a real project: tested, documented, zero runtime dependencies.</text>
+    <text class="mono" x="${W - 40}" y="40" font-size="12.5" text-anchor="end" fill="${T.ink}">${STATIONS.length} stations · ${LINES.length} lines · ${nIx} interchanges · ${nLive} live</text>
+    <text class="mono" x="${W - 40}" y="60" font-size="11.5" text-anchor="end" fill="${T.dim}">web developer · open source · edition 2026.12</text>
+    <path d="M40 ${MAP_TOP - 12}H${W - 40}" stroke="${T.border}" stroke-opacity="${T.borderOp}"/>
+  </g>`);
 
-  const css = `
-    .sans{font-family:-apple-system,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;}
-    .mono{font-family:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;}
-    ${style.join("\n    ")}
-    @media (prefers-reduced-motion: reduce){
-      ${LINES.map((l) => `.pulse_${l.id}`).join(",")}{animation:none;opacity:0;}
-    }
-  `;
+  // key band
+  const ky = MAP_BOTTOM + 18;
+  const key = [`<path d="M40 ${ky - 6}H${W - 40}" stroke="${T.border}" stroke-opacity="${T.borderOp}"/>`];
+  LINES.forEach((ln, i) => {
+    const col = i % 2, row = Math.floor(i / 2);
+    const kx = 40 + col * 400, y = ky + 22 + row * 24;
+    const n = STATIONS.filter((s) => s.lines.includes(ln.id)).length;
+    key.push(
+      `<path d="M${kx} ${y - 4.5}h30" stroke="${T.lines[ln.id]}" stroke-width="${LW}"/>`,
+      `<text class="sans" x="${kx + 40}" y="${y}" font-size="13.5" font-weight="700" fill="${T.ink}">${ln.name}</text>`,
+      `<text class="sans" x="${kx + 108}" y="${y}" font-size="12.5" fill="${T.dim}">${ln.sub}</text>`,
+      `<text class="mono" x="${kx + 370}" y="${y}" font-size="11.5" text-anchor="end" fill="${T.faint}">${String(n).padStart(2, "0")}</text>`
+    );
+  });
+  const sx = 860, c0 = T.lines.ship;
+  key.push(
+    // station tick
+    `<path d="M${sx} ${ky + 17}h26" stroke="${c0}" stroke-width="${LW}"/><path d="M${sx + 13} ${ky + 14}v-9" stroke="${c0}" stroke-width="5.5"/>`,
+    `<text class="sans" x="${sx + 38}" y="${ky + 22}" font-size="12.5" fill="${T.dim}">station</text>`,
+    // interchange
+    `<path d="M${sx} ${ky + 41.5}h26" stroke="${c0}" stroke-width="${LW}"/><circle cx="${sx + 13}" cy="${ky + 41.5}" r="8" fill="${T.ringFill}" stroke="${T.ringStroke}" stroke-width="2.8"/>`,
+    `<text class="sans" x="${sx + 38}" y="${ky + 46}" font-size="12.5" fill="${T.dim}">interchange: belongs to both lines</text>`,
+    // live
+    `<text class="mono" x="${sx + 13}" y="${ky + 69}" font-size="9" text-anchor="middle" fill="${T.ink}">●</text>`,
+    `<text class="sans" x="${sx + 38}" y="${ky + 70}" font-size="12.5" fill="${T.dim}">runs live in your browser</text>`,
+    // terminus
+    `<path d="M${sx + 150} ${ky + 17}h20" stroke="${c0}" stroke-width="${LW}"/><path d="M${sx + 170} ${ky + 6}v22" stroke="${c0}" stroke-width="${LW}"/>`,
+    `<text class="sans" x="${sx + 186}" y="${ky + 22}" font-size="12.5" fill="${T.dim}">terminus</text>`
+  );
+  out.push(`<g>${key.join("")}</g>`);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
-  <title id="t">Luca — the network</title>
-  <desc id="d">A transit map of everything Luca builds: four lines — systems from scratch, ship &amp; run websites, AI tooling, and a Claude Code toolkit — meeting at interchange stations, with live signal pulses running along each line.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${BG0}"/><stop offset="1" stop-color="${BG1}"/></linearGradient>
-    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#FFFFFF" stroke-opacity=".04"/></pattern>
-    <radialGradient id="vignette" cx=".5" cy=".42" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
-    <clipPath id="frame"><rect width="${W}" height="${H}" rx="24"/></clipPath>
-  </defs>
-  <style>${css}</style>
-  <g clip-path="url(#frame)">
-    <rect width="${W}" height="${H}" fill="url(#bg)"/>
-    <rect width="${W}" height="${H}" fill="url(#grid)"/>
-    ${body.join("\n    ")}
-    <rect width="${W}" height="${H}" fill="url(#vignette)"/>
-    <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity=".08"/>
-  </g>
+  <title id="t">Luca: network map</title>
+  <desc id="d">A transit map of ${STATIONS.length} open-source projects on ${LINES.length} lines: ${LINES.map((l) => `${l.name} (${l.sub})`).join("; ")}. Stations that sit on two lines belong to both domains. Trains run along every line.</desc>
+  <style>
+    .sans{font-family:-apple-system,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;}
+    .mono{font-family:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Liberation Mono",monospace;}
+    ${css.join("\n    ")}
+    @media (prefers-reduced-motion: reduce){.train{animation:none;opacity:0;}}
+  </style>
+  <rect width="${W}" height="${H}" rx="18" fill="${T.bg}"/>
+  <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="18" fill="none" stroke="${T.border}" stroke-opacity="${T.borderOp}"/>
+  ${out.join("\n  ")}
 </svg>
 `;
 }
 
-function pathLen(points, radius) {
-  // approximate: sum of segment lengths (rounding shortens slightly, ignore)
-  let len = 0;
-  for (let i = 1; i < points.length; i++) {
-    len += Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
-  }
-  return len;
-}
+// ---- per-line strip headers (README section headers) ------------------------
+// Station order along each line, as a rider would meet them.
+const ORDER = {
+  wire: ["minidns", "miniws", "miniresp", "minilb", "certwatch", "cidrlab"],
+  engine: ["gradlab", "quill", "regexlab", "difflab", "miniraft", "litesearch"],
+  ship: ["richdata", "addtocal", "litesearch", "cfpages-lint", "statuslight", "certwatch", "shipcheck", "pages-gate", "siterisk", "sitecheck-mcp"],
+  guard: ["ownproof", "pages-gate", "siterisk", "claude-guard", "secretsentry"],
+  context: ["datapeek", "findmcp", "recall", "sitecheck-mcp", "repomap"],
+  toolkit: ["claude-web-skills", "autoformat", "testwatch", "commitcraft", "changelogger", "envcheck", "licensecheck", "mdlink", "secretsentry", "claude-guard", "repomap"],
+};
 
-function station(x, y, color) {
-  return `<g><circle cx="${x}" cy="${y}" r="8.5" fill="${BG0}" stroke="${color}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="2.6" fill="${color}"/></g>`;
-}
-
-function stationLabel(x, y, name, o) {
-  const a = labelAttrs(o);
-  return `<text class="mono" x="${x + a.dx}" y="${y + a.dy}" font-size="15" font-weight="600" text-anchor="${a.anchor}" fill="${INK}">${name}</text>`;
-}
-
-function interchange(x, y, hub) {
-  const outer = hub ? 16 : 12;
-  const inner = hub ? 10 : 7;
-  return `<g><circle cx="${x}" cy="${y}" r="${outer}" fill="${BG0}" stroke="#FFFFFF" stroke-width="3.5"/><circle cx="${x}" cy="${y}" r="${inner}" fill="#FFFFFF" fill-opacity=".9"/></g>`;
-}
-
-function titleBlock() {
-  return `<g class="sans" transform="translate(44 54)">
-      <g>
-        <rect width="286" height="34" rx="17" fill="#FFFFFF" fill-opacity=".06" stroke="#FFFFFF" stroke-opacity=".14"/>
-        <circle cx="20" cy="17" r="4" fill="#2CE59B"/>
-        <text x="36" y="22" font-size="12.5" font-weight="700" letter-spacing="1.8" fill="#C9C9DA">WEB DEVELOPER · OPEN SOURCE</text>
-      </g>
-      <text x="0" y="104" font-size="62" font-weight="800" letter-spacing="-2" fill="#FFFFFF">Luca</text>
-      <text class="mono" x="2" y="140" font-size="15" letter-spacing="3" fill="${DIM}">THE NETWORK</text>
-      <text x="2" y="176" font-size="16" font-weight="500" fill="#C9C9DA">Everything I build, as one map.</text>
-    </g>`;
-}
-
-function legend() {
-  const items = LINES.map((l) => ({ name: l.name, color: l.color, count: l.count }));
-  let x = 44;
-  const y = H - 36;
-  const parts = [`<g class="sans">`];
-  items.forEach((it) => {
-    const label = `${it.name}`;
-    const wtext = approxW(label, 13) + 26 + 34;
-    parts.push(
-      `<g transform="translate(${x} ${y})">
-        <rect x="0" y="-15" width="26" height="6" rx="3" fill="${it.color}"/>
-        <text x="34" y="-6" font-size="13" font-weight="600" fill="${INK}">${label}</text>
-        <text class="mono" x="${34 + approxW(label, 13) + 8}" y="-6" font-size="12" fill="${FAINT}">${it.count}</text>
-      </g>`
-    );
-    x += wtext + 22;
+function renderStrip(ln, themeName) {
+  const T = THEMES[themeName];
+  const SW = 1200, SH = 62, y = 46;
+  const color = T.lines[ln.id];
+  const ids = ORDER[ln.id];
+  const pageBg = themeName === "dark" ? "#0d1117" : "#ffffff";
+  const label = ln.name.toUpperCase() + " LINE";
+  const fw = Math.round(label.length * 10.4 + 26);
+  const x0 = 14, x1 = SW - 14;
+  const marks = ids.map((id, i) => {
+    const x = r1(x0 + ((x1 - x0) * (i + 0.5)) / ids.length);
+    const st = STATIONS.find((s) => s.id === id);
+    return st.lines.length > 1
+      ? `<circle cx="${x}" cy="${y}" r="8" fill="${pageBg}" stroke="${T.ringStroke}" stroke-width="2.8"/>`
+      : `<path d="M${x} ${y - 3}v-10" stroke="${color}" stroke-width="5.5"/>`;
   });
-  parts.push(`</g>`);
-  return parts.join("\n    ");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SW} ${SH}" width="${SW}" height="${SH}" role="img" aria-label="${ln.name} line: ${ln.sub}. ${ids.length} stations.">
+  <style>.sans{font-family:-apple-system,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;}.mono{font-family:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Liberation Mono",monospace;}</style>
+  <rect x="0" y="0" width="${fw}" height="27" rx="5" fill="${color}"/>
+  <text class="sans" x="${fw / 2}" y="19" font-size="15" font-weight="800" letter-spacing="1.6" text-anchor="middle" fill="${T.flagInk}">${label}</text>
+  <text class="sans" x="${fw + 14}" y="19" font-size="16" fill="${T.dim}">${ln.sub}</text>
+  <text class="mono" x="${SW}" y="19" font-size="13" text-anchor="end" fill="${T.dim}">${String(ids.length).padStart(2, "0")} stations</text>
+  <path d="M${x0} ${y}H${x1}" stroke="${color}" stroke-width="${LW}"/>
+  <path d="M${x0} ${y - 11}v22M${x1} ${y - 11}v22" stroke="${color}" stroke-width="${LW}"/>
+  ${marks.join("\n  ")}
+</svg>
+`;
 }
 
-// rough text width for layout
-function approxW(s, size) {
-  return Math.round(s.length * size * 0.56);
+mkdirSync(join(ROOT, "assets", "lines"), { recursive: true });
+for (const theme of Object.keys(THEMES)) {
+  const svg = render(theme);
+  writeFileSync(join(ROOT, "assets", `network-${theme}.svg`), svg);
+  console.log(`wrote assets/network-${theme}.svg`, svg.length, "bytes");
 }
-
-const svg = build();
-mkdirSync(join(ROOT, "assets"), { recursive: true });
-writeFileSync(join(ROOT, "assets", "hero.svg"), svg);
-console.log("wrote assets/hero.svg", svg.length, "bytes");
+for (const ln of LINES) for (const theme of Object.keys(THEMES)) {
+  writeFileSync(join(ROOT, "assets", "lines", `${ln.id}-${theme}.svg`), renderStrip(ln, theme));
+}
+console.log("wrote assets/lines/*.svg");
+const index = STATIONS.map((s) => ({ id: s.id, lines: s.lines, grid: gridRef(s), tag: s.tag, demo: s.demo }))
+  .sort((a, b) => a.id.localeCompare(b.id));
+writeFileSync(join(ROOT, "assets", "network.json"), JSON.stringify({ lines: LINES.map((l) => ({ id: l.id, name: l.name, sub: l.sub, stations: ORDER[l.id] })), stations: index }, null, 2) + "\n");
+console.log("wrote assets/network.json", index.length, "stations");
