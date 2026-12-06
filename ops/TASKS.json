@@ -1,7 +1,7 @@
 {
   "schema": "Tasks are picked in priority order (1 = highest) among status 'ready'. Statuses: ready, in_progress, review (PR open, waiting for Luca), blocked (needs Luca or something external), done. attempts counts runs that tried and failed; at 3 a task becomes blocked with a note.",
   "paused": false,
-  "updated": "2026-12-06T16:12:00Z",
+  "updated": "2026-12-06T16:13:00Z",
   "tasks": [
     {
       "id": "T1",
@@ -60,7 +60,7 @@
       "title": "mcp-gauntlet: demo recording for the README",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 4,
-      "status": "review",
+      "status": "done",
       "acceptance": [
         "A short terminal recording (SVG or GIF) generated from a real run of the demo server, reproducible by a script in the repo",
         "README shows it above the fold"
@@ -69,7 +69,7 @@
         "https://github.com/velutinous/mcp-gauntlet/pull/8"
       ],
       "attempts": 0,
-      "notes": "PR #8: scripts/demo-svg.mjs generates assets/demo.svg from a real demo-server run; a test fails if it goes stale. 56/56 tests locally."
+      "notes": "PR #8: scripts/demo-svg.mjs generates assets/demo.svg from a real demo-server run; a test fails if it goes stale. 56/56 tests locally. Merged by Luca 2026-12-06T16:09:44Z."
     },
     {
       "id": "T6",

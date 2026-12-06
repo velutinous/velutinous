@@ -9,7 +9,7 @@ Status: **planned**, **in progress**, **submitted**, **earned**. Evidence is req
 | mcp-gauntlet 0.1.0 released | Tagged release with CI passing | Done before this tracker started | earned | [v0.1.0](https://github.com/velutinous/mcp-gauntlet/releases/tag/v0.1.0) |
 | mcp-gauntlet on npm | `npx mcp-gauntlet` works | Done (TASKS T2) | earned | [npm 0.2.0](https://www.npmjs.com/package/mcp-gauntlet) |
 | Case study on real servers | 8+ servers, raw output committed | TASKS T3: workflow in review, then Luca runs it | in progress | [PR #7](https://github.com/velutinous/mcp-gauntlet/pull/7) |
-| mcp-gauntlet 0.2.0 | New rules, static input, demo | T1, T4 merged; T5 in review | in progress | [PR #3](https://github.com/velutinous/mcp-gauntlet/pull/3), [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4), [PR #8](https://github.com/velutinous/mcp-gauntlet/pull/8) |
+| mcp-gauntlet 0.2.0 | New rules, static input, demo | T1, T4, T5 merged; not yet released | in progress | [PR #3](https://github.com/velutinous/mcp-gauntlet/pull/3), [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4), [PR #8](https://github.com/velutinous/mcp-gauntlet/pull/8) |
 | First accepted upstream contribution | A maintainer merges a PR or confirms an issue we found | Case-study findings, drafted for Luca's review | planned | |
 | First outside user | An issue, PR, star from someone we did not ask, or a dependent repo | Make it useful and findable | planned | |
 | Article published | Technical write-up with real data | TASKS T7, Luca chooses the venue | planned | |

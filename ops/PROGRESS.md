@@ -10,6 +10,7 @@ Newest first. Every entry links its evidence. Scheduled runs prepend here.
 ## 2026-12-06: PR #7 merged (recorded 16:12 UTC by session_01LqfnhUWdMSqYbzZytx3fma)
 
 - Luca merged mcp-gauntlet [PR #7](https://github.com/velutinous/mcp-gauntlet/pull/7) at 16:09 UTC. The Case study workflow is now on main; it has not been run yet. T3 is `blocked` until Luca starts it, then `ready` for the next session to commit the results.
+- Luca also merged [PR #8](https://github.com/velutinous/mcp-gauntlet/pull/8) (animated README demo) at 2026-12-06T16:09:44Z; T5 done.
 
 ## 2026-12-06: scheduled work session (session_01LqfnhUWdMSqYbzZytx3fma, started 10:39 UTC)
 
