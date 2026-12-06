@@ -13,7 +13,7 @@ Newest first. Every entry links its evidence. Scheduled runs prepend here.
 - Wrote a runner and a pinned list of 10 credential-free servers, but the session's permission check refused to download and run the third-party packages. Nothing was run and nothing was committed; no results exist. Needs Luca's decision (see the T3 note in TASKS.json).
 
 **T4 (shipped for review)**
-- mcp-gauntlet [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4): `--surface` now also accepts a raw `tools/list` result (bare or in its JSON-RPC response) or a plain array of tools, with clear errors for other shapes. `npm run lint` clean; `npm test` 52/52 passing locally (Node 22, Linux). CI had not reported when this entry was written.
+- mcp-gauntlet [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4): `--surface` now also accepts a raw `tools/list` result (bare or in its JSON-RPC response) or a plain array of tools, with clear errors for other shapes. `npm run lint` clean; `npm test` 52/52 passing locally (Node 22, Linux). [CI green on all 7 OS/Node jobs plus dogfood](https://github.com/velutinous/mcp-gauntlet/pull/4/checks) (head 8c5d3dd), mergeable.
 
 **Next:** with T3 blocked, the next ready task is T5 (demo recording), unless Luca unblocks T3.
 

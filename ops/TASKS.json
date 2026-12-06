@@ -51,7 +51,7 @@
         "https://github.com/velutinous/mcp-gauntlet/pull/4"
       ],
       "attempts": 0,
-      "notes": "PR #4 open. Lint clean, 52/52 tests pass locally (Node 22, Linux); CI result pending at hand-off. Waiting for Luca."
+      "notes": "PR #4 open. Lint clean, 52/52 tests locally; CI green on all 7 OS/Node jobs plus dogfood (head 8c5d3dd), mergeable. Waiting for Luca."
     },
     {
       "id": "T5",
