@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/metrics.svg" alt="At a glance: 24 public projects, 19 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
+  <img src="assets/metrics.svg" alt="At a glance: 25 public projects, 20 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
 </p>
 
 <p align="center">
@@ -87,9 +87,12 @@
 
 <p align="center"><i>Guard rails and context that make an AI coding assistant safe and genuinely useful.</i></p>
 
-<p align="center">
-  <a href="https://velutinous.github.io/datapeek/demo/"><img src="assets/cards/datapeek.png" alt="datapeek — an MCP server giving an AI read-only SELECT over your CSV / JSON; runs in the browser too" width="98%" /></a>
-</p>
+<table>
+  <tr>
+    <td width="50%"><a href="https://velutinous.github.io/datapeek/demo/"><img src="assets/cards/datapeek.png" alt="datapeek — an MCP server giving an AI read-only SELECT over your CSV / JSON; runs in the browser too" /></a></td>
+    <td width="50%"><a href="https://velutinous.github.io/findmcp/demo/"><img src="assets/cards/findmcp.png" alt="findmcp — an MCP server that lets Claude search and read a local folder; ranked BM25 search, grep and safe reading, built from scratch" /></a></td>
+  </tr>
+</table>
 
 <table>
   <tr>

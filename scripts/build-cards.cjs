@@ -51,6 +51,8 @@ const CARDS = [
     tagline: "Full-text search for static sites — one small index, ranked in the browser as you type." },
   { name: "datapeek", title: "datapeek", url: "velutinous.github.io/datapeek", thumb: "datapeek.jpg",
     tagline: "An MCP server giving an AI read-only SELECT over your CSV / JSON — runs here too." },
+  { name: "findmcp", title: "findmcp", url: "velutinous.github.io/findmcp/demo", thumb: "findmcp.jpg",
+    tagline: "An MCP server that lets Claude search and read your files — ranked BM25 search, from scratch." },
 ];
 
 // Tools with no live demo — rendered as honest terminal cards (no fake screenshot).
