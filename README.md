@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/metrics.svg" alt="At a glance: 23 public projects, 18 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
+  <img src="assets/metrics.svg" alt="At a glance: 24 public projects, 19 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
 </p>
 
 <p align="center">
@@ -49,9 +49,12 @@
   </tr>
 </table>
 
-<p align="center">
-  <a href="https://velutinous.github.io/cidrlab/demo/"><img src="assets/cards/cidrlab.png" alt="cidrlab — an IPv4/IPv6 subnet and VLSM planner from scratch; carve an address block into named subnets and see the allocation as a map" width="98%" /></a>
-</p>
+<table>
+  <tr>
+    <td width="50%"><a href="https://velutinous.github.io/cidrlab/demo/"><img src="assets/cards/cidrlab.png" alt="cidrlab — an IPv4/IPv6 subnet and VLSM planner from scratch; carve an address block into named subnets and see the allocation as a map" /></a></td>
+    <td width="50%"><a href="https://velutinous.github.io/difflab/demo/"><img src="assets/cards/difflab.png" alt="difflab — the diff engine behind git, built from scratch; Myers' O(ND) algorithm with live line, word and character diffs" /></a></td>
+  </tr>
+</table>
 
 ## 🚀 Ship and run websites
 

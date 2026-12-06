@@ -15,8 +15,8 @@ import { writeFileSync, mkdirSync } from "node:fs";
 
 // ---- curated, verified facts (update when they change) ----------------------
 const CURATED = {
-  projects: 23,      // public project repos (excludes this profile repo)
-  liveDemos: 18,     // repos with a live interactive demo page
+  projects: 24,      // public project repos (excludes this profile repo)
+  liveDemos: 19,     // repos with a live interactive demo page
   tests: 500,        // automated test cases across all repos (a true floor; shown as "500+")
   dependencies: 0,   // runtime dependencies, summed across every repo
 };

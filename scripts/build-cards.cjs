@@ -30,6 +30,8 @@ const CARDS = [
     tagline: "Raft consensus from scratch — elect a leader, replicate a log, survive a partition." },
   { name: "cidrlab", title: "cidrlab", url: "velutinous.github.io/cidrlab/demo", thumb: "cidrlab.jpg",
     tagline: "An IPv4/IPv6 subnet & VLSM planner from scratch — carve a block, see the address map." },
+  { name: "difflab", title: "difflab", url: "velutinous.github.io/difflab/demo", thumb: "difflab.jpg",
+    tagline: "The diff engine behind git, from scratch — Myers' O(ND) algorithm, live line/word/char diffs." },
   // Ship & run websites
   { name: "siterisk", title: "siterisk", url: "velutinous.github.io/siterisk", thumb: "siterisk.jpg",
     tagline: "Scan any site for security risks and get an A–F grade with a fix for each finding." },
