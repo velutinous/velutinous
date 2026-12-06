@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/metrics.svg" alt="At a glance: 26 public projects, 21 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
+  <img src="assets/metrics.svg" alt="At a glance: 35 public projects, 21 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
 </p>
 
 <p align="center">
@@ -106,6 +106,33 @@
   <tr>
     <td width="50%"><a href="https://github.com/velutinous/claude-web-skills"><img src="assets/cards/claude-web-skills.png" alt="claude-web-skills — five one-command website reviews: launch, speed, accessibility and SEO" /></a></td>
     <td width="50%"><a href="https://github.com/velutinous/ownproof"><img src="assets/cards/ownproof.png" alt="ownproof — a practice app with real flaws, plus an auditor that runs only after you prove you own the target" /></a></td>
+  </tr>
+</table>
+
+## 🧰 A Claude Code toolkit
+
+<p align="center"><i>Plugins, skills and hooks that drop into Claude Code and do one job well — each installs in a line, is fully tested, and ships with zero dependencies.</i></p>
+
+<p align="center">
+  <a href="https://github.com/velutinous/secretsentry"><img src="assets/cards/secretsentry.png" alt="secretsentry — a hook that blocks Claude from writing an API key, token or private key into a file before it lands" width="98%" /></a>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://github.com/velutinous/autoformat"><img src="assets/cards/autoformat.png" alt="autoformat — a plugin that runs your project's formatter the moment Claude edits a file" /></a></td>
+    <td width="50%"><a href="https://github.com/velutinous/commitcraft"><img src="assets/cards/commitcraft.png" alt="commitcraft — a skill that turns your staged diff into an accurate Conventional Commit message" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/velutinous/testwatch"><img src="assets/cards/testwatch.png" alt="testwatch — a hook that runs the edited file's test the moment Claude changes it and reports a failure back" /></a></td>
+    <td width="50%"><a href="https://github.com/velutinous/repomap"><img src="assets/cards/repomap.png" alt="repomap — an MCP server that gives an AI a structural map of your codebase: find a symbol, outline a file, list exports" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/velutinous/changelogger"><img src="assets/cards/changelogger.png" alt="changelogger — a skill that turns your commits since the last tag into a grouped Keep a Changelog section" /></a></td>
+    <td width="50%"><a href="https://github.com/velutinous/envcheck"><img src="assets/cards/envcheck.png" alt="envcheck — a skill that audits every env var your code reads against .env.example and flags what's missing or stale" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/velutinous/licensecheck"><img src="assets/cards/licensecheck.png" alt="licensecheck — a skill that flags a dependency whose license clashes with your own, like a GPL package in an MIT project" /></a></td>
+    <td width="50%"><a href="https://github.com/velutinous/mdlink"><img src="assets/cards/mdlink.png" alt="mdlink — a skill that finds broken links and dead anchors in your Markdown docs, with no network calls" /></a></td>
   </tr>
 </table>
 
