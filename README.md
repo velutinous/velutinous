@@ -1,6 +1,6 @@
 <p align="center">
-  <a href="https://velutinous.github.io/siterisk/">
-    <img src="assets/hero.svg" alt="Hi, I'm Luca. I build fast, secure websites and tools that keep teams safe." width="100%" />
+  <a href="https://github.com/velutinous?tab=repositories">
+    <img src="assets/hero.svg" alt="The Network — a transit map of everything Luca builds: four lines (systems from scratch, ship & run websites, AI tooling, and a Claude Code toolkit) meeting at interchange stations, with live signal pulses running along each line." width="100%" />
   </a>
 </p>
 
