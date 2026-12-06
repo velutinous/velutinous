@@ -41,7 +41,7 @@
       "title": "mcp-gauntlet: accept a raw tools/list JSON file with --surface",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 3,
-      "status": "review",
+      "status": "done",
       "acceptance": [
         "--surface accepts either an inspect --json dump or a plain tools/list result ({tools:[...]}) or a bare array",
         "Clear error for anything else",
@@ -51,7 +51,7 @@
         "https://github.com/velutinous/mcp-gauntlet/pull/4"
       ],
       "attempts": 0,
-      "notes": "PR #4 open. Main (with #3) merged into the branch 02:40 UTC to clear CHANGELOG/cli.ts conflicts; lint clean, 55/55 tests locally. Waiting for CI and Luca."
+      "notes": "Merged by Luca 2026-12-06 02:39 UTC after CI passed on the merged-main head (92585f3)."
     },
     {
       "id": "T5",
