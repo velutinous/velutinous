@@ -10,12 +10,12 @@ Newest first. Every entry links its evidence. Scheduled runs prepend here.
 - T1 / [PR #3](https://github.com/velutinous/mcp-gauntlet/pull/3): still open, no comments or reviews, mergeable. Nothing to fix.
 
 **T3 (case study): blocked, attempt 1**
-- Wrote a runner and a pinned list of 10 credential-free servers, but the session's permission check refused to download and run the third-party packages. Nothing was run and nothing was committed; no results exist. Needs Luca's decision (see the T3 note in TASKS.json).
+- Wrote a runner and a pinned list of 10 credential-free servers, but the session's permission check refused to download and run the third-party packages. Nothing was run and nothing was committed; no results exist. Needs Luca's decision (see the T3 note in TASKS.json). Luca chose (02:23 UTC) to run them in a manual GitHub Actions workflow; T3 is back to `ready` for the next session, since this one had used its two tasks.
 
 **T4 (shipped for review)**
 - mcp-gauntlet [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4): `--surface` now also accepts a raw `tools/list` result (bare or in its JSON-RPC response) or a plain array of tools, with clear errors for other shapes. `npm run lint` clean; `npm test` 52/52 passing locally (Node 22, Linux). [CI green on all 7 OS/Node jobs plus dogfood](https://github.com/velutinous/mcp-gauntlet/pull/4/checks) (head 8c5d3dd), mergeable.
 
-**Next:** with T3 blocked, the next ready task is T5 (demo recording), unless Luca unblocks T3.
+**Next:** T3, starting with the manual-dispatch case-study workflow in mcp-gauntlet.
 
 ## 2026-12-06: set-up session (interactive, started 02:10 UTC)
 

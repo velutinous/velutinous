@@ -25,7 +25,7 @@
       "title": "Case study: run mcp-gauntlet against 8+ real open-source MCP servers",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 2,
-      "status": "blocked",
+      "status": "ready",
       "acceptance": [
         "At least 8 servers that install from npm or PyPI without credentials (start with the modelcontextprotocol/servers reference servers)",
         "Raw JSON output for each committed under case-study/results/ with the server version and date",
@@ -34,7 +34,7 @@
       ],
       "evidence": [],
       "attempts": 1,
-      "notes": "Blocked 2026-12-06 (session_01LqfnhVdfJSxy32mo3TUXoC): the cloud session's permission check refused to download and run the third-party server packages (npx/uvx), so no results exist yet. Needs Luca: either approve running these pinned packages in a session, or approve a manual-dispatch GitHub Actions workflow in mcp-gauntlet that runs them and uploads the JSON. Planned server list (all start without credentials, versions as of 2026-12-06): server-everything 2.4.1, server-filesystem 2.4.2, server-memory 2.2.3, server-sequential-thinking 2.2.1, mcp-server-fetch/git/time 2026.12.5 (PyPI), @playwright/mcp 0.0.86, @upstash/context7-mcp 4.9.5, chrome-devtools-mcp 1.15.0. Do not file upstream issues; draft them under ops/drafts/."
+      "notes": "Luca decided 2026-12-06 02:23 UTC: run the servers in GitHub Actions, not in a session. Next step: add a manual-dispatch (workflow_dispatch) workflow to mcp-gauntlet, on a claude/* branch and PR, that installs each pinned server, runs mcp-gauntlet check --format json and uploads the results as an artifact. Luca triggers it; a later session commits the downloaded JSON under case-study/results/ and writes case-study/README.md. Planned servers (no credentials, versions as of 2026-12-06): server-everything 2.4.1, server-filesystem 2.4.2, server-memory 2.2.3, server-sequential-thinking 2.2.1, mcp-server-fetch/git/time 2026.12.5 (PyPI), @playwright/mcp 0.0.86, @upstash/context7-mcp 4.9.5, chrome-devtools-mcp 1.15.0. Do not file upstream issues; draft them under ops/drafts/."
     },
     {
       "id": "T4",
