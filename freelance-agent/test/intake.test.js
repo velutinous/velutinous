@@ -71,7 +71,7 @@ test('builder and test environments carry no unrelated credentials', () => {
   const s = sandboxEnv('/tmp/fa-ws-test', env);
   assert.equal(s.ANTHROPIC_BASE_URL, undefined);
   assert.equal(s.GH_TOKEN, undefined);
-  assert.equal(s.HOME, '/tmp/fa-ws-test/.home');
+  assert.equal(s.HOME, join('/tmp/fa-ws-test', '.home'));
 });
 
 test('notifier: deduplicates, logs to file, records Telegram delivery failures', async () => {
@@ -85,4 +85,13 @@ test('notifier: deduplicates, logs to file, records Telegram delivery failures',
   const { readFileSync } = await import('node:fs');
   assert.match(readFileSync(join(ctx.dir, 'notifications.log'), 'utf8'), /\[failure\] J-0001 blocked/);
   assert.equal(ctx.db.prepare("SELECT COUNT(*) n FROM events WHERE type='notify.failed'").get().n, 1);
+});
+
+test('npm is run through node on Windows (no shell needed)', async () => {
+  const { resolveCommand } = await import('../src/brain.js');
+  const [bin, args] = resolveCommand('npm', ['test'], 'win32', 'C:/node/node.exe');
+  assert.equal(bin, 'C:/node/node.exe');
+  assert.match(args[0], /npm-cli\.js$/);
+  assert.deepEqual(args.slice(1), ['test']);
+  assert.deepEqual(resolveCommand('git', ['status'], 'win32'), ['git', ['status']]);
 });

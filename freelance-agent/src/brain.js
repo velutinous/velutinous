@@ -5,6 +5,7 @@
 //   HeuristicBrain  - deterministic rules, used in tests and as a fallback when Claude is
 //                     unavailable. Clearly marked as such in every record it produces.
 import { spawn } from 'node:child_process';
+import { join, dirname } from 'node:path';
 import * as budget from './budget.js';
 import { logEvent } from './db.js';
 import * as H from './heuristics.js';
@@ -27,7 +28,18 @@ export function parseResetAt(text) {
   return null;
 }
 
-export function runProcess(bin, args, { cwd, env, timeoutMs, input } = {}) {
+// On Windows, npm/npx are .cmd shims that Node will not spawn without a shell. Run their
+// JavaScript entry points with this Node instead, so no shell (and no quoting risk) is needed.
+export function resolveCommand(bin, args, platform = process.platform, execPath = process.execPath) {
+  if (platform === 'win32' && (bin === 'npm' || bin === 'npx')) {
+    const cli = join(dirname(execPath), 'node_modules', 'npm', 'bin', `${bin}-cli.js`);
+    return [execPath, [cli, ...args]];
+  }
+  return [bin, args];
+}
+
+export function runProcess(bin0, args0, { cwd, env, timeoutMs, input } = {}) {
+  const [bin, args] = resolveCommand(bin0, args0);
   return new Promise((resolve, reject) => {
     const child = spawn(bin, args, { cwd, env, stdio: ['pipe', 'pipe', 'pipe'] });
     let out = ''; let err = '';
