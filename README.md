@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/metrics.svg" alt="At a glance: 20 public projects, 15 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
+  <img src="assets/metrics.svg" alt="At a glance: 21 public projects, 16 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
 </p>
 
 <p align="center">
@@ -38,9 +38,12 @@
   </tr>
 </table>
 
-<p align="center">
-  <a href="https://velutinous.github.io/regexlab/demo/"><img src="assets/cards/regexlab.png" alt="regexlab — a regex engine built from scratch; watch a pattern run as a linear-time NFA with no backtracking" width="98%" /></a>
-</p>
+<table>
+  <tr>
+    <td width="50%"><a href="https://velutinous.github.io/regexlab/demo/"><img src="assets/cards/regexlab.png" alt="regexlab — a regex engine built from scratch; watch a pattern run as a linear-time NFA with no backtracking" /></a></td>
+    <td width="50%"><a href="https://velutinous.github.io/miniraft/demo/"><img src="assets/cards/miniraft.png" alt="miniraft — the Raft consensus algorithm from scratch; elect a leader, replicate a log, survive a network partition" /></a></td>
+  </tr>
+</table>
 
 ## 🚀 Ship and run websites
 

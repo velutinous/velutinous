@@ -24,6 +24,8 @@ const CARDS = [
     tagline: "A load balancer with health checks — route traffic, then kill a backend." },
   { name: "regexlab", title: "regexlab", url: "velutinous.github.io/regexlab", thumb: "regexlab.jpg",
     tagline: "A regex engine built from scratch — watch it run as a linear-time state machine." },
+  { name: "miniraft", title: "miniraft", url: "velutinous.github.io/miniraft", thumb: "miniraft.jpg",
+    tagline: "Raft consensus from scratch — elect a leader, replicate a log, survive a partition." },
   // Ship & run websites
   { name: "siterisk", title: "siterisk", url: "velutinous.github.io/siterisk", thumb: "siterisk.jpg",
     tagline: "Scan any site for security risks and get an A–F grade with a fix for each finding." },
