@@ -4,7 +4,12 @@
 # Note: a laptop that sleeps is not round-the-clock hosting. The worker resumes after wake.
 $ErrorActionPreference = "Continue"
 Set-Location (Join-Path $PSScriptRoot "..")
-if (-not $env:AGENT_DASHBOARD_TOKEN) { $env:AGENT_DASHBOARD_TOKEN = [Environment]::GetEnvironmentVariable("AGENT_DASHBOARD_TOKEN", "User") }
+foreach ($name in "AGENT_DASHBOARD_TOKEN", "TELEGRAM_BOT_TOKEN", "AGENT_GITHUB_TOKEN") {
+  if (-not (Get-Item "env:$name" -ErrorAction SilentlyContinue)) {
+    $v = [Environment]::GetEnvironmentVariable($name, "User")
+    if ($v) { Set-Item "env:$name" $v }
+  }
+}
 while ($true) {
   node --no-warnings bin/agent.js run *>> data\agent.log
   Start-Sleep -Seconds 10
