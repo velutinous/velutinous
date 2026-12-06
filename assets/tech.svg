@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 34" width="860" height="34" role="img" aria-label="Tech: JavaScript, Node.js, Cloudflare, HTML, CSS, Git, GitHub Actions, SVG">
+  <style>text{font-family:-apple-system,"Segoe UI",Inter,Roboto,Arial,sans-serif;font-weight:600;}</style>
+  <g transform="translate(0.0,0)">
+    <rect width="121.0" height="34" rx="17" fill="#15151E" stroke="#2A2A37"/>
+    <circle cx="19.5" cy="17" r="3.5" fill="#f7df1e"/>
+    <text x="31" y="22" font-size="13" fill="#D7D7E0">JavaScript</text>
+  </g>
+  <g transform="translate(133.0,0)">
+    <rect width="98.8" height="34" rx="17" fill="#15151E" stroke="#2A2A37"/>
+    <circle cx="19.5" cy="17" r="3.5" fill="#539e43"/>
+    <text x="31" y="22" font-size="13" fill="#D7D7E0">Node.js</text>
+  </g>
+  <g transform="translate(243.8,0)">
+    <rect width="121.0" height="34" rx="17" fill="#15151E" stroke="#2A2A37"/>
+    <circle cx="19.5" cy="17" r="3.5" fill="#f38020"/>
+    <text x="31" y="22" font-size="13" fill="#D7D7E0">Cloudflare</text>
+  </g>
+  <g transform="translate(376.8,0)">
+    <rect width="76.6" height="34" rx="17" fill="#15151E" stroke="#2A2A37"/>
+    <circle cx="19.5" cy="17" r="3.5" fill="#e34c26"/>
+    <text x="31" y="22" font-size="13" fill="#D7D7E0">HTML</text>
+  </g>
+  <g transform="translate(465.4,0)">
+    <rect width="69.2" height="34" rx="17" fill="#15151E" stroke="#2A2A37"/>
+    <circle cx="19.5" cy="17" r="3.5" fill="#2965f1"/>
+    <text x="31" y="22" font-size="13" fill="#D7D7E0">CSS</text>
+  </g>
+  <g transform="translate(546.6,0)">
+    <rect width="69.2" height="34" rx="17" fill="#15151E" stroke="#2A2A37"/>
+    <circle cx="19.5" cy="17" r="3.5" fill="#f05032"/>
+    <text x="31" y="22" font-size="13" fill="#D7D7E0">Git</text>
+  </g>
+  <g transform="translate(627.8,0)">
+    <rect width="150.6" height="34" rx="17" fill="#15151E" stroke="#2A2A37"/>
+    <circle cx="19.5" cy="17" r="3.5" fill="#2088ff"/>
+    <text x="31" y="22" font-size="13" fill="#D7D7E0">GitHub Actions</text>
+  </g>
+  <g transform="translate(790.4,0)">
+    <rect width="69.2" height="34" rx="17" fill="#15151E" stroke="#2A2A37"/>
+    <circle cx="19.5" cy="17" r="3.5" fill="#ffb13b"/>
+    <text x="31" y="22" font-size="13" fill="#D7D7E0">SVG</text>
+  </g>
+</svg>

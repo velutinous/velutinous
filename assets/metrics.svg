@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 230" width="860" height="230" role="img" aria-label="At a glance: 18 public projects, 13 live demos, 500+ tests, 0 runtime dependencies.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0B14"/><stop offset="1" stop-color="#0E1420"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9B7BFF"/><stop offset="1" stop-color="#2CE59B"/>
+    </linearGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#FFFFFF" stroke-opacity=".04"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Inter, Roboto, Arial, sans-serif; }
+    .title { fill:#ECECF1; font-size:15px; font-weight:700; letter-spacing:.02em; }
+    .num { fill:#fff; font-size:34px; font-weight:800; letter-spacing:-.02em; }
+    .lbl { fill:#9A9AB0; font-size:12px; letter-spacing:.04em; }
+    .leg { fill:#9A9AB0; font-size:11px; }
+    .foot { fill:#6E6E86; font-size:11px; }
+  </style>
+  <rect width="860" height="230" rx="18" fill="url(#bg)"/>
+  <rect width="860" height="230" rx="18" fill="url(#grid)"/>
+  <rect x="1" y="1" width="858" height="228" rx="17" fill="none" stroke="#2A2A37"/>
+  <rect x="48" y="34" width="46" height="3" rx="1.5" fill="url(#brand)"/>
+  <text class="sans title" x="104" y="39">At a glance</text>
+  
+    <g transform="translate(48,70)">
+      <text class="num" x="86.5" y="34" text-anchor="middle">18</text>
+      <text class="lbl" x="86.5" y="60" text-anchor="middle">public projects</text>
+    </g>
+    <g transform="translate(245,70)">
+      <text class="num" x="86.5" y="34" text-anchor="middle">13</text>
+      <text class="lbl" x="86.5" y="60" text-anchor="middle">live demos</text>
+    </g>
+    <g transform="translate(442,70)">
+      <text class="num" x="86.5" y="34" text-anchor="middle">500+</text>
+      <text class="lbl" x="86.5" y="60" text-anchor="middle">tests passing</text>
+    </g>
+    <g transform="translate(639,70)">
+      <text class="num" x="86.5" y="34" text-anchor="middle">0</text>
+      <text class="lbl" x="86.5" y="60" text-anchor="middle">runtime deps</text>
+    </g>
+  <rect x="48.0" y="168" width="677.1" height="10" rx="2" fill="#f1e05a"/><rect x="727.1" y="168" width="40.4" height="10" rx="2" fill="#e34c26"/><rect x="769.6" y="168" width="40.4" height="10" rx="2" fill="#563d7c"/>
+  <g transform="translate(48,202)"><circle cx="5" cy="-4" r="5" fill="#f1e05a"/><text class="leg" x="16" y="0">JavaScript 89%</text></g><g transform="translate(198,202)"><circle cx="5" cy="-4" r="5" fill="#e34c26"/><text class="leg" x="16" y="0">HTML 6%</text></g><g transform="translate(348,202)"><circle cx="5" cy="-4" r="5" fill="#563d7c"/><text class="leg" x="16" y="0">CSS 6%</text></g>
+  <text class="sans foot" x="812" y="202" text-anchor="end">updated 2026-12-06 · self-hosted</text>
+</svg>
