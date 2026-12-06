@@ -1,0 +1,15 @@
+{
+  "name": "freelance-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Enquiry-to-handover agent for Luca Hales's freelance software work: intake, job records, approvals, build workers, delivery packages and a dashboard. Zero runtime dependencies.",
+  "type": "module",
+  "bin": { "freelance-agent": "bin/agent.js" },
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --no-warnings bin/agent.js run",
+    "test": "node --no-warnings --test \"test/*.test.js\"",
+    "sample": "node --no-warnings scripts/sample-run.js"
+  },
+  "license": "UNLICENSED"
+}

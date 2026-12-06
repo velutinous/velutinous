@@ -1,0 +1,27 @@
+# systemd unit for a Linux host (VPS or always-on machine).
+# Install: copy the repo to /opt/freelance-agent, create user "agent", log Claude Code in as that
+# user (`claude setup-token` and put CLAUDE_CODE_OAUTH_TOKEN in /etc/freelance-agent.env), then:
+#   sudo cp deploy/freelance-agent.service /etc/systemd/system/
+#   sudo systemctl enable --now freelance-agent
+[Unit]
+Description=Freelance agent (intake, job queue, build workers, dashboard)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=agent
+WorkingDirectory=/opt/freelance-agent/freelance-agent
+EnvironmentFile=/etc/freelance-agent.env
+ExecStart=/usr/bin/node --no-warnings bin/agent.js run
+Restart=always
+RestartSec=10
+# SIGTERM lets running tasks finish; anything still running after this is recovered on restart.
+TimeoutStopSec=120
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/freelance-agent/freelance-agent/data /home/agent/.claude /tmp
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

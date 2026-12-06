@@ -1,0 +1,7 @@
+# Client data never leaves the machine the agent runs on.
+data/
+data-*/
+config.json
+.env
+*.db
+*.db-*
