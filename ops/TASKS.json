@@ -1,7 +1,7 @@
 {
   "schema": "Tasks are picked in priority order (1 = highest) among status 'ready'. Statuses: ready, in_progress, review (PR open, waiting for Luca), blocked (needs Luca or something external), done. attempts counts runs that tried and failed; at 3 a task becomes blocked with a note.",
   "paused": false,
-  "updated": "2026-12-06T02:25:00Z",
+  "updated": "2026-12-06T05:30:00Z",
   "tasks": [
     {
       "id": "T1",
@@ -108,7 +108,7 @@
       ],
       "evidence": [],
       "attempts": 0,
-      "notes": "Needs Luca: an npm account and an NPM_TOKEN secret on the repo (or npm trusted publishing set up for the release workflow). Name 'mcp-gauntlet' must be checked for availability at that time."
+      "notes": "Blocked on Luca signing in to npm (no account session in Chrome yet). Plan once signed in: an interactive session runs `npm login --auth-type=web` (Luca approves in the browser; Claude never sees a password or token), publishes 0.2.0 from the v0.2.0 tag, configures npm trusted publishing for velutinous/mcp-gauntlet's release.yml, then runs `npm logout`. Release workflow already publishes any version missing from npm (PR #5); it still checks NPM_TOKEN, which must change to OIDC once trusted publishing is on. Repo has no NPM_TOKEN secret (checked 02:44 UTC)."
     },
     {
       "id": "T8",
@@ -139,7 +139,7 @@
       ],
       "evidence": [],
       "attempts": 0,
-      "notes": "Would be the strongest differentiator, but needs API keys and a small spend. Budget is \u00a30, so proposed only. Free tiers (Gemini) may make part of it possible; ask Luca."
+      "notes": "Would be the strongest differentiator, but needs API keys and a small spend. Budget is £0, so proposed only. Free tiers (Gemini) may make part of it possible; ask Luca."
     }
   ]
 }
