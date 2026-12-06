@@ -1,15 +1,65 @@
 {
-  "owner": { "name": "Luca Hales", "signature": "Luca", "timezone": "Europe/London" },
-  "pricing": { "hourlyRateGbp": null, "dayRateGbp": null, "minimumFeeGbp": null },
-  "capacity": { "hoursPerWeek": 20, "maxActiveJobs": 3, "deadlineBufferDays": 2 },
-  "budgets": { "perJobGbp": 10, "dailyGbp": 15, "monthlyGbp": 150, "portfolioMonthlyGbp": 0 },
-  "limits": { "maxConcurrentTasks": 1, "maxAttempts": 3 },
-  "intake": {
-    "form": { "enabled": true, "path": "/enquiry", "host": "127.0.0.1", "port": 8788 },
-    "github": { "enabled": false, "label": "hire-request", "repos": [] },
-    "email": { "enabled": false, "maildir": "./data/inbox" }
+  "_provisional": "Set 2026-12-06 on Luca's behalf (he delegated setup choices). Rates are provisional: every quote still needs his approval before a client sees it.",
+  "owner": {
+    "name": "Luca Hales",
+    "signature": "Luca",
+    "timezone": "Europe/London",
+    "contactEmail": "(public email on the GitHub profile)"
   },
-  "notify": { "telegram": { "enabled": false, "chatId": null } },
-  "dashboard": { "host": "127.0.0.1", "port": 8787 },
-  "policy": { "autoReply": { "enabled": false }, "autoAccept": { "enabled": false, "rules": [] } }
+  "pricing": {
+    "hourlyRateGbp": 50,
+    "dayRateGbp": null,
+    "minimumFeeGbp": 150
+  },
+  "capacity": {
+    "hoursPerWeek": 20,
+    "maxActiveJobs": 3,
+    "deadlineBufferDays": 2
+  },
+  "budgets": {
+    "perJobGbp": 10,
+    "dailyGbp": 15,
+    "monthlyGbp": 150,
+    "portfolioMonthlyGbp": 0
+  },
+  "limits": {
+    "maxConcurrentTasks": 1,
+    "maxAttempts": 3
+  },
+  "intake": {
+    "form": {
+      "enabled": true,
+      "path": "/enquiry",
+      "host": "127.0.0.1",
+      "port": 8788
+    },
+    "github": {
+      "enabled": false,
+      "label": "hire-request",
+      "repos": []
+    },
+    "email": {
+      "enabled": false,
+      "maildir": "./data/inbox"
+    }
+  },
+  "notify": {
+    "telegram": {
+      "enabled": false,
+      "chatId": null
+    }
+  },
+  "dashboard": {
+    "host": "127.0.0.1",
+    "port": 8787
+  },
+  "policy": {
+    "autoReply": {
+      "enabled": false
+    },
+    "autoAccept": {
+      "enabled": false,
+      "rules": []
+    }
+  }
 }

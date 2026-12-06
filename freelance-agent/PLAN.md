@@ -20,6 +20,21 @@ What carries over from the autopilot plan unchanged: £0 extra spend unless Luca
 | Hosting | No server or hosting account visible. Luca's linked computer is a Windows (ARM64) laptop. Claude Code runs headless here and on his machine with his existing login. |
 | Claude execution | `claude -p` works with structured output; a qualification call costs about $0.01 to $0.03 notional, a small build roughly $1 to $3 notional. |
 
+## Setup decisions (2026-12-06, made on Luca's behalf at his request)
+
+Luca asked Claude to make the setup choices. All are provisional and changeable from the dashboard or config.json:
+
+- Rates: £50/hour, £150 minimum fee. Every quote still goes to Luca before any client sees it.
+- Client contact: the public email on his GitHub profile, plus the agent's enquiry form.
+- Hosting: no spending. Run on his Windows laptop (free, not round-the-clock). A paid server needs his explicit yes.
+- Budgets: £10 per job, £15/day, £150/month notional; £0 portfolio; no paid API keys.
+- Capacity: 20 client hours a week, at most 3 active jobs.
+- GitHub intake: off until a repo is chosen; ordinary issues stay unpaid.
+- Code location: move to a new private repo `velutinous/freelance-agent`. This session cannot create repositories, so Luca creates the empty private repo and the code is pushed there.
+- Telegram: bot token stored only in the host's env file; chat id pending.
+
+Unchanged safeguards: Luca approves scope, price and deadline; outgoing messages stay drafts until he authorises sending; nothing is called live until observed.
+
 ## Next steps, in order
 
 1. **Luca's inputs** (one combined question in the thread): rates, client contact address, host, Telegram, budgets, which repos take `hire-request` issues, capacity, and whether to move this code to a private repository.
