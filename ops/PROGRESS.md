@@ -2,6 +2,25 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-06: scheduled work session (session_01LqfnhUWdMSqYbzZytx3fma, started 10:39 UTC)
+
+**Resumed from:** the hand-fired run's state (T1 and T4 done, T3 ready with Luca's decision to run servers in GitHub Actions, T5 next) and the 07:39 daily report (commit 353f19d). Not paused, no lock held; took the lock in commit 7984ff5. Usage: `rate_limit_info.status` = allowed, `isUsingOverage` = false (five-hour window).
+
+**Automation verification, step 2:** this run was started by the scheduler at 10:39 UTC (not by hand) and picked up the saved state. With the hand-fired run and this one both completing from saved state, the work-session automation counts as verified.
+
+**Review check:** no tasks were in `review`. Found Dependabot PRs #1 and #2 already merged by Luca (02:22 and 02:25 UTC), so T8 is done; PR #6 (trusted publishing) merged 03:23 UTC.
+
+**T3 (case study), step 1: in review**
+- mcp-gauntlet [PR #7](https://github.com/velutinous/mcp-gauntlet/pull/7): manual `Case study` workflow, `case-study/servers.json` (10 pinned servers), `case-study/run-one.sh` (saves surface, JSON report, metadata and logs per server) and a method-only README. No third-party server was run in this session.
+- `npm run lint` clean, `npm test` 55/55 locally; runner tested against the local demo server and a missing command. [CI green](https://github.com/velutinous/mcp-gauntlet/pull/7/checks) on all 7 jobs plus dogfood. The workflow itself cannot run until it is on main.
+
+**T5 (README demo): in review**
+- mcp-gauntlet [PR #8](https://github.com/velutinous/mcp-gauntlet/pull/8): `scripts/demo-svg.mjs` renders `assets/demo.svg` from a real demo-server run (animated, wrapped, reduced-motion aware); a test fails if it goes stale. `npm test` 56/56 locally; [CI green](https://github.com/velutinous/mcp-gauntlet/pull/8/checks) on all 7 OS/Node jobs (Windows included) plus dogfood. Not yet viewed on github.com itself.
+
+**Needs Luca:** review and merge PR #7 and PR #8, then run Actions > Case study > Run workflow.
+
+**Next:** after the case-study run, commit the results and write the findings (T3). Otherwise T6 (VS Code client rules, research first).
+
 ## 2026-12-06: automation verification, step 1 of 2 (checked 03:04 UTC)
 
 - The hand-fired run (session_01LqfnhVdfJSxy32mo3TUXoC) started from the set-up session's saved state, took `ops/LOCK.json` (commit 046ab3b), released it (8c3a3ed), updated TASKS.json and PROGRESS.md, recorded usage (allowed, no overage) and opened [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4), which Luca merged.
