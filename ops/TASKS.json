@@ -1,7 +1,7 @@
 {
   "schema": "Tasks are picked in priority order (1 = highest) among status 'ready'. Statuses: ready, in_progress, review (PR open, waiting for Luca), blocked (needs Luca or something external), done. attempts counts runs that tried and failed; at 3 a task becomes blocked with a note.",
   "paused": false,
-  "updated": "2026-12-06T16:30:00Z",
+  "updated": "2026-12-06T22:40:19Z",
   "tasks": [
     {
       "id": "T1",
@@ -25,7 +25,7 @@
       "title": "Case study: run mcp-gauntlet against 8+ real open-source MCP servers",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 2,
-      "status": "review",
+      "status": "done",
       "acceptance": [
         "At least 8 servers that install from npm or PyPI without credentials (start with the modelcontextprotocol/servers reference servers)",
         "Raw JSON output for each committed under case-study/results/ with the server version and date",
@@ -35,10 +35,11 @@
       "evidence": [
         "https://github.com/velutinous/mcp-gauntlet/actions/runs/47671549506",
         "https://github.com/velutinous/mcp-gauntlet/pull/7",
+        "https://github.com/velutinous/mcp-gauntlet/pull/9",
         "https://github.com/velutinous/mcp-gauntlet/pull/9"
       ],
       "attempts": 1,
-      "notes": "Ran 2026-12-06 16:10 UTC (set-up session, at Luca's request): 10/10 servers connect; 0 errors; 5 warnings (2 Gemini-subset candidates: @playwright/mcp browser_drop.data free-form object, server-sequential-thinking type arrays; 3 budget notes). Results and summary in PR #9. Next: after merge, T7 article draft, and draft (not file) upstream reports for the 2 Gemini candidates once reproducible."
+      "notes": "Ran 2026-12-06 16:10 UTC (set-up session, at Luca's request): 10/10 servers connect; 0 errors; 5 warnings (2 Gemini-subset candidates: @playwright/mcp browser_drop.data free-form object, server-sequential-thinking type arrays; 3 budget notes). Results and summary in PR #9. Next: after merge, T7 article draft, and draft (not file) upstream reports for the 2 Gemini candidates once reproducible. PR #9 merged by Luca 2026-12-06T17:55:40Z. No false positives found, so no fix/issue needed. Upstream report drafts for the 2 Gemini candidates are folded into T7's follow-up."
     },
     {
       "id": "T4",
@@ -78,7 +79,7 @@
       "title": "mcp-gauntlet: VS Code / GitHub Copilot client rules",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 5,
-      "status": "ready",
+      "status": "in_progress",
       "acceptance": [
         "New client id 'vscode' selectable with --clients",
         "Each rule cites VS Code documentation or a maintainer statement",
@@ -148,7 +149,7 @@
       ],
       "evidence": [],
       "attempts": 0,
-      "notes": "Would be the strongest differentiator, but needs API keys and a small spend. Budget is £0, so proposed only. Free tiers (Gemini) may make part of it possible; ask Luca."
+      "notes": "Would be the strongest differentiator, but needs API keys and a small spend. Budget is \u00a30, so proposed only. Free tiers (Gemini) may make part of it possible; ask Luca."
     }
   ]
 }
