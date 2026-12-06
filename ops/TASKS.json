@@ -1,0 +1,106 @@
+{
+  "schema": "Tasks are picked in priority order (1 = highest) among status 'ready'. Statuses: ready, in_progress, review (PR open, waiting for Luca), blocked (needs Luca or something external), done. attempts counts runs that tried and failed; at 3 a task becomes blocked with a note.",
+  "paused": false,
+  "updated": "2026-12-06T02:40:00Z",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "mcp-gauntlet: rule for per-request tool-count caps",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 1,
+      "status": "review",
+      "acceptance": ["Error for OpenAI above 128 tools, warning above budget.tools (default 40)", "Sources cited in docs/rules.md", "Tests for both thresholds; full suite passes in CI"],
+      "evidence": ["https://github.com/velutinous/mcp-gauntlet/pull/3"],
+      "attempts": 0,
+      "notes": "Waiting for Luca to review and merge."
+    },
+    {
+      "id": "T3",
+      "title": "Case study: run mcp-gauntlet against 8+ real open-source MCP servers",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 2,
+      "status": "ready",
+      "acceptance": ["At least 8 servers that install from npm or PyPI without credentials (start with the modelcontextprotocol/servers reference servers)", "Raw JSON output for each committed under case-study/results/ with the server version and date", "case-study/README.md summarises findings per client, and separates real bugs from rule false positives", "Every false positive found becomes a fix or an issue in mcp-gauntlet"],
+      "evidence": [],
+      "attempts": 0,
+      "notes": "Highest-value evidence for the README and the article. Do not file upstream issues; draft them under ops/drafts/ for Luca."
+    },
+    {
+      "id": "T4",
+      "title": "mcp-gauntlet: accept a raw tools/list JSON file with --surface",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 3,
+      "status": "ready",
+      "acceptance": ["--surface accepts either an inspect --json dump or a plain tools/list result ({tools:[...]}) or a bare array", "Clear error for anything else", "Tests for all three shapes"],
+      "evidence": [],
+      "attempts": 0,
+      "notes": "Lets people check a server they cannot run in CI, and makes the case study reproducible."
+    },
+    {
+      "id": "T5",
+      "title": "mcp-gauntlet: demo recording for the README",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 4,
+      "status": "ready",
+      "acceptance": ["A short terminal recording (SVG or GIF) generated from a real run of the demo server, reproducible by a script in the repo", "README shows it above the fold"],
+      "evidence": [],
+      "attempts": 0,
+      "notes": ""
+    },
+    {
+      "id": "T6",
+      "title": "mcp-gauntlet: VS Code / GitHub Copilot client rules",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 5,
+      "status": "ready",
+      "acceptance": ["New client id 'vscode' selectable with --clients", "Each rule cites VS Code documentation or a maintainer statement", "Tests; docs/rules.md updated"],
+      "evidence": [],
+      "attempts": 0,
+      "notes": "Research first; only add limits with a source."
+    },
+    {
+      "id": "T7",
+      "title": "Draft article: spec-valid MCP servers that still break in real clients",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 6,
+      "status": "ready",
+      "acceptance": ["Draft in ops/drafts/ using only case-study data that is committed", "States that the tool was built with AI assistance"],
+      "evidence": [],
+      "attempts": 0,
+      "notes": "Depends on T3. Luca decides where to publish."
+    },
+    {
+      "id": "T2",
+      "title": "Publish mcp-gauntlet to npm",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 2,
+      "status": "blocked",
+      "acceptance": ["npx mcp-gauntlet runs the published package", "Release workflow publishes with npm provenance on version tags"],
+      "evidence": [],
+      "attempts": 0,
+      "notes": "Needs Luca: an npm account and an NPM_TOKEN secret on the repo (or npm trusted publishing set up for the release workflow). Name 'mcp-gauntlet' must be checked for availability at that time."
+    },
+    {
+      "id": "T8",
+      "title": "Review Dependabot PRs #1 and #2 (actions/checkout and setup-node v4 to v7)",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 7,
+      "status": "blocked",
+      "acceptance": ["CI passes on each", "Luca merges or closes"],
+      "evidence": ["https://github.com/velutinous/mcp-gauntlet/pull/1", "https://github.com/velutinous/mcp-gauntlet/pull/2"],
+      "attempts": 0,
+      "notes": "Both have green CI. Merging needs Luca."
+    },
+    {
+      "id": "T9",
+      "title": "Empirically verify client rules against the real APIs",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 8,
+      "status": "blocked",
+      "acceptance": ["A script sends each failing fixture to OpenAI, Anthropic and Gemini and records the actual error", "Results committed with dates"],
+      "evidence": [],
+      "attempts": 0,
+      "notes": "Would be the strongest differentiator, but needs API keys and a small spend. Budget is £0, so proposed only. Free tiers (Gemini) may make part of it possible; ask Luca."
+    }
+  ]
+}
