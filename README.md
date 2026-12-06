@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/metrics.svg" alt="At a glance: 21 public projects, 16 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
+  <img src="assets/metrics.svg" alt="At a glance: 22 public projects, 17 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
 </p>
 
 <p align="center">
@@ -22,6 +22,10 @@
 ## 🧠 Systems, built from scratch
 
 <p align="center"><i>The fundamentals implemented by hand — no frameworks — so everything above rests on how things actually behave at the byte level.</i></p>
+
+<p align="center">
+  <a href="https://velutinous.github.io/quill/demo/"><img src="assets/cards/quill.png" alt="quill — a programming language from scratch; your code compiles to bytecode and runs on a stack VM, live in the browser" width="98%" /></a>
+</p>
 
 <p align="center">
   <a href="https://velutinous.github.io/gradlab/"><img src="assets/cards/gradlab.png" alt="gradlab — a neural-network engine built from scratch, with six kinds of AI you can try in the browser" width="98%" /></a>

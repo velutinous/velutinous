@@ -12,6 +12,8 @@ fs.mkdirSync(OUT, { recursive: true });
 // name, title, url (display), tagline, thumb (optional), glyph (for no-shot cards), lines (terminal lines for no-shot)
 const CARDS = [
   // Systems built from scratch
+  { name: "quill", title: "quill", url: "velutinous.github.io/quill", thumb: "quill.jpg",
+    tagline: "A programming language from scratch — compile to bytecode and run on a stack VM." },
   { name: "gradlab", title: "gradlab", url: "velutinous.github.io/gradlab", thumb: "gradlab.jpg",
     tagline: "A neural-net engine built from scratch — six kinds of AI you can try in the browser." },
   { name: "minidns", title: "minidns", url: "velutinous.github.io/minidns", thumb: "minidns.jpg",
