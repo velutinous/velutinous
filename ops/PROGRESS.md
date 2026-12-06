@@ -2,6 +2,12 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-06: case study run, interactive (set-up session, 16:10 to 16:30 UTC)
+
+- Luca merged PRs #7 and #8 and accepted the GitHub Marketplace Developer Agreement. The Marketplace listing is still blocked: GitHub requires two-factor authentication on the account first (Luca's step).
+- Ran the Case study workflow ([47671359873](https://github.com/velutinous/mcp-gauntlet/actions/runs/47671359873) on main, then [47671549506](https://github.com/velutinous/mcp-gauntlet/actions/runs/47671549506) on a branch that prints results to the log, because artifact downloads are blocked from the cloud session). 10/10 servers connected, 0 errors, 5 warnings.
+- [PR #9](https://github.com/velutinous/mcp-gauntlet/pull/9): results and summary. T3 is in review.
+
 ## 2026-12-06: automation verified (checked 11:35 UTC, set-up session)
 
 - **Verified.** The scheduler fired the daily report at 07:39 London ([ops/reports/2026-12-06.md](reports/2026-12-06.md), commit 353f19d) and the work session at 10:39 London (session_01LqfnhUWdMSqYbzZytx3fma). The work session resumed from the hand-fired run's saved state, took and released the lock (7984ff5, a2c7457) and opened PRs #7 and #8. Both scheduled tasks report `SUCCEEDED` for their last run.
