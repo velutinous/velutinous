@@ -2,6 +2,11 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-06: automation verification, step 1 of 2 (checked 03:04 UTC)
+
+- The hand-fired run (session_01LqfnhVdfJSxy32mo3TUXoC) started from the set-up session's saved state, took `ops/LOCK.json` (commit 046ab3b), released it (8c3a3ed), updated TASKS.json and PROGRESS.md, recorded usage (allowed, no overage) and opened [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4), which Luca merged.
+- Not yet verified: a **scheduled** firing that resumes from this state. Next checks: daily report 07:39 and work session 10:39 London.
+
 ## 2026-12-06: scheduled work session (session_01LqfnhVdfJSxy32mo3TUXoC, started 02:18 UTC)
 
 **Resumed from:** the set-up session's state (T1 in review as mcp-gauntlet PR #3; T3 next). No lock was held, not paused. Usage: `rate_limit_info.status` = allowed, `isUsingOverage` = false (five-hour window).
