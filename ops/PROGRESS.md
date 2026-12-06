@@ -2,6 +2,21 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-06: scheduled work session (session_01LqfnhVdfJSxy32mo3TUXoC, started 02:18 UTC)
+
+**Resumed from:** the set-up session's state (T1 in review as mcp-gauntlet PR #3; T3 next). No lock was held, not paused. Usage: `rate_limit_info.status` = allowed, `isUsingOverage` = false (five-hour window).
+
+**Review check**
+- T1 / [PR #3](https://github.com/velutinous/mcp-gauntlet/pull/3): still open, no comments or reviews, mergeable. Nothing to fix.
+
+**T3 (case study): blocked, attempt 1**
+- Wrote a runner and a pinned list of 10 credential-free servers, but the session's permission check refused to download and run the third-party packages. Nothing was run and nothing was committed; no results exist. Needs Luca's decision (see the T3 note in TASKS.json).
+
+**T4 (shipped for review)**
+- mcp-gauntlet [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4): `--surface` now also accepts a raw `tools/list` result (bare or in its JSON-RPC response) or a plain array of tools, with clear errors for other shapes. `npm run lint` clean; `npm test` 52/52 passing locally (Node 22, Linux). CI had not reported when this entry was written.
+
+**Next:** with T3 blocked, the next ready task is T5 (demo recording), unless Luca unblocks T3.
+
 ## 2026-12-06: set-up session (interactive, started 02:10 UTC)
 
 **Inspected**
