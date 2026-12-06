@@ -1,7 +1,7 @@
 {
   "schema": "Tasks are picked in priority order (1 = highest) among status 'ready'. Statuses: ready, in_progress, review (PR open, waiting for Luca), blocked (needs Luca or something external), done. attempts counts runs that tried and failed; at 3 a task becomes blocked with a note.",
   "paused": false,
-  "updated": "2026-12-06T11:35:00Z",
+  "updated": "2026-12-06T16:12:00Z",
   "tasks": [
     {
       "id": "T1",
@@ -25,7 +25,7 @@
       "title": "Case study: run mcp-gauntlet against 8+ real open-source MCP servers",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 2,
-      "status": "review",
+      "status": "blocked",
       "acceptance": [
         "At least 8 servers that install from npm or PyPI without credentials (start with the modelcontextprotocol/servers reference servers)",
         "Raw JSON output for each committed under case-study/results/ with the server version and date",
@@ -36,7 +36,7 @@
         "https://github.com/velutinous/mcp-gauntlet/pull/7"
       ],
       "attempts": 1,
-      "notes": "Luca decided 2026-12-06 02:23 UTC: run the servers in GitHub Actions, not in a session. Next step: add a manual-dispatch (workflow_dispatch) workflow to mcp-gauntlet, on a claude/* branch and PR, that installs each pinned server, runs mcp-gauntlet check --format json and uploads the results as an artifact. Luca triggers it; a later session commits the downloaded JSON under case-study/results/ and writes case-study/README.md. Planned servers (no credentials, versions as of 2026-12-06): server-everything 2.4.1, server-filesystem 2.4.2, server-memory 2.2.3, server-sequential-thinking 2.2.1, mcp-server-fetch/git/time 2026.12.5 (PyPI), @playwright/mcp 0.0.86, @upstash/context7-mcp 4.9.5, chrome-devtools-mcp 1.15.0. Do not file upstream issues; draft them under ops/drafts/. 2026-12-06 10:45 UTC (session_01LqfnhUWdMSqYbzZytx3fma): step 1 done as PR #7 (workflow, servers.json with the 10 pinned servers, run-one.sh, method README). CI green. Next, after Luca merges: Luca runs Actions > Case study > Run workflow; the following session downloads the case-study-results artifact, commits it under case-study/results/ and writes the findings. The workflow has never run yet, so expect some servers to need command fixes (e.g. arguments or stdio flags)."
+      "notes": "Luca decided 2026-12-06 02:23 UTC: run the servers in GitHub Actions, not in a session. Next step: add a manual-dispatch (workflow_dispatch) workflow to mcp-gauntlet, on a claude/* branch and PR, that installs each pinned server, runs mcp-gauntlet check --format json and uploads the results as an artifact. Luca triggers it; a later session commits the downloaded JSON under case-study/results/ and writes case-study/README.md. Planned servers (no credentials, versions as of 2026-12-06): server-everything 2.4.1, server-filesystem 2.4.2, server-memory 2.2.3, server-sequential-thinking 2.2.1, mcp-server-fetch/git/time 2026.12.5 (PyPI), @playwright/mcp 0.0.86, @upstash/context7-mcp 4.9.5, chrome-devtools-mcp 1.15.0. Do not file upstream issues; draft them under ops/drafts/. 2026-12-06 10:45 UTC (session_01LqfnhUWdMSqYbzZytx3fma): step 1 done as PR #7 (workflow, servers.json with the 10 pinned servers, run-one.sh, method README). CI green. Next, after Luca merges: Luca runs Actions > Case study > Run workflow; the following session downloads the case-study-results artifact, commits it under case-study/results/ and writes the findings. The workflow has never run yet, so expect some servers to need command fixes (e.g. arguments or stdio flags). 16:09 UTC: Luca merged PR #7 (merge 5c3b728). Waiting on Luca to start Actions > Case study > Run workflow; no run existed at 16:12 UTC. When a run exists, set this back to ready."
     },
     {
       "id": "T4",
