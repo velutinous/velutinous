@@ -1,7 +1,7 @@
 {
   "schema": "Tasks are picked in priority order (1 = highest) among status 'ready'. Statuses: ready, in_progress, review (PR open, waiting for Luca), blocked (needs Luca or something external), done. attempts counts runs that tried and failed; at 3 a task becomes blocked with a note.",
   "paused": false,
-  "updated": "2026-12-06T22:40:19Z",
+  "updated": "2026-12-06T22:43:47Z",
   "tasks": [
     {
       "id": "T1",
@@ -35,7 +35,6 @@
       "evidence": [
         "https://github.com/velutinous/mcp-gauntlet/actions/runs/47671549506",
         "https://github.com/velutinous/mcp-gauntlet/pull/7",
-        "https://github.com/velutinous/mcp-gauntlet/pull/9",
         "https://github.com/velutinous/mcp-gauntlet/pull/9"
       ],
       "attempts": 1,
@@ -79,29 +78,33 @@
       "title": "mcp-gauntlet: VS Code / GitHub Copilot client rules",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 5,
-      "status": "in_progress",
+      "status": "review",
       "acceptance": [
         "New client id 'vscode' selectable with --clients",
         "Each rule cites VS Code documentation or a maintainer statement",
         "Tests; docs/rules.md updated"
       ],
-      "evidence": [],
+      "evidence": [
+        "https://github.com/velutinous/mcp-gauntlet/pull/10"
+      ],
       "attempts": 0,
-      "notes": "Research first; only add limits with a source."
+      "notes": "PR #10 (2026-12-06 22:45 UTC): new 'vscode' client; budget/tool-count is an error above 128 tools, citing the VS Code 'Use tools in chat' FAQ. VS Code docs state no name-length, schema or description limits, so none were added. 57/57 tests locally. Waiting for Luca to merge."
     },
     {
       "id": "T7",
       "title": "Draft article: spec-valid MCP servers that still break in real clients",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 6,
-      "status": "ready",
+      "status": "review",
       "acceptance": [
         "Draft in ops/drafts/ using only case-study data that is committed",
         "States that the tool was built with AI assistance"
       ],
-      "evidence": [],
+      "evidence": [
+        "ops/drafts/article-spec-valid-mcp-servers.md"
+      ],
       "attempts": 0,
-      "notes": "Depends on T3 results (case-study workflow in review as PR #7, not yet run). Luca decides where to publish."
+      "notes": "Draft written 2026-12-06 from committed case-study data only; states AI assistance. Luca decides whether and where to publish. Found a small error in case-study/README.md (sequential-thinking example should be [\"boolean\",\"string\"]); fold the fix into the next mcp-gauntlet PR."
     },
     {
       "id": "T2",

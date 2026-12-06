@@ -2,6 +2,24 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-06: scheduled work session (session_01LqfnhVy5MmHStDnT8vPaNN, started 22:39 UTC)
+
+**Resumed from:** the set-up session's 21:31 UTC entry (Marketplace listing live) and TASKS.json with T3 in review as PR #9, T6 and T7 ready. Not paused, no lock held; took the lock in commit af2e2ab. Usage: `get_session` returned no `rate_limit_info` this time, so usage was **not observable**; neither stop condition (overage in use, status not allowed) was reported.
+
+**Review check:** mcp-gauntlet [PR #9](https://github.com/velutinous/mcp-gauntlet/pull/9) was merged by Luca at 17:55 UTC, so T3 is done. The case study found no false positives in mcp-gauntlet's rules, so nothing needed a fix or issue.
+
+**T6 (VS Code client rules): in review**
+- mcp-gauntlet [PR #10](https://github.com/velutinous/mcp-gauntlet/pull/10): new `vscode` client. `budget/tool-count` is an error for it above 128 tools, citing the VS Code docs ("A chat request can have a maximum of 128 tools enabled at a time", *Use tools in chat* FAQ). Read four VS Code / GitHub pages; none documents limits on tool names, schemas or description length, so none were added. Demo SVG regenerated (gains a VS Code column; rendered and checked).
+- `npm run lint` clean, `npm test` 57/57 locally; [CI green](https://github.com/velutinous/mcp-gauntlet/pull/10/checks) on all 7 OS/Node jobs plus dogfood. Assigned to `velutinous`.
+
+**T7 (article draft): in review**
+- [ops/drafts/article-spec-valid-mcp-servers.md](drafts/article-spec-valid-mcp-servers.md), built only from committed case-study data and docs/rules.md, with an AI-assistance note. Not posted anywhere.
+- Found while drafting: case-study/README.md gives `["string","null"]` as the sequential-thinking example; the committed surface shows `["boolean","string"]`. To fix in the next mcp-gauntlet PR.
+
+**Needs Luca:** review and merge PR #10; read the article draft and decide whether and where to publish.
+
+**Next:** no `ready` tasks remain (T9 is blocked on an API key and spend decision). The next run should fix the case-study README example, and the Monday weekly review should add new tasks from ROADMAP.md.
+
 ## 2026-12-06: Marketplace listing (set-up session, 21:31 UTC)
 
 - Luca enabled two-factor authentication. The v0.2.0 release is now published to the GitHub Marketplace (categories Testing and Continuous integration); the release page shows the Marketplace badge. The listing URL could not be fetched from the cloud session (proxy), so check it at github.com/marketplace?query=mcp-gauntlet.

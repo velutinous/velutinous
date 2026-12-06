@@ -13,7 +13,7 @@ Status: **planned**, **in progress**, **submitted**, **earned**. Evidence is req
 | Listed on GitHub Marketplace | Action published from a release | Done 2026-12-06 (Testing, Continuous integration) | earned | [v0.2.0 release (Marketplace badge)](https://github.com/velutinous/mcp-gauntlet/releases/tag/v0.2.0) |
 | First accepted upstream contribution | A maintainer merges a PR or confirms an issue we found | Case-study findings, drafted for Luca's review | planned | |
 | First outside user | An issue, PR, star from someone we did not ask, or a dependent repo | Make it useful and findable | planned | |
-| Article published | Technical write-up with real data | TASKS T7, Luca chooses the venue | planned | |
+| Article published | Technical write-up with real data | TASKS T7, Luca chooses the venue | drafted, waiting for Luca | [draft](drafts/article-spec-valid-mcp-servers.md) (2026-12-06) |
 | Listed in a curated MCP tools list | Maintainer accepts the listing | Draft submission for Luca | planned | |
 
 ## GitHub profile achievements
