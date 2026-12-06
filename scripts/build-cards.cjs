@@ -53,6 +53,8 @@ const CARDS = [
     tagline: "An MCP server giving an AI read-only SELECT over your CSV / JSON — runs here too." },
   { name: "findmcp", title: "findmcp", url: "velutinous.github.io/findmcp/demo", thumb: "findmcp.jpg",
     tagline: "An MCP server that lets Claude search and read your files — ranked BM25 search, from scratch." },
+  { name: "recall", title: "recall", url: "velutinous.github.io/recall/demo", thumb: "recall.jpg",
+    tagline: "An MCP server giving Claude a lasting memory — remember and recall notes kept as plain Markdown." },
 ];
 
 // Tools with no live demo — rendered as honest terminal cards (no fake screenshot).

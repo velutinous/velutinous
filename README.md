@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/metrics.svg" alt="At a glance: 25 public projects, 20 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
+  <img src="assets/metrics.svg" alt="At a glance: 26 public projects, 21 live demos, 500+ tests passing, 0 runtime dependencies." width="86%" />
 </p>
 
 <p align="center">
@@ -93,6 +93,10 @@
     <td width="50%"><a href="https://velutinous.github.io/findmcp/demo/"><img src="assets/cards/findmcp.png" alt="findmcp — an MCP server that lets Claude search and read a local folder; ranked BM25 search, grep and safe reading, built from scratch" /></a></td>
   </tr>
 </table>
+
+<p align="center">
+  <a href="https://velutinous.github.io/recall/demo/"><img src="assets/cards/recall.png" alt="recall — an MCP server that gives Claude a persistent, human-readable memory; remember and recall notes stored as plain Markdown files, with ranked search" width="98%" /></a>
+</p>
 
 <table>
   <tr>
