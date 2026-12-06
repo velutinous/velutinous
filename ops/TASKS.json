@@ -8,7 +8,7 @@
       "title": "mcp-gauntlet: rule for per-request tool-count caps",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 1,
-      "status": "review",
+      "status": "done",
       "acceptance": [
         "Error for OpenAI above 128 tools, warning above budget.tools (default 40)",
         "Sources cited in docs/rules.md",
@@ -18,7 +18,7 @@
         "https://github.com/velutinous/mcp-gauntlet/pull/3"
       ],
       "attempts": 0,
-      "notes": "Waiting for Luca to review and merge. Checked 2026-12-06 02:19 UTC: open, no comments, mergeable."
+      "notes": "Merged by Luca 2026-12-06 02:34 UTC; released as 0.2.0 in the CHANGELOG."
     },
     {
       "id": "T3",
@@ -51,7 +51,7 @@
         "https://github.com/velutinous/mcp-gauntlet/pull/4"
       ],
       "attempts": 0,
-      "notes": "PR #4 open. Lint clean, 52/52 tests locally; CI green on all 7 OS/Node jobs plus dogfood (head 8c5d3dd), mergeable. Waiting for Luca."
+      "notes": "PR #4 open. Main (with #3) merged into the branch 02:40 UTC to clear CHANGELOG/cli.ts conflicts; lint clean, 55/55 tests locally. Waiting for CI and Luca."
     },
     {
       "id": "T5",

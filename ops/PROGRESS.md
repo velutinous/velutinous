@@ -15,6 +15,8 @@ Newest first. Every entry links its evidence. Scheduled runs prepend here.
 **T4 (shipped for review)**
 - mcp-gauntlet [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4): `--surface` now also accepts a raw `tools/list` result (bare or in its JSON-RPC response) or a plain array of tools, with clear errors for other shapes. `npm run lint` clean; `npm test` 52/52 passing locally (Node 22, Linux). [CI green on all 7 OS/Node jobs plus dogfood](https://github.com/velutinous/mcp-gauntlet/pull/4/checks) (head 8c5d3dd), mergeable.
 
+**Later in the session:** Luca merged PR #3 (T1 done, 02:34 UTC). That conflicted with PR #4 in `CHANGELOG.md` and `src/cli.ts`; merged main into the PR #4 branch keeping both sides, 55/55 tests pass locally.
+
 **Next:** T3, starting with the manual-dispatch case-study workflow in mcp-gauntlet.
 
 ## 2026-12-06: set-up session (interactive, started 02:10 UTC)
