@@ -2,6 +2,11 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-06: automation verified (checked 11:35 UTC, set-up session)
+
+- **Verified.** The scheduler fired the daily report at 07:39 London ([ops/reports/2026-12-06.md](reports/2026-12-06.md), commit 353f19d) and the work session at 10:39 London (session_01LqfnhUWdMSqYbzZytx3fma). The work session resumed from the hand-fired run's saved state, took and released the lock (7984ff5, a2c7457) and opened PRs #7 and #8. Both scheduled tasks report `SUCCEEDED` for their last run.
+- T2 done: `mcp-gauntlet` 0.2.0 is on npm and `npx -y mcp-gauntlet@0.2.0 rules` runs (24 rules listed).
+
 ## 2026-12-06: scheduled work session (session_01LqfnhUWdMSqYbzZytx3fma, started 10:39 UTC)
 
 **Resumed from:** the hand-fired run's state (T1 and T4 done, T3 ready with Luca's decision to run servers in GitHub Actions, T5 next) and the 07:39 daily report (commit 353f19d). Not paused, no lock held; took the lock in commit 7984ff5. Usage: `rate_limit_info.status` = allowed, `isUsingOverage` = false (five-hour window).

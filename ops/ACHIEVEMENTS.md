@@ -7,7 +7,7 @@ Status: **planned**, **in progress**, **submitted**, **earned**. Evidence is req
 | Milestone | Requirement | Work needed | Status | Evidence |
 |-|-|-|-|-|
 | mcp-gauntlet 0.1.0 released | Tagged release with CI passing | Done before this tracker started | earned | [v0.1.0](https://github.com/velutinous/mcp-gauntlet/releases/tag/v0.1.0) |
-| mcp-gauntlet on npm | `npx mcp-gauntlet` works | Luca creates npm account/token (TASKS T2) | planned | |
+| mcp-gauntlet on npm | `npx mcp-gauntlet` works | Done (TASKS T2) | earned | [npm 0.2.0](https://www.npmjs.com/package/mcp-gauntlet) |
 | Case study on real servers | 8+ servers, raw output committed | TASKS T3: workflow in review, then Luca runs it | in progress | [PR #7](https://github.com/velutinous/mcp-gauntlet/pull/7) |
 | mcp-gauntlet 0.2.0 | New rules, static input, demo | T1, T4 merged; T5 in review | in progress | [PR #3](https://github.com/velutinous/mcp-gauntlet/pull/3), [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4), [PR #8](https://github.com/velutinous/mcp-gauntlet/pull/8) |
 | First accepted upstream contribution | A maintainer merges a PR or confirms an issue we found | Case-study findings, drafted for Luca's review | planned | |
