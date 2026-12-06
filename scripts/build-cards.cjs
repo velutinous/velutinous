@@ -1,0 +1,170 @@
+// Builds polished "app window" card images from the real demo screenshots.
+// Zero-config: uses the Playwright bundled in this sandbox. Output: assets/cards/<name>.png
+const { chromium } = require("/opt/node-tools/node_modules/playwright/index.js");
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.resolve(__dirname, "..");
+const THUMBS = path.join(ROOT, "assets", "thumbs");
+const OUT = path.join(ROOT, "assets", "cards");
+fs.mkdirSync(OUT, { recursive: true });
+
+// name, title, url (display), tagline, thumb (optional), glyph (for no-shot cards), lines (terminal lines for no-shot)
+const CARDS = [
+  // Systems built from scratch
+  { name: "gradlab", title: "gradlab", url: "velutinous.github.io/gradlab", thumb: "gradlab.jpg",
+    tagline: "A neural-net engine built from scratch — six kinds of AI you can try in the browser." },
+  { name: "minidns", title: "minidns", url: "velutinous.github.io/minidns", thumb: "minidns.jpg",
+    tagline: "A DNS resolver built from the raw bytes up — watch a packet decode live." },
+  { name: "miniws", title: "miniws", url: "velutinous.github.io/miniws", thumb: "miniws.jpg",
+    tagline: "A WebSocket codec by hand (RFC 6455) — see a frame become its wire bytes." },
+  { name: "miniresp", title: "miniresp", url: "velutinous.github.io/miniresp", thumb: "miniresp.jpg",
+    tagline: "A Redis-protocol server in pure JS — type commands, watch the RESP bytes." },
+  { name: "minilb", title: "minilb", url: "velutinous.github.io/minilb", thumb: "minilb.jpg",
+    tagline: "A load balancer with health checks — route traffic, then kill a backend." },
+  // Ship & run websites
+  { name: "siterisk", title: "siterisk", url: "velutinous.github.io/siterisk", thumb: "siterisk.jpg",
+    tagline: "Scan any site for security risks and get an A–F grade with a fix for each finding." },
+  { name: "shipcheck", title: "shipcheck", url: "velutinous.github.io/shipcheck", thumb: "shipcheck.jpg",
+    tagline: "A pre-launch check with a clear ready / not-ready verdict and the fix for each." },
+  { name: "statuslight", title: "statuslight", url: "velutinous.github.io/statuslight", thumb: "statuslight.jpg",
+    tagline: "A free uptime monitor and status page that runs entirely on GitHub." },
+  { name: "certwatch", title: "certwatch", url: "velutinous.github.io/certwatch", thumb: "certwatch.jpg",
+    tagline: "Read a TLS certificate straight from the DER bytes and warn before it expires." },
+  { name: "cfpages-lint", title: "cfpages-lint", url: "velutinous.github.io/cfpages-lint", thumb: "cfpages-lint.jpg",
+    tagline: "Catch the Cloudflare Pages config mistakes that get dropped silently at deploy." },
+  { name: "richdata", title: "richdata", url: "velutinous.github.io/richdata", thumb: "richdata.jpg",
+    tagline: "Build schema.org rich-result markup and validate it against Google's rules, live." },
+  { name: "addtocal", title: "addtocal", url: "velutinous.github.io/addtocal", thumb: "addtocal.jpg",
+    tagline: "One event object becomes a real .ics file and an Add-to-Calendar button." },
+  { name: "litesearch", title: "litesearch", url: "velutinous.github.io/litesearch", thumb: "litesearch.jpg",
+    tagline: "Full-text search for static sites — one small index, ranked in the browser as you type." },
+  { name: "datapeek", title: "datapeek", url: "velutinous.github.io/datapeek", thumb: "datapeek.jpg",
+    tagline: "An MCP server giving an AI read-only SELECT over your CSV / JSON — runs here too." },
+];
+
+// Tools with no live demo — rendered as honest terminal cards (no fake screenshot).
+const SPECS = [
+  { name: "claude-guard", title: "claude-guard", url: "github.com/velutinous/claude-guard", kind: "Safety hook",
+    tagline: "A one-file safety net that blocks destructive commands and secret leaks before they run.",
+    lines: [["prompt","$ claude is about to run"],["cmd","  rm -rf /  "],["gap",""],["block","⛔  blocked — destructive command"],["dim","   100+ tested cases"]] },
+  { name: "sitecheck-mcp", title: "sitecheck-mcp", url: "github.com/velutinous/sitecheck-mcp", kind: "MCP server",
+    tagline: "Lets Claude scan sites and check builds itself — the Model Context Protocol, no SDK.",
+    lines: [["prompt","▸ scan_website"],["cmd","  privateparty.cc"],["gap",""],["ok","grade: A   ·   2 findings"],["dim","email: SPF + DMARC ok"]] },
+  { name: "claude-web-skills", title: "claude-web-skills", url: "github.com/velutinous/claude-web-skills", kind: "Skills",
+    tagline: "Five one-command website reviews — launch, speed, accessibility and SEO — with evidence.",
+    lines: [["prompt","$ /speed-check"],["cmd","  your-site.com"],["gap",""],["ok","LCP 1.2s   ·   CLS 0.01"],["dim","5 evidence-based reviews"]] },
+  { name: "ownproof", title: "ownproof", url: "github.com/velutinous/ownproof", kind: "Security lab",
+    tagline: "A practice app with real flaws, plus an auditor that runs only after you prove you own the target.",
+    lines: [["prompt","$ ownproof verify"],["cmd","  example.com"],["gap",""],["ok","✓ ownership proven"],["dim","read-only audit unlocked"]] },
+  { name: "pages-gate", title: "pages-gate", url: "github.com/velutinous/pages-gate", kind: "One file",
+    tagline: "Password-protect a staging or client preview site in under a minute. Signed sessions, zero deps.",
+    lines: [["prompt","$ add pages-gate"],["gap",""],["ok","🔒 preview locked"],["dim","signed sessions · 0 deps"]] },
+];
+
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+function specHTML(c) {
+  const rowCls = { prompt:"#8A7FB8", cmd:"#FF7B9C", block:"#FF5F7A", ok:"#2CE59B", dim:"#6E6690", gap:"" };
+  const body = c.lines.map(([k, t]) =>
+    k === "gap" ? `<div style="height:14px"></div>` :
+    `<div class="ln" style="color:${rowCls[k]}">${esc(t)}</div>`).join("");
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:820px; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif; }
+  .card { width:820px; padding:3px; border-radius:20px; background:linear-gradient(135deg,#9B7BFF 0%,#2CE59B 100%); }
+  .inner { background:#0E0A1F; border-radius:17px; overflow:hidden; }
+  .bar { height:40px; display:flex; align-items:center; gap:14px; padding:0 18px; background:#1A1333; border-bottom:1px solid #2A2150; }
+  .dots { display:flex; gap:8px; } .dot { width:12px; height:12px; border-radius:50%; }
+  .r{background:#FF5F57;} .y{background:#FEBC2E;} .g{background:#28C840;}
+  .url { color:#9A8FC7; font-size:14px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .term { height:380px; padding:34px 40px; background:
+      radial-gradient(1200px 300px at 20% 0%, rgba(155,123,255,.14), transparent 60%),
+      radial-gradient(900px 300px at 100% 100%, rgba(44,229,155,.12), transparent 55%), #0B0820;
+      display:flex; flex-direction:column; justify-content:center; }
+  .ln { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:24px; line-height:1.65; letter-spacing:.3px; }
+  .meta { padding:20px 24px 22px; }
+  .trow { display:flex; align-items:center; gap:14px; margin-bottom:9px; }
+  .title { color:#fff; font-size:30px; font-weight:800; letter-spacing:-.4px; }
+  .pill { display:inline-flex; align-items:center; gap:7px; color:#B6A6FF; font-size:13px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.8px; background:rgba(155,123,255,.14);
+    border:1px solid rgba(155,123,255,.4); padding:5px 11px; border-radius:999px; }
+  .desc { color:#B9B2D6; font-size:18px; line-height:1.5; }
+  </style></head><body>
+  <div class="card"><div class="inner">
+    <div class="bar"><span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>
+      <span class="url">${esc(c.url)}</span></div>
+    <div class="term">${body}</div>
+    <div class="meta">
+      <div class="trow"><span class="title">${esc(c.title)}</span><span class="pill">${esc(c.kind)}</span></div>
+      <div class="desc">${esc(c.tagline)}</div>
+    </div>
+  </div></div></body></html>`;
+}
+
+function cardHTML(c) {
+  const img = fs.readFileSync(path.join(THUMBS, c.thumb));
+  const dataUrl = "data:image/jpeg;base64," + img.toString("base64");
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:820px; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif; }
+  .card {
+    width:820px; padding:3px; border-radius:20px;
+    background:linear-gradient(135deg,#9B7BFF 0%,#2CE59B 100%);
+  }
+  .inner { background:#0E0A1F; border-radius:17px; overflow:hidden; }
+  .win { background:#120D26; }
+  .bar { height:40px; display:flex; align-items:center; gap:14px; padding:0 18px;
+    background:#1A1333; border-bottom:1px solid #2A2150; }
+  .dots { display:flex; gap:8px; }
+  .dot { width:12px; height:12px; border-radius:50%; }
+  .r{background:#FF5F57;} .y{background:#FEBC2E;} .g{background:#28C840;}
+  .url { color:#9A8FC7; font-size:14px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    letter-spacing:.2px; }
+  .shot { width:820px; height:380px; background-size:cover; background-position:top center; background-repeat:no-repeat; }
+  .meta { padding:20px 24px 22px; }
+  .trow { display:flex; align-items:center; gap:14px; margin-bottom:9px; }
+  .title { color:#fff; font-size:30px; font-weight:800; letter-spacing:-.4px; }
+  .pill { display:inline-flex; align-items:center; gap:7px; color:#2CE59B; font-size:13px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.8px; background:rgba(44,229,155,.12);
+    border:1px solid rgba(44,229,155,.35); padding:5px 11px; border-radius:999px; }
+  .live { width:8px; height:8px; border-radius:50%; background:#2CE59B; box-shadow:0 0 8px #2CE59B; }
+  .desc { color:#B9B2D6; font-size:18px; line-height:1.5; }
+  </style></head><body>
+  <div class="card"><div class="inner">
+    <div class="win">
+      <div class="bar"><span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>
+        <span class="url">${esc(c.url)}</span></div>
+      <div class="shot" style="background-image:url('${dataUrl}')"></div>
+    </div>
+    <div class="meta">
+      <div class="trow"><span class="title">${esc(c.title)}</span><span class="pill"><span class="live"></span>Live demo</span></div>
+      <div class="desc">${esc(c.tagline)}</div>
+    </div>
+  </div></div>
+  </body></html>`;
+}
+
+(async () => {
+  const browser = await chromium.launch({ args: ["--no-sandbox"] });
+  const page = await browser.newPage({ deviceScaleFactor: 1.5 });
+  for (const c of CARDS) {
+    await page.setViewportSize({ width: 820, height: 600 });
+    await page.setContent(cardHTML(c), { waitUntil: "load" });
+    const el = await page.$(".card");
+    const outPath = path.join(OUT, c.name + ".png");
+    await el.screenshot({ path: outPath });
+    console.log("wrote", path.relative(ROOT, outPath));
+  }
+  for (const c of SPECS) {
+    await page.setViewportSize({ width: 820, height: 600 });
+    await page.setContent(specHTML(c), { waitUntil: "load" });
+    const el = await page.$(".card");
+    const outPath = path.join(OUT, c.name + ".png");
+    await el.screenshot({ path: outPath });
+    console.log("wrote", path.relative(ROOT, outPath));
+  }
+  await browser.close();
+})();

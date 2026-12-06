@@ -70,10 +70,12 @@ const tiles = [
 const tileW = (W - 48 * 2 - 24 * 3) / 4; // padding 48, gaps 24
 function tile(t, i) {
   const x = 48 + i * (tileW + 24);
+  const cx = x + tileW / 2;
   return `
-    <g transform="translate(${x},70)">
-      <text class="num" x="${tileW / 2}" y="34" text-anchor="middle">${t.n}</text>
-      <text class="lbl" x="${tileW / 2}" y="60" text-anchor="middle">${t.l}</text>
+    <g class="tile" style="animation-delay:${(0.12 + i * 0.14).toFixed(2)}s">
+      <rect x="${cx - 9}" y="82" width="18" height="3" rx="1.5" fill="url(#brand)"/>
+      <text class="num" x="${cx}" y="124" text-anchor="middle">${t.n}</text>
+      <text class="lbl" x="${cx}" y="146" text-anchor="middle">${t.l}</text>
     </g>`;
 }
 
@@ -81,9 +83,9 @@ function tile(t, i) {
 let bx = 48;
 const barY = 168, barW = W - 96, barH = 10;
 const segs = langBar
-  .map((s) => {
+  .map((s, i) => {
     const w = (s.pct / 100) * barW;
-    const seg = `<rect x="${bx.toFixed(1)}" y="${barY}" width="${Math.max(w - 2, 1).toFixed(1)}" height="${barH}" rx="2" fill="${s.color}"/>`;
+    const seg = `<rect class="seg" style="animation-delay:${(0.5 + i * 0.1).toFixed(2)}s" x="${bx.toFixed(1)}" y="${barY}" width="${Math.max(w - 2, 1).toFixed(1)}" height="${barH}" rx="2" fill="${s.color}"/>`;
     bx += w;
     return seg;
   })
@@ -106,20 +108,38 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
     <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
       <path d="M34 0H0V34" fill="none" stroke="#FFFFFF" stroke-opacity=".04"/>
     </pattern>
+    <linearGradient id="shimmer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9B7BFF"/>
+      <stop offset="0.5" stop-color="#E9DEFF"/>
+      <stop offset="1" stop-color="#2CE59B"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1 0" dur="3.2s" repeatCount="indefinite"/>
+    </linearGradient>
   </defs>
   <style>
     text { font-family: -apple-system, "Segoe UI", Inter, Roboto, Arial, sans-serif; }
     .title { fill:#ECECF1; font-size:15px; font-weight:700; letter-spacing:.02em; }
-    .num { fill:#fff; font-size:34px; font-weight:800; letter-spacing:-.02em; }
+    .num { fill:#fff; font-size:38px; font-weight:800; letter-spacing:-.02em; }
     .lbl { fill:#9A9AB0; font-size:12px; letter-spacing:.04em; }
     .leg { fill:#9A9AB0; font-size:11px; }
     .foot { fill:#6E6E86; font-size:11px; }
+    .tile { opacity:0; animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes rise { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform: translateY(0); } }
+    .seg { transform: scaleX(0); transform-box: fill-box; transform-origin: left center;
+           animation: grow .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes grow { to { transform: scaleX(1); } }
+    .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+    @media (prefers-reduced-motion: reduce) {
+      .tile,.seg { animation: none; opacity:1; transform: none; }
+      .pulse { animation: none; }
+    }
   </style>
   <rect width="${W}" height="${H}" rx="18" fill="url(#bg)"/>
   <rect width="${W}" height="${H}" rx="18" fill="url(#grid)"/>
   <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="17" fill="none" stroke="#2A2A37"/>
-  <rect x="48" y="34" width="46" height="3" rx="1.5" fill="url(#brand)"/>
-  <text class="sans title" x="104" y="39">At a glance</text>
+  <rect x="48" y="34" width="46" height="3" rx="1.5" fill="url(#shimmer)"/>
+  <circle class="pulse" cx="112" cy="35.5" r="4" fill="#2CE59B"/>
+  <text class="sans title" x="126" y="39">At a glance</text>
   ${tiles.map(tile).join("")}
   ${segs}
   ${legend}
