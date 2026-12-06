@@ -2,6 +2,10 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-06: Marketplace listing (set-up session, 21:31 UTC)
+
+- Luca enabled two-factor authentication. The v0.2.0 release is now published to the GitHub Marketplace (categories Testing and Continuous integration); the release page shows the Marketplace badge. The listing URL could not be fetched from the cloud session (proxy), so check it at github.com/marketplace?query=mcp-gauntlet.
+
 ## 2026-12-06: case study run, interactive (set-up session, 16:10 to 16:30 UTC)
 
 - Luca merged PRs #7 and #8 and accepted the GitHub Marketplace Developer Agreement. The Marketplace listing is still blocked: GitHub requires two-factor authentication on the account first (Luca's step).
