@@ -2,6 +2,10 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-07: PR #10 merged (recorded 00:47 UTC by session_01LqfnhVy5MmHStDnT8vPaNN)
+
+- Luca merged mcp-gauntlet [PR #10](https://github.com/velutinous/mcp-gauntlet/pull/10) (vscode client) at 00:46 UTC; T6 done. It is on main but not yet in an npm release.
+
 ## 2026-12-06: scheduled work session (session_01LqfnhVy5MmHStDnT8vPaNN, started 22:39 UTC)
 
 **Resumed from:** the set-up session's 21:31 UTC entry (Marketplace listing live) and TASKS.json with T3 in review as PR #9, T6 and T7 ready. Not paused, no lock held; took the lock in commit af2e2ab. Usage: `get_session` returned no `rate_limit_info` this time, so usage was **not observable**; neither stop condition (overage in use, status not allowed) was reported.
