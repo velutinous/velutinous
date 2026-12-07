@@ -1,0 +1,103 @@
+# Progress log
+
+Newest first. Every entry links its evidence. Scheduled runs prepend here.
+
+## 2026-12-07: PR #10 merged (recorded 00:47 UTC by session_01LqfnhVy5MmHStDnT8vPaNN)
+
+- Luca merged mcp-gauntlet [PR #10](https://github.com/velutinous/mcp-gauntlet/pull/10) (vscode client) at 00:46 UTC; T6 done. It is on main but not yet in an npm release.
+
+## 2026-12-06: scheduled work session (session_01LqfnhVy5MmHStDnT8vPaNN, started 22:39 UTC)
+
+**Resumed from:** the set-up session's 21:31 UTC entry (Marketplace listing live) and TASKS.json with T3 in review as PR #9, T6 and T7 ready. Not paused, no lock held; took the lock in commit af2e2ab. Usage: `get_session` returned no `rate_limit_info` this time, so usage was **not observable**; neither stop condition (overage in use, status not allowed) was reported.
+
+**Review check:** mcp-gauntlet [PR #9](https://github.com/velutinous/mcp-gauntlet/pull/9) was merged by Luca at 17:55 UTC, so T3 is done. The case study found no false positives in mcp-gauntlet's rules, so nothing needed a fix or issue.
+
+**T6 (VS Code client rules): in review**
+- mcp-gauntlet [PR #10](https://github.com/velutinous/mcp-gauntlet/pull/10): new `vscode` client. `budget/tool-count` is an error for it above 128 tools, citing the VS Code docs ("A chat request can have a maximum of 128 tools enabled at a time", *Use tools in chat* FAQ). Read four VS Code / GitHub pages; none documents limits on tool names, schemas or description length, so none were added. Demo SVG regenerated (gains a VS Code column; rendered and checked).
+- `npm run lint` clean, `npm test` 57/57 locally; [CI green](https://github.com/velutinous/mcp-gauntlet/pull/10/checks) on all 7 OS/Node jobs plus dogfood. Assigned to `velutinous`.
+
+**T7 (article draft): in review**
+- [ops/drafts/article-spec-valid-mcp-servers.md](drafts/article-spec-valid-mcp-servers.md), built only from committed case-study data and docs/rules.md, with an AI-assistance note. Not posted anywhere.
+- Found while drafting: case-study/README.md gives `["string","null"]` as the sequential-thinking example; the committed surface shows `["boolean","string"]`. To fix in the next mcp-gauntlet PR.
+
+**Needs Luca:** review and merge PR #10; read the article draft and decide whether and where to publish.
+
+**Next:** no `ready` tasks remain (T9 is blocked on an API key and spend decision). The next run should fix the case-study README example, and the Monday weekly review should add new tasks from ROADMAP.md.
+
+## 2026-12-06: Marketplace listing (set-up session, 21:31 UTC)
+
+- Luca enabled two-factor authentication. The v0.2.0 release is now published to the GitHub Marketplace (categories Testing and Continuous integration); the release page shows the Marketplace badge. The listing URL could not be fetched from the cloud session (proxy), so check it at github.com/marketplace?query=mcp-gauntlet.
+
+## 2026-12-06: case study run, interactive (set-up session, 16:10 to 16:30 UTC)
+
+- Luca merged PRs #7 and #8 and accepted the GitHub Marketplace Developer Agreement. The Marketplace listing is still blocked: GitHub requires two-factor authentication on the account first (Luca's step).
+- Ran the Case study workflow ([47671359873](https://github.com/velutinous/mcp-gauntlet/actions/runs/47671359873) on main, then [47671549506](https://github.com/velutinous/mcp-gauntlet/actions/runs/47671549506) on a branch that prints results to the log, because artifact downloads are blocked from the cloud session). 10/10 servers connected, 0 errors, 5 warnings.
+- [PR #9](https://github.com/velutinous/mcp-gauntlet/pull/9): results and summary. T3 is in review.
+
+## 2026-12-06: automation verified (checked 11:35 UTC, set-up session)
+
+- **Verified.** The scheduler fired the daily report at 07:39 London ([ops/reports/2026-12-06.md](reports/2026-12-06.md), commit 353f19d) and the work session at 10:39 London (session_01LqfnhUWdMSqYbzZytx3fma). The work session resumed from the hand-fired run's saved state, took and released the lock (7984ff5, a2c7457) and opened PRs #7 and #8. Both scheduled tasks report `SUCCEEDED` for their last run.
+- T2 done: `mcp-gauntlet` 0.2.0 is on npm and `npx -y mcp-gauntlet@0.2.0 rules` runs (24 rules listed).
+
+## 2026-12-06: PR #7 merged (recorded 16:12 UTC by session_01LqfnhUWdMSqYbzZytx3fma)
+
+- Luca merged mcp-gauntlet [PR #7](https://github.com/velutinous/mcp-gauntlet/pull/7) at 16:09 UTC. The Case study workflow is now on main; it has not been run yet. T3 is `blocked` until Luca starts it, then `ready` for the next session to commit the results.
+- Luca also merged [PR #8](https://github.com/velutinous/mcp-gauntlet/pull/8) (animated README demo) at 2026-12-06T16:09:44Z; T5 done.
+
+## 2026-12-06: scheduled work session (session_01LqfnhUWdMSqYbzZytx3fma, started 10:39 UTC)
+
+**Resumed from:** the hand-fired run's state (T1 and T4 done, T3 ready with Luca's decision to run servers in GitHub Actions, T5 next) and the 07:39 daily report (commit 353f19d). Not paused, no lock held; took the lock in commit 7984ff5. Usage: `rate_limit_info.status` = allowed, `isUsingOverage` = false (five-hour window).
+
+**Automation verification, step 2:** this run was started by the scheduler at 10:39 UTC (not by hand) and picked up the saved state. With the hand-fired run and this one both completing from saved state, the work-session automation counts as verified.
+
+**Review check:** no tasks were in `review`. Found Dependabot PRs #1 and #2 already merged by Luca (02:22 and 02:25 UTC), so T8 is done; PR #6 (trusted publishing) merged 03:23 UTC.
+
+**T3 (case study), step 1: in review**
+- mcp-gauntlet [PR #7](https://github.com/velutinous/mcp-gauntlet/pull/7): manual `Case study` workflow, `case-study/servers.json` (10 pinned servers), `case-study/run-one.sh` (saves surface, JSON report, metadata and logs per server) and a method-only README. No third-party server was run in this session.
+- `npm run lint` clean, `npm test` 55/55 locally; runner tested against the local demo server and a missing command. [CI green](https://github.com/velutinous/mcp-gauntlet/pull/7/checks) on all 7 jobs plus dogfood. The workflow itself cannot run until it is on main.
+
+**T5 (README demo): in review**
+- mcp-gauntlet [PR #8](https://github.com/velutinous/mcp-gauntlet/pull/8): `scripts/demo-svg.mjs` renders `assets/demo.svg` from a real demo-server run (animated, wrapped, reduced-motion aware); a test fails if it goes stale. `npm test` 56/56 locally; [CI green](https://github.com/velutinous/mcp-gauntlet/pull/8/checks) on all 7 OS/Node jobs (Windows included) plus dogfood. Not yet viewed on github.com itself.
+
+**Needs Luca:** review and merge PR #7 and PR #8, then run Actions > Case study > Run workflow.
+
+**Next:** after the case-study run, commit the results and write the findings (T3). Otherwise T6 (VS Code client rules, research first).
+
+## 2026-12-06: automation verification, step 1 of 2 (checked 03:04 UTC)
+
+- The hand-fired run (session_01LqfnhVdfJSxy32mo3TUXoC) started from the set-up session's saved state, took `ops/LOCK.json` (commit 046ab3b), released it (8c3a3ed), updated TASKS.json and PROGRESS.md, recorded usage (allowed, no overage) and opened [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4), which Luca merged.
+- Not yet verified: a **scheduled** firing that resumes from this state. Next checks: daily report 07:39 and work session 10:39 London.
+
+## 2026-12-06: scheduled work session (session_01LqfnhVdfJSxy32mo3TUXoC, started 02:18 UTC)
+
+**Resumed from:** the set-up session's state (T1 in review as mcp-gauntlet PR #3; T3 next). No lock was held, not paused. Usage: `rate_limit_info.status` = allowed, `isUsingOverage` = false (five-hour window).
+
+**Review check**
+- T1 / [PR #3](https://github.com/velutinous/mcp-gauntlet/pull/3): still open, no comments or reviews, mergeable. Nothing to fix.
+
+**T3 (case study): blocked, attempt 1**
+- Wrote a runner and a pinned list of 10 credential-free servers, but the session's permission check refused to download and run the third-party packages. Nothing was run and nothing was committed; no results exist. Needs Luca's decision (see the T3 note in TASKS.json). Luca chose (02:23 UTC) to run them in a manual GitHub Actions workflow; T3 is back to `ready` for the next session, since this one had used its two tasks.
+
+**T4 (shipped for review)**
+- mcp-gauntlet [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4): `--surface` now also accepts a raw `tools/list` result (bare or in its JSON-RPC response) or a plain array of tools, with clear errors for other shapes. `npm run lint` clean; `npm test` 52/52 passing locally (Node 22, Linux). [CI green on all 7 OS/Node jobs plus dogfood](https://github.com/velutinous/mcp-gauntlet/pull/4/checks) (head 8c5d3dd), mergeable.
+
+**Later in the session:** Luca merged PR #3 (T1 done, 02:34 UTC). That conflicted with PR #4 in `CHANGELOG.md` and `src/cli.ts`; merged main into the PR #4 branch keeping both sides, 55/55 tests pass locally. CI passed on that head and Luca merged PR #4 at 02:39 UTC (T4 done).
+
+**Next:** T3, starting with the manual-dispatch case-study workflow in mcp-gauntlet.
+
+## 2026-12-06: set-up session (interactive, started 02:10 UTC)
+
+**Inspected**
+- 31 repositories under `velutinous` (about 19 public projects, most created 2026-12-04 to 06), Wardon (private, about 21k lines, commercial SaaS with Stripe), and the profile repository.
+- Environment: Claude Code 2.1.337 in an Anthropic cloud session, Node 22, `gh` limited to attached repositories, cloud scheduled tasks available, no scheduled tasks existed yet.
+
+**Decided**
+- Flagship: `mcp-gauntlet`. Supporting slot left empty. Other projects maintenance-only. Reasoning and scores in `ops/ROADMAP.md`.
+
+**Shipped**
+- mcp-gauntlet [PR #3](https://github.com/velutinous/mcp-gauntlet/pull/3): new `budget/tool-count` rule (OpenAI rejects more than 128 tools; warn above 40). 42/42 tests pass locally; [CI green on all 7 OS/Node jobs plus the dogfood job](https://github.com/velutinous/mcp-gauntlet/actions/runs/47597267518). Waiting for Luca's review.
+- Created the tracking files: `CLAUDE.md`, `ops/ROADMAP.md`, `ops/TASKS.json`, `ops/PROGRESS.md`, `ops/ACHIEVEMENTS.md`, `ops/RUNBOOK.md`.
+
+**Automation**: see the verification entry below once runs have happened.
+
+**Next:** T3, the case study against real MCP servers.

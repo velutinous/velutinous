@@ -1,0 +1,158 @@
+{
+  "schema": "Tasks are picked in priority order (1 = highest) among status 'ready'. Statuses: ready, in_progress, review (PR open, waiting for Luca), blocked (needs Luca or something external), done. attempts counts runs that tried and failed; at 3 a task becomes blocked with a note.",
+  "paused": false,
+  "updated": "2026-12-07T00:46:25Z",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "mcp-gauntlet: rule for per-request tool-count caps",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 1,
+      "status": "done",
+      "acceptance": [
+        "Error for OpenAI above 128 tools, warning above budget.tools (default 40)",
+        "Sources cited in docs/rules.md",
+        "Tests for both thresholds; full suite passes in CI"
+      ],
+      "evidence": [
+        "https://github.com/velutinous/mcp-gauntlet/pull/3"
+      ],
+      "attempts": 0,
+      "notes": "Merged by Luca 2026-12-06 02:34 UTC; released as 0.2.0 in the CHANGELOG."
+    },
+    {
+      "id": "T3",
+      "title": "Case study: run mcp-gauntlet against 8+ real open-source MCP servers",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "At least 8 servers that install from npm or PyPI without credentials (start with the modelcontextprotocol/servers reference servers)",
+        "Raw JSON output for each committed under case-study/results/ with the server version and date",
+        "case-study/README.md summarises findings per client, and separates real bugs from rule false positives",
+        "Every false positive found becomes a fix or an issue in mcp-gauntlet"
+      ],
+      "evidence": [
+        "https://github.com/velutinous/mcp-gauntlet/actions/runs/47671549506",
+        "https://github.com/velutinous/mcp-gauntlet/pull/7",
+        "https://github.com/velutinous/mcp-gauntlet/pull/9"
+      ],
+      "attempts": 1,
+      "notes": "Ran 2026-12-06 16:10 UTC (set-up session, at Luca's request): 10/10 servers connect; 0 errors; 5 warnings (2 Gemini-subset candidates: @playwright/mcp browser_drop.data free-form object, server-sequential-thinking type arrays; 3 budget notes). Results and summary in PR #9. Next: after merge, T7 article draft, and draft (not file) upstream reports for the 2 Gemini candidates once reproducible. PR #9 merged by Luca 2026-12-06T17:55:40Z. No false positives found, so no fix/issue needed. Upstream report drafts for the 2 Gemini candidates are folded into T7's follow-up."
+    },
+    {
+      "id": "T4",
+      "title": "mcp-gauntlet: accept a raw tools/list JSON file with --surface",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 3,
+      "status": "done",
+      "acceptance": [
+        "--surface accepts either an inspect --json dump or a plain tools/list result ({tools:[...]}) or a bare array",
+        "Clear error for anything else",
+        "Tests for all three shapes"
+      ],
+      "evidence": [
+        "https://github.com/velutinous/mcp-gauntlet/pull/4"
+      ],
+      "attempts": 0,
+      "notes": "Merged by Luca 2026-12-06 02:39 UTC after CI passed on the merged-main head (92585f3)."
+    },
+    {
+      "id": "T5",
+      "title": "mcp-gauntlet: demo recording for the README",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 4,
+      "status": "done",
+      "acceptance": [
+        "A short terminal recording (SVG or GIF) generated from a real run of the demo server, reproducible by a script in the repo",
+        "README shows it above the fold"
+      ],
+      "evidence": [
+        "https://github.com/velutinous/mcp-gauntlet/pull/8"
+      ],
+      "attempts": 0,
+      "notes": "PR #8: scripts/demo-svg.mjs generates assets/demo.svg from a real demo-server run; a test fails if it goes stale. 56/56 tests locally. Merged by Luca 2026-12-06T16:09:44Z."
+    },
+    {
+      "id": "T6",
+      "title": "mcp-gauntlet: VS Code / GitHub Copilot client rules",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 5,
+      "status": "done",
+      "acceptance": [
+        "New client id 'vscode' selectable with --clients",
+        "Each rule cites VS Code documentation or a maintainer statement",
+        "Tests; docs/rules.md updated"
+      ],
+      "evidence": [
+        "https://github.com/velutinous/mcp-gauntlet/pull/10"
+      ],
+      "attempts": 0,
+      "notes": "PR #10 (2026-12-06 22:45 UTC): new 'vscode' client; budget/tool-count is an error above 128 tools, citing the VS Code 'Use tools in chat' FAQ. VS Code docs state no name-length, schema or description limits, so none were added. 57/57 tests locally. Merged by Luca 2026-12-07T00:46:08Z."
+    },
+    {
+      "id": "T7",
+      "title": "Draft article: spec-valid MCP servers that still break in real clients",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 6,
+      "status": "review",
+      "acceptance": [
+        "Draft in ops/drafts/ using only case-study data that is committed",
+        "States that the tool was built with AI assistance"
+      ],
+      "evidence": [
+        "ops/drafts/article-spec-valid-mcp-servers.md"
+      ],
+      "attempts": 0,
+      "notes": "Draft written 2026-12-06 from committed case-study data only; states AI assistance. Luca decides whether and where to publish. Found a small error in case-study/README.md (sequential-thinking example should be [\"boolean\",\"string\"]); fold the fix into the next mcp-gauntlet PR."
+    },
+    {
+      "id": "T2",
+      "title": "Publish mcp-gauntlet to npm",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 2,
+      "status": "done",
+      "acceptance": [
+        "npx mcp-gauntlet runs the published package",
+        "Release workflow publishes with npm provenance on version tags"
+      ],
+      "evidence": [
+        "https://www.npmjs.com/package/mcp-gauntlet",
+        "https://github.com/velutinous/mcp-gauntlet/pull/6"
+      ],
+      "attempts": 0,
+      "notes": "0.2.0 published to npm 03:07 UTC (registry time field), with trusted-publishing staging from PR #6. Verified 11:35 UTC: `npx -y mcp-gauntlet@0.2.0 rules` lists 24 rules. The 0.2.0 tarball has no provenance attestation; later releases through the workflow should carry one, check on the next release."
+    },
+    {
+      "id": "T8",
+      "title": "Review Dependabot PRs #1 and #2 (actions/checkout and setup-node v4 to v7)",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 7,
+      "status": "done",
+      "acceptance": [
+        "CI passes on each",
+        "Luca merges or closes"
+      ],
+      "evidence": [
+        "https://github.com/velutinous/mcp-gauntlet/pull/1",
+        "https://github.com/velutinous/mcp-gauntlet/pull/2"
+      ],
+      "attempts": 0,
+      "notes": "Luca merged both on 2026-12-06 (#2 at 02:22 UTC, #1 at 02:25 UTC). Recorded 10:45 UTC."
+    },
+    {
+      "id": "T9",
+      "title": "Empirically verify client rules against the real APIs",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 8,
+      "status": "blocked",
+      "acceptance": [
+        "A script sends each failing fixture to OpenAI, Anthropic and Gemini and records the actual error",
+        "Results committed with dates"
+      ],
+      "evidence": [],
+      "attempts": 0,
+      "notes": "Would be the strongest differentiator, but needs API keys and a small spend. Budget is \u00a30, so proposed only. Free tiers (Gemini) may make part of it possible; ask Luca."
+    }
+  ]
+}
