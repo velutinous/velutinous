@@ -64,5 +64,5 @@
     </g>
   <rect class="seg" style="animation-delay:0.50s" x="48.0" y="168" width="677.1" height="10" rx="2" fill="#f1e05a"/><rect class="seg" style="animation-delay:0.60s" x="727.1" y="168" width="40.4" height="10" rx="2" fill="#e34c26"/><rect class="seg" style="animation-delay:0.70s" x="769.6" y="168" width="40.4" height="10" rx="2" fill="#563d7c"/>
   <g transform="translate(48,202)"><circle cx="5" cy="-4" r="5" fill="#f1e05a"/><text class="leg" x="16" y="0">JavaScript 89%</text></g><g transform="translate(198,202)"><circle cx="5" cy="-4" r="5" fill="#e34c26"/><text class="leg" x="16" y="0">HTML 6%</text></g><g transform="translate(348,202)"><circle cx="5" cy="-4" r="5" fill="#563d7c"/><text class="leg" x="16" y="0">CSS 6%</text></g>
-  <text class="sans foot" x="812" y="202" text-anchor="end">updated 2026-12-06 · self-hosted</text>
+  <text class="sans foot" x="812" y="202" text-anchor="end">updated 2026-12-07 · self-hosted</text>
 </svg>
