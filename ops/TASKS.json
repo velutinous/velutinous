@@ -193,7 +193,7 @@
       "title": "Rule freshness check: scheduled job re-reads each cited source and opens an issue when it changes",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 7,
-      "status": "ready",
+      "status": "in_progress",
       "acceptance": [
         "docs/rules.md sources listed in a machine-readable file with a content hash",
         "Scheduled workflow compares hashes and opens or updates one issue listing changed sources",
