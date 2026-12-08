@@ -193,30 +193,51 @@
       "title": "Rule freshness check: scheduled job re-reads each cited source and opens an issue when it changes",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 7,
-      "status": "in_progress",
+      "status": "review",
       "acceptance": [
         "docs/rules.md sources listed in a machine-readable file with a content hash",
         "Scheduled workflow compares hashes and opens or updates one issue listing changed sources",
         "Tested locally with a fixture; no network in unit tests"
       ],
-      "evidence": [],
+      "evidence": [
+        "https://github.com/velutinous/mcp-gauntlet/pull/14",
+        "Rule sources check on PR #14 passed against the live page in Actions (2026-12-08), after its first run caught the VS Code page 404"
+      ],
       "attempts": 0,
-      "notes": "From ROADMAP 90-day milestone. Added 2026-12-08 so the next run has ready work; weekly review may re-rank."
+      "notes": "From ROADMAP 90-day milestone. Added 2026-12-08 so the next run has ready work; weekly review may re-rank. 2026-12-08 (session_01LqfnhTh2ABKjQuL2C3RkMZ): implemented as pinned passages, not whole-page hashes (pages change markup weekly; a hash would file noise). Only the VS Code source is pinned so far; see T14. Issue creation runs only on main, unverified until a dispatch after merge."
     },
     {
       "id": "T13",
       "title": "Draft upstream issues for the two Gemini schema candidates (playwright browser_drop, sequential-thinking type arrays)",
       "repo": "velutinous/velutinous",
       "priority": 8,
-      "status": "ready",
+      "status": "review",
       "acceptance": [
         "Drafts in ops/drafts/, each with the exact schema excerpt and the mcp-gauntlet finding",
         "Clearly says not reproduced against the Gemini API",
         "Not filed: Luca reviews first"
       ],
+      "evidence": [
+        "ops/drafts/upstream-issue-playwright-browser-drop.md",
+        "ops/drafts/upstream-issue-sequential-thinking-type-arrays.md"
+      ],
+      "attempts": 0,
+      "notes": "From ROADMAP 30-day milestone (2 draft upstream issues). Added 2026-12-08. 2026-12-08: both drafted, not filed. Recommendation in each: hold until reproduced against Gemini (T9). Note the playwright 'data' param is a map (additionalProperties: string), and sequential-thinking's [boolean,string] looks deliberate; drafts say so."
+    },
+    {
+      "id": "T14",
+      "title": "Pin the remaining rule sources in docs/sources.json (MCP spec tool names, Anthropic/OpenAI name regex, OpenAI 128-tool error, Gemini names/enums, Claude Code prefix, Cursor 60-char)",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 7,
+      "status": "ready",
+      "acceptance": [
+        "Each rule in docs/rules.md that rests on a public page has a sources.json entry with a URL and the exact passage, confirmed on the live page",
+        "Sources that are forum threads or error reports with no stable page are listed in docs/rules.md as unpinned, with a reason",
+        "Rule sources check passes on the PR"
+      ],
       "evidence": [],
       "attempts": 0,
-      "notes": "From ROADMAP 30-day milestone (2 draft upstream issues). Added 2026-12-08."
+      "notes": "Follow-up to T12 (PR #14). Needs PR #14 merged first or stacked on its branch. Verify passages with web-fetch; the cloud sandbox has no direct internet, but the PR check fetches from Actions."
     }
   ]
 }

@@ -2,6 +2,24 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-08: scheduled work session (session_01LqfnhTh2ABKjQuL2C3RkMZ, started 22:39 UTC)
+
+**Resumed from:** the 10:39 UTC run (session_01LqfnhV3fQYjp56impv4fe3), which left T10 and T11 in review as PRs #12 and #13, T12 and T13 ready, and the lock released. Not paused, no lock; took it in commit on this branch. Usage: `rate_limit_info.status` = allowed, `isUsingOverage` = false (five-hour window).
+
+**Review check:** PRs #12 and #13 are unmerged with no comments. Their macOS jobs were *cancelled*, not failed: "The job was not acquired by Runner of type hosted even after multiple attempts" (GitHub macOS capacity). Re-ran the failed jobs on runs [48042411045](https://github.com/velutinous/mcp-gauntlet/actions/runs/48042411045) and [48042590856](https://github.com/velutinous/mcp-gauntlet/actions/runs/48042590856); still queued when recorded. All other jobs green. T7 (article) still waits on Luca.
+
+**T12 (rule freshness check): in review.** mcp-gauntlet [PR #14](https://github.com/velutinous/mcp-gauntlet/pull/14): `docs/sources.json` pins each cited page to the passages a rule relies on; `scripts/check-sources.mjs` checks them; `.github/workflows/sources.yml` runs weekly (Mon 06:17 UTC) and opens or updates one "Rule sources changed" issue, and runs on PRs that touch the check. Decision: pinned passages instead of whole-page hashes, which would fire nearly every week (recorded in mcp-gauntlet PROGRESS.md and the PR).
+- **It found a real change on its first run:** the VS Code page that `budget/tool-count` cites returned HTTP 404 from Actions. VS Code moved it to [/docs/agents/run/tools](https://code.visualstudio.com/docs/agents/run/tools) and dropped the "maximum of 128 tools enabled at a time" sentence; it still documents the `Cannot have more than 128 tools per request` error. The PR updates the citation, the code comment and the pinned passage; the check then passed against the live page in Actions.
+- Local: `npm run lint` clean, `npm test` 65/65 (8 new offline tests; they caught `&ldquo;` not being decoded). Other CI jobs were still running when recorded. Issue creation only runs on main, so it is unverified until someone runs the workflow once after merging.
+
+**T13 (draft upstream issues): in review.** [playwright browser_drop](drafts/upstream-issue-playwright-browser-drop.md) and [sequential-thinking type arrays](drafts/upstream-issue-sequential-thinking-type-arrays.md). Not filed. Both recommend holding until reproduced against Gemini (T9 is blocked), because each is a compatibility risk, not an observed failure.
+
+**Backlog:** added T14 (pin the remaining rule sources), ready.
+
+**Needs Luca:** review/merge PRs #12, #13, #14 (#12 and #13 also touch CHANGELOG Unreleased, so later merges need a small conflict fix); after merging #14, press **Run workflow** on "Rule sources" once; decide on the T13 drafts and T7 article; publish 0.3.0 to npm by hand.
+
+**Next:** check macOS reruns and PR CI; resolve CHANGELOG conflicts after the first merge; then T14.
+
 ## 2026-12-08: scheduled work session (session_01LqfnhV3fQYjp56impv4fe3, started 10:39 UTC)
 
 **Resumed from:** the 07:45 daily report (commit 9f09ec4) and the 7 Dec 10:39 run (session_01LqfnhSNA43aBBxmEFfDfQK), which hit the weekly limit after taking the lock: no PR, lock left behind (expired 7 Dec 15:01 UTC). TASKS.json had T7 in review, T9 blocked, nothing ready. Not paused; took the expired lock over in commit 1c01c56. Usage: `rate_limit_info.status` = allowed, `isUsingOverage` = false (five-hour window).
