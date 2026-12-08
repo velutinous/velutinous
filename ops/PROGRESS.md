@@ -2,6 +2,24 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-08: scheduled work session (session_01LqfnhV3fQYjp56impv4fe3, started 10:39 UTC)
+
+**Resumed from:** the 07:45 daily report (commit 9f09ec4) and the 7 Dec 10:39 run (session_01LqfnhSNA43aBBxmEFfDfQK), which hit the weekly limit after taking the lock: no PR, lock left behind (expired 7 Dec 15:01 UTC). TASKS.json had T7 in review, T9 blocked, nothing ready. Not paused; took the expired lock over in commit 1c01c56. Usage: `rate_limit_info.status` = allowed, `isUsingOverage` = false (five-hour window).
+
+**Recorded:** PR #11 (release 0.3.0) merged 7 Dec 02:10 UTC; [v0.3.0](https://github.com/velutinous/mcp-gauntlet/releases/tag/v0.3.0) is on GitHub. ACHIEVEMENTS: case study and the 0.2.0/0.3.0 release rows marked earned.
+
+**Correction to the 8 Dec daily report:** 0.3.0 is **not** waiting under Staged Packages. The [release run](https://github.com/velutinous/mcp-gauntlet/actions/runs/47733814224) log shows `npm stage publish` failed with `E401 Unable to authenticate`; the step only looks green because of `continue-on-error`. The registry has `latest: 0.2.0` and no staged 0.3.0. To get 0.3.0 on npm, Luca runs `npm publish --access public` from the v0.3.0 tag (or sets up a trusted publisher).
+
+**T10 (new, from the T7 note): in review.** The wrong `["string","null"]` example was not only in the case-study README: the `schema/gemini-subset` rule printed that fixed text and a `nullable` fix for every server. mcp-gauntlet [PR #12](https://github.com/velutinous/mcp-gauntlet/pull/12) makes it name the real type array and pointer and give only applicable fixes; README, docs/rules.md and CHANGELOG updated. `npm run lint` clean, `npm test` 59/59 locally (2 new tests). CI: 7 of 8 jobs green when recorded, macOS Node 24 still queued.
+
+**T11 (new): in review.** mcp-gauntlet [PR #13](https://github.com/velutinous/mcp-gauntlet/pull/13): the release workflow now writes a warning annotation and job-summary note when npm staging fails. YAML parses; actionlint was installed but running it was refused by the session's permission check, so the step is unverified until the next run on main. CI for the PR was still running when recorded (it does not exercise release.yml). PRs #12 and #13 both add an Unreleased CHANGELOG section and edit PROGRESS.md, so whichever merges second needs a small conflict fix (the next run can do it).
+
+**Backlog:** added T12 (rule freshness check, ROADMAP 90-day) and T13 (draft upstream issues for the two Gemini candidates, ROADMAP 30-day) as `ready`.
+
+**Needs Luca:** review and merge PRs #12 and #13; publish 0.3.0 to npm by hand; T7 article decision; the usage question from the daily report.
+
+**Next:** check PRs #12/#13 (resolve the CHANGELOG conflict after the first merges), then T12.
+
 ## 2026-12-07: PR #10 merged (recorded 00:47 UTC by session_01LqfnhVy5MmHStDnT8vPaNN)
 
 - Luca merged mcp-gauntlet [PR #10](https://github.com/velutinous/mcp-gauntlet/pull/10) (vscode client) at 00:46 UTC; T6 done. It is on main but not yet in an npm release.

@@ -8,8 +8,8 @@ Status: **planned**, **in progress**, **submitted**, **earned**. Evidence is req
 |-|-|-|-|-|
 | mcp-gauntlet 0.1.0 released | Tagged release with CI passing | Done before this tracker started | earned | [v0.1.0](https://github.com/velutinous/mcp-gauntlet/releases/tag/v0.1.0) |
 | mcp-gauntlet on npm | `npx mcp-gauntlet` works | Done (TASKS T2) | earned | [npm 0.2.0](https://www.npmjs.com/package/mcp-gauntlet) |
-| Case study on real servers | 8+ servers, raw output committed | TASKS T3: 10 servers run, results in review | in progress | [PR #7](https://github.com/velutinous/mcp-gauntlet/pull/7), [PR #9](https://github.com/velutinous/mcp-gauntlet/pull/9) |
-| mcp-gauntlet 0.2.0 | New rules, static input, demo | T1, T4, T5 merged; not yet released | in progress | [PR #3](https://github.com/velutinous/mcp-gauntlet/pull/3), [PR #4](https://github.com/velutinous/mcp-gauntlet/pull/4), [PR #8](https://github.com/velutinous/mcp-gauntlet/pull/8) |
+| Case study on real servers | 8+ servers, raw output committed | TASKS T3: 10 servers run, results merged 2026-12-06 | earned | [PR #7](https://github.com/velutinous/mcp-gauntlet/pull/7), [PR #9](https://github.com/velutinous/mcp-gauntlet/pull/9) |
+| mcp-gauntlet 0.2.0 / 0.3.0 | New rules, static input, demo | T1, T4, T5, T6 released in v0.3.0 on GitHub (2026-12-07); npm still at 0.2.0 | earned (GitHub release) | [v0.3.0](https://github.com/velutinous/mcp-gauntlet/releases/tag/v0.3.0), [PR #11](https://github.com/velutinous/mcp-gauntlet/pull/11) |
 | Listed on GitHub Marketplace | Action published from a release | Done 2026-12-06 (Testing, Continuous integration) | earned | [v0.2.0 release (Marketplace badge)](https://github.com/velutinous/mcp-gauntlet/releases/tag/v0.2.0) |
 | First accepted upstream contribution | A maintainer merges a PR or confirms an issue we found | Case-study findings, drafted for Luca's review | planned | |
 | First outside user | An issue, PR, star from someone we did not ask, or a dependent repo | Make it useful and findable | planned | |

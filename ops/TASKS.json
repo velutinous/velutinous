@@ -104,7 +104,7 @@
         "ops/drafts/article-spec-valid-mcp-servers.md"
       ],
       "attempts": 0,
-      "notes": "Draft written 2026-12-06 from committed case-study data only; states AI assistance. Luca decides whether and where to publish. Found a small error in case-study/README.md (sequential-thinking example should be [\"boolean\",\"string\"]); fold the fix into the next mcp-gauntlet PR."
+      "notes": "Draft written 2026-12-06 from committed case-study data only; states AI assistance. Luca decides whether and where to publish. Found a small error in case-study/README.md (sequential-thinking example should be [\"boolean\",\"string\"]); fold the fix into the next mcp-gauntlet PR. 2026-12-08: the case-study README fix is in mcp-gauntlet PR #12. Still waiting for Luca's publish decision."
     },
     {
       "id": "T2",
@@ -152,7 +152,71 @@
       ],
       "evidence": [],
       "attempts": 0,
-      "notes": "Would be the strongest differentiator, but needs API keys and a small spend. Budget is \u00a30, so proposed only. Free tiers (Gemini) may make part of it possible; ask Luca."
+      "notes": "Would be the strongest differentiator, but needs API keys and a small spend. Budget is £0, so proposed only. Free tiers (Gemini) may make part of it possible; ask Luca."
+    },
+    {
+      "id": "T10",
+      "title": "gemini-subset: report the actual type array and only applicable fixes; fix case-study README example",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 6,
+      "status": "review",
+      "acceptance": [
+        "Message names the real type array and pointer",
+        "nullable fix suggested only for [T,\"null\"] pairs",
+        "Tests cover both cases",
+        "case-study README matches committed data"
+      ],
+      "evidence": [
+        "https://github.com/velutinous/mcp-gauntlet/pull/12"
+      ],
+      "attempts": 0,
+      "notes": "Found from the T7 note: the rule message itself hardcoded [\"string\",\"null\"]. lint clean, 59/59 tests locally."
+    },
+    {
+      "id": "T11",
+      "title": "Release workflow: visible warning when npm staging fails",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 5,
+      "status": "review",
+      "acceptance": [
+        "Failed npm step produces a ::warning annotation and job-summary note",
+        "GitHub release still never blocked by npm"
+      ],
+      "evidence": [
+        "https://github.com/velutinous/mcp-gauntlet/pull/13"
+      ],
+      "attempts": 0,
+      "notes": "0.3.0 release run log: npm stage publish failed E401, hidden by continue-on-error. Nothing is staged on npm. Workflow YAML parses; actionlint could not be run (blocked in session); verified only by the next run on main after merge."
+    },
+    {
+      "id": "T12",
+      "title": "Rule freshness check: scheduled job re-reads each cited source and opens an issue when it changes",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 7,
+      "status": "ready",
+      "acceptance": [
+        "docs/rules.md sources listed in a machine-readable file with a content hash",
+        "Scheduled workflow compares hashes and opens or updates one issue listing changed sources",
+        "Tested locally with a fixture; no network in unit tests"
+      ],
+      "evidence": [],
+      "attempts": 0,
+      "notes": "From ROADMAP 90-day milestone. Added 2026-12-08 so the next run has ready work; weekly review may re-rank."
+    },
+    {
+      "id": "T13",
+      "title": "Draft upstream issues for the two Gemini schema candidates (playwright browser_drop, sequential-thinking type arrays)",
+      "repo": "velutinous/velutinous",
+      "priority": 8,
+      "status": "ready",
+      "acceptance": [
+        "Drafts in ops/drafts/, each with the exact schema excerpt and the mcp-gauntlet finding",
+        "Clearly says not reproduced against the Gemini API",
+        "Not filed: Luca reviews first"
+      ],
+      "evidence": [],
+      "attempts": 0,
+      "notes": "From ROADMAP 30-day milestone (2 draft upstream issues). Added 2026-12-08."
     }
   ]
 }
