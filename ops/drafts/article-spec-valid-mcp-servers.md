@@ -10,8 +10,8 @@ The Model Context Protocol lets a tool server describe its tools once and be use
 
 A few examples, each with its source in mcp-gauntlet's [rules reference](https://github.com/velutinous/mcp-gauntlet/blob/main/docs/rules.md):
 
-- **Names.** MCP allows tool names of up to 128 characters including dots. The Anthropic and OpenAI APIs accept `^[a-zA-Z0-9_-]{1,64}$`. So `issues.search` is a valid MCP name that both APIs reject.
-- **Prefixes.** Claude Code shows the model each tool as `mcp__<server>__<tool>`, and that full string must fit in 64 characters. A 49-character tool name is fine until a user registers the server as `acme-tracker`; then the API call fails with `tools.N.custom.name: String should have at most 64 characters`, and the whole tool list is rejected, not just one tool. Cursor has its own combined limit of 60 characters, above which the model sees a truncated, hashed name.
+- **Names.** MCP allows tool names of up to 128 characters including dots. The Anthropic API accepts `^[a-zA-Z0-9_-]{1,128}$` and the OpenAI API the same characters up to 64. So `issues.search` is a valid MCP name that both APIs reject.
+- **Prefixes.** Cursor limits the server name plus the tool name to 60 characters. A 49-character tool name is fine until a user registers the server as `acme-tracker`; then the model sees a truncated, hashed name. Claude Code shows the model each tool as `mcp__<server>__<tool>`, which must fit in 128 characters (it used to be 64; current Claude Code leaves an over-long tool out). And a name of 65 to 128 characters works with Claude but is rejected by OpenAI, which still allows 64.
 - **Schemas.** `{"type": "array"}` without `items` is valid JSON Schema. OpenAI rejects the whole request with `array schema missing items`. Gemini accepts `enum` only on strings.
 - **Size.** The OpenAI API rejects a request with more than 128 tools, and VS Code documents the same cap per chat request ("A chat request can have a maximum of 128 tools enabled at a time"). That cap is shared by every server the user has turned on.
 

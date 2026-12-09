@@ -2,6 +2,21 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-09: scheduled work session (session_01LqfnhVinNrfFDQVxqwZtxi, started 10:39 UTC)
+
+**Resumed from:** Luca's interactive session this morning (session_01LqfnhWWXTtP5FaEnG5TKaV, commit b8d1912): PRs #12-#14 merged, macOS checks optional, T14 ready, lock released. Not paused, no lock; took it in commit on this branch. Usage: `rate_limit_info.status` = allowed, `isUsingOverage` = false (five-hour window).
+
+**Review check:** T7 (article) and T13 (upstream drafts) still wait on Luca; no PRs open.
+
+**T14 (pin rule sources): in review.** mcp-gauntlet [PR #16](https://github.com/velutinous/mcp-gauntlet/pull/16) pins 6 more sources (MCP spec tool names, Anthropic name regex, Claude Code name limit, OpenAI function name from its SDK source, Gemini FunctionDeclaration, Cursor's 60-char forum reply). docs/rules.md lists what stays unpinned: OpenAI's 128-tool cap and Gemini's enum rule (known only from API errors).
+- **It found a real rule error.** Anthropic's Define tools page now gives `^[a-zA-Z0-9_-]{1,128}$` and Claude Code's error reference says "the API accepts at most 128", so mcp-gauntlet was reporting false errors for Claude on 65-128 char names and for Claude Code above 64. Fixed in the same PR: `name/api-charset` is OpenAI-only for length (still 64), `name/claude-code-prefix` fires above 128. The README "Why" example and demo SVG used the old limit and were updated (demo: 4 errors to 3). The T7 article draft had the same claim; corrected in ops/drafts.
+- **Verification:** `npm run lint` clean, `npm test` 69/69 locally (4 new/changed tests). Rule sources check on the PR: 7/7 ok after two fixes for Gemini (Vertex v1beta1 URLs return 404; the Gemini Enterprise page words the character list differently, so only the start character and 64 limit are pinned). Required CI (Linux 20/22/24, Windows 22/24, dogfood) green on 30bc2fb; a docs-only commit (51e94c8) followed, CI re-running when recorded; macOS queued.
+- **Unverified:** when Anthropic changed the limit (sources give no date), and whether Gemini accepts `:` (T9).
+
+**Needs Luca:** review/merge PR #16; this changes rule results, so it is worth a 0.3.1 release afterwards. Still: publish 0.3.0 to npm by hand; T7 and T13 decisions.
+
+**Next:** after #16 merges, a patch release (bump to 0.3.1 + CHANGELOG) as a PR; the case study needs no re-run (no finding there depended on the 64 limits).
+
 ## 2026-12-09: macOS checks made optional; PRs #12-#14 merged (session_01LqfnhWWXTtP5FaEnG5TKaV)
 
 **Asked by Luca** ("Fix" on the 9 Dec daily report).

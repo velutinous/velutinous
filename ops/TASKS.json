@@ -229,15 +229,19 @@
       "title": "Pin the remaining rule sources in docs/sources.json (MCP spec tool names, Anthropic/OpenAI name regex, OpenAI 128-tool error, Gemini names/enums, Claude Code prefix, Cursor 60-char)",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 7,
-      "status": "in_progress",
+      "status": "review",
       "acceptance": [
         "Each rule in docs/rules.md that rests on a public page has a sources.json entry with a URL and the exact passage, confirmed on the live page",
         "Sources that are forum threads or error reports with no stable page are listed in docs/rules.md as unpinned, with a reason",
         "Rule sources check passes on the PR"
       ],
-      "evidence": [],
-      "attempts": 0,
-      "notes": "Follow-up to T12 (PR #14). Needs PR #14 merged first or stacked on its branch. Verify passages with web-fetch; the cloud sandbox has no direct internet, but the PR check fetches from Actions."
+      "evidence": [
+        "https://github.com/velutinous/mcp-gauntlet/pull/16",
+        "Rule sources check on the PR (30bc2fb): 7 of 7 sources ok",
+        "npm run lint clean; npm test 69/69 locally"
+      ],
+      "attempts": 1,
+      "notes": "Follow-up to T12 (PR #14). Needs PR #14 merged first or stacked on its branch. Verify passages with web-fetch; the cloud sandbox has no direct internet, but the PR check fetches from Actions. 2026-12-09: PR #16. Pinning found Anthropic and Claude Code now allow 128-char tool names (was 64); name/api-charset and name/claude-code-prefix fixed in the same PR. Gemini charset left unpinned (wording differs across Google pages; Vertex v1beta1 URLs 404)."
     }
   ]
 }
