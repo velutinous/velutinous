@@ -229,7 +229,7 @@
       "title": "Pin the remaining rule sources in docs/sources.json (MCP spec tool names, Anthropic/OpenAI name regex, OpenAI 128-tool error, Gemini names/enums, Claude Code prefix, Cursor 60-char)",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 7,
-      "status": "ready",
+      "status": "in_progress",
       "acceptance": [
         "Each rule in docs/rules.md that rests on a public page has a sources.json entry with a URL and the exact passage, confirmed on the live page",
         "Sources that are forum threads or error reports with no stable page are listed in docs/rules.md as unpinned, with a reason",
