@@ -1,7 +1,7 @@
 {
   "schema": "Tasks are picked in priority order (1 = highest) among status 'ready'. Statuses: ready, in_progress, review (PR open, waiting for Luca), blocked (needs Luca or something external), done. attempts counts runs that tried and failed; at 3 a task becomes blocked with a note.",
   "paused": false,
-  "updated": "2026-12-07T00:46:25Z",
+  "updated": "2026-12-09T09:10:00Z",
   "tasks": [
     {
       "id": "T1",
@@ -159,7 +159,7 @@
       "title": "gemini-subset: report the actual type array and only applicable fixes; fix case-study README example",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 6,
-      "status": "review",
+      "status": "done",
       "acceptance": [
         "Message names the real type array and pointer",
         "nullable fix suggested only for [T,\"null\"] pairs",
@@ -170,14 +170,14 @@
         "https://github.com/velutinous/mcp-gauntlet/pull/12"
       ],
       "attempts": 0,
-      "notes": "Found from the T7 note: the rule message itself hardcoded [\"string\",\"null\"]. lint clean, 59/59 tests locally."
+      "notes": "Found from the T7 note: the rule message itself hardcoded [\"string\",\"null\"]. lint clean, 59/59 tests locally. Merged as PR #12 on 2026-12-09."
     },
     {
       "id": "T11",
       "title": "Release workflow: visible warning when npm staging fails",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 5,
-      "status": "review",
+      "status": "done",
       "acceptance": [
         "Failed npm step produces a ::warning annotation and job-summary note",
         "GitHub release still never blocked by npm"
@@ -186,14 +186,14 @@
         "https://github.com/velutinous/mcp-gauntlet/pull/13"
       ],
       "attempts": 0,
-      "notes": "0.3.0 release run log: npm stage publish failed E401, hidden by continue-on-error. Nothing is staged on npm. Workflow YAML parses; actionlint could not be run (blocked in session); verified only by the next run on main after merge."
+      "notes": "0.3.0 release run log: npm stage publish failed E401, hidden by continue-on-error. Nothing is staged on npm. Workflow YAML parses; actionlint could not be run (blocked in session); verified only by the next run on main after merge. Merged as PR #13 on 2026-12-09; warning seen on the first main run."
     },
     {
       "id": "T12",
       "title": "Rule freshness check: scheduled job re-reads each cited source and opens an issue when it changes",
       "repo": "velutinous/mcp-gauntlet",
       "priority": 7,
-      "status": "review",
+      "status": "done",
       "acceptance": [
         "docs/rules.md sources listed in a machine-readable file with a content hash",
         "Scheduled workflow compares hashes and opens or updates one issue listing changed sources",
@@ -204,7 +204,7 @@
         "Rule sources check on PR #14 passed against the live page in Actions (2026-12-08), after its first run caught the VS Code page 404"
       ],
       "attempts": 0,
-      "notes": "From ROADMAP 90-day milestone. Added 2026-12-08 so the next run has ready work; weekly review may re-rank. 2026-12-08 (session_01LqfnhTh2ABKjQuL2C3RkMZ): implemented as pinned passages, not whole-page hashes (pages change markup weekly; a hash would file noise). Only the VS Code source is pinned so far; see T14. Issue creation runs only on main, unverified until a dispatch after merge."
+      "notes": "From ROADMAP 90-day milestone. Added 2026-12-08 so the next run has ready work; weekly review may re-rank. 2026-12-08 (session_01LqfnhTh2ABKjQuL2C3RkMZ): implemented as pinned passages, not whole-page hashes (pages change markup weekly; a hash would file noise). Only the VS Code source is pinned so far; see T14. Issue creation runs only on main, unverified until a dispatch after merge. Merged as PR #14 on 2026-12-09; issue step verified with a test run (issue #15, closed)."
     },
     {
       "id": "T13",

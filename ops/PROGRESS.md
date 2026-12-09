@@ -2,6 +2,19 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-09: macOS checks made optional; PRs #12-#14 merged (session_01LqfnhWWXTtP5FaEnG5TKaV)
+
+**Asked by Luca** ("Fix" on the 9 Dec daily report).
+
+- **Ruleset:** "Protect main" on mcp-gauntlet now requires 6 checks: Linux Node 20/22/24, Windows Node 22/24 and dogfood. The two macOS checks were removed in the GitHub UI (the API write is not allowed from the cloud session); Luca confirmed the passkey prompt. The ruleset API shows 6 checks, updated 08:22 UTC. macOS jobs still run on every PR but no longer block merges.
+- **Merged (squash):** [PR #12](https://github.com/velutinous/mcp-gauntlet/pull/12) (gemini-subset message), [PR #13](https://github.com/velutinous/mcp-gauntlet/pull/13) (npm warning, after merging main into it and fixing the CHANGELOG conflict), [PR #14](https://github.com/velutinous/mcp-gauntlet/pull/14) (rule sources check, after the same fix for CHANGELOG and PROGRESS.md). Before merging #14: `npm run lint` clean, `npm test` 67/67 locally; all required checks green on each PR head.
+- **Rule sources workflow:** manual run on main [48266858648](https://github.com/velutinous/mcp-gauntlet/actions/runs/48266858648) passed (VS Code page ok, issue step correctly skipped). To exercise the issue step, ran it on a temporary branch with one fake passage ([run 48266955211](https://github.com/velutinous/mcp-gauntlet/actions/runs/48266955211)): it opened [issue #15](https://github.com/velutinous/mcp-gauntlet/issues/15) with the expected report. Closed it as a test and deleted the branch.
+- **npm:** the Release run on main after #13 shows the new warning: "0.3.0 is not on npm: staging it failed". Cause unchanged: `npm stage publish` gets E401 because there is no trusted publisher and no token. 0.3.0 is still not on npm.
+
+**Needs Luca:** publish 0.3.0 to npm by hand (`git checkout v0.3.0 && npm ci && npm publish --access public`, with npm 2FA), or add a trusted publisher on npmjs.com for velutinous/mcp-gauntlet, workflow `release.yml`; decide on the T7 article and T13 upstream drafts.
+
+**Next:** T14 (pin the remaining rule sources).
+
 ## 2026-12-08: scheduled work session (session_01LqfnhTh2ABKjQuL2C3RkMZ, started 22:39 UTC)
 
 **Resumed from:** the 10:39 UTC run (session_01LqfnhV3fQYjp56impv4fe3), which left T10 and T11 in review as PRs #12 and #13, T12 and T13 ready, and the lock released. Not paused, no lock; took it in commit on this branch. Usage: `rate_limit_info.status` = allowed, `isUsingOverage` = false (five-hour window).
