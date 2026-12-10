@@ -2,6 +2,14 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-10: scheduled work session stopped at usage check (session_01LqfnhUP4grSdVc6fKcfX4K, started 10:39 UTC)
+
+**Resumed from:** the 10 Dec daily report (commit 8296ff1) and the 9 Dec 10:39 run (session_01LqfnhVinNrfFDQVxqwZtxi), which left T14 in review as mcp-gauntlet PR #16, T7 and T13 waiting on Luca, nothing ready, and the lock released. The 9 Dec 22:39 run did no work (spend limit). Not paused, no lock present.
+
+**Stopped before taking the lock.** `get_session` `rate_limit_info`: `status` = `allowed_warning`, `rateLimitType` = `seven_day`, `isUsingOverage` = false, resets 15 Dec 05:00 UTC. The runbook stops on any status other than `allowed`, so no review check or task work was done and no lock was written. Nothing changed in TASKS.json.
+
+**Next:** the first run that sees `status` = `allowed` (expected after the 15 Dec 05:00 UTC reset): check PR #16 CI/merge state, then the 0.3.1 release PR. Luca can lift the stop sooner by merging PR #16 and asking for a session interactively.
+
 ## 2026-12-09: scheduled work session (session_01LqfnhVinNrfFDQVxqwZtxi, started 10:39 UTC)
 
 **Resumed from:** Luca's interactive session this morning (session_01LqfnhWWXTtP5FaEnG5TKaV, commit b8d1912): PRs #12-#14 merged, macOS checks optional, T14 ready, lock released. Not paused, no lock; took it in commit on this branch. Usage: `rate_limit_info.status` = allowed, `isUsingOverage` = false (five-hour window).
