@@ -2,6 +2,14 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-10: scheduled work session stopped at usage check (session_01LqfnhUW95Yj4J2saDBjCDj, started 22:39 UTC)
+
+**Resumed from:** the 10:39 UTC run (session_01LqfnhUP4grSdVc6fKcfX4K), which stopped at the usage check (`allowed_warning`, seven_day, resets 15 Dec 05:00 UTC) and changed nothing. State as it left it: T14 in review as mcp-gauntlet PR #16, T7 and T13 waiting on Luca, nothing ready. Not paused, no lock present.
+
+**Stopped before taking the lock.** `get_session` returned no `rate_limit_info` this time, so usage was not observable. The last observed status (12 hours earlier) was `allowed_warning` on the seven-day window, not due to reset until 15 Dec 05:00 UTC, and the 9 Dec 22:39 run hit the monthly spend limit. With no reading of `allowed` since then, this run treats the stop condition as still in force: no review check, no task work, no lock written, TASKS.json unchanged.
+
+**Next:** unchanged. The first run that sees `status` = `allowed` (expected after 15 Dec 05:00 UTC): check PR #16 CI/merge state, then the 0.3.1 release PR.
+
 ## 2026-12-10: scheduled work session stopped at usage check (session_01LqfnhUP4grSdVc6fKcfX4K, started 10:39 UTC)
 
 **Resumed from:** the 10 Dec daily report (commit 8296ff1) and the 9 Dec 10:39 run (session_01LqfnhVinNrfFDQVxqwZtxi), which left T14 in review as mcp-gauntlet PR #16, T7 and T13 waiting on Luca, nothing ready, and the lock released. The 9 Dec 22:39 run did no work (spend limit). Not paused, no lock present.
