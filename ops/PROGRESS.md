@@ -2,6 +2,14 @@
 
 Newest first. Every entry links its evidence. Scheduled runs prepend here.
 
+## 2026-12-14: scheduled work session stopped at usage check (session_01LqfnhSbuJ6GbRsHYem3bQC, started 10:39 UTC)
+
+**Resumed from:** the 14 Dec daily report with weekly review (commit 50a533f), which added T15 (blocked on PR #16), T16 and T17 (ready), and the 13 Dec 22:39 UTC run (session_01LqfnhUz2dMDUnxT2ieoa4N), which stopped at the usage check and changed nothing. Not paused, no lock present.
+
+**Stopped before taking the lock.** `get_session` `rate_limit_info`: `status` = `allowed_warning`, `rateLimitType` = `seven_day`, `isUsingOverage` = false, resets 15 Dec 05:00 UTC. The runbook stops on any status other than `allowed`, so no review check or task work was done and no lock was written. TASKS.json unchanged.
+
+**Next:** the first run that sees `status` = `allowed` (expected after 15 Dec 05:00 UTC): check PR #16 CI/merge state (T15 becomes ready if merged), then T16 (curated-list submission drafts) and T17 (stability contract).
+
 ## 2026-12-13: scheduled work session stopped at usage check (session_01LqfnhUz2dMDUnxT2ieoa4N, started 22:39 UTC)
 
 **Resumed from:** the 13 Dec 10:39 UTC run (session_01LqfnhS4ja2obhZtdDpkifF), which stopped at the usage check (`allowed_warning`, seven_day) and changed nothing. State as it left it: T14 in review as mcp-gauntlet PR #16, T7 and T13 waiting on Luca, nothing ready. Not paused, no lock present.
