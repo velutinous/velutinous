@@ -1,7 +1,7 @@
 {
   "schema": "Tasks are picked in priority order (1 = highest) among status 'ready'. Statuses: ready, in_progress, review (PR open, waiting for Luca), blocked (needs Luca or something external), done. attempts counts runs that tried and failed; at 3 a task becomes blocked with a note.",
   "paused": false,
-  "updated": "2026-12-09T09:10:00Z",
+  "updated": "2026-12-14T07:50:00Z",
   "tasks": [
     {
       "id": "T1",
@@ -144,7 +144,7 @@
       "id": "T9",
       "title": "Empirically verify client rules against the real APIs",
       "repo": "velutinous/mcp-gauntlet",
-      "priority": 8,
+      "priority": 9,
       "status": "blocked",
       "acceptance": [
         "A script sends each failing fixture to OpenAI, Anthropic and Gemini and records the actual error",
@@ -242,6 +242,51 @@
       ],
       "attempts": 1,
       "notes": "Follow-up to T12 (PR #14). Needs PR #14 merged first or stacked on its branch. Verify passages with web-fetch; the cloud sandbox has no direct internet, but the PR check fetches from Actions. 2026-12-09: PR #16. Pinning found Anthropic and Claude Code now allow 128-char tool names (was 64); name/api-charset and name/claude-code-prefix fixed in the same PR. Gemini charset left unpinned (wording differs across Google pages; Vertex v1beta1 URLs 404)."
+    },
+    {
+      "id": "T15",
+      "title": "mcp-gauntlet: 0.3.1 patch release PR (version bump + CHANGELOG) after PR #16 merges",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 1,
+      "status": "blocked",
+      "acceptance": [
+        "Starts only after PR #16 is merged",
+        "package.json 0.3.1, CHANGELOG section moved from Unreleased",
+        "Required CI green on the PR; never merged or tagged by a run"
+      ],
+      "evidence": [],
+      "attempts": 0,
+      "notes": "Added in the 2026-12-14 weekly review. Blocked on Luca merging PR #16 (it changes rule results, so worth a patch release). Becomes ready the moment #16 is merged."
+    },
+    {
+      "id": "T16",
+      "title": "Draft submissions of mcp-gauntlet to curated MCP tooling lists",
+      "repo": "velutinous/velutinous",
+      "priority": 2,
+      "status": "ready",
+      "acceptance": [
+        "Pick 2-3 actively maintained curated lists that accept developer/testing tools; record each list's contribution rules and last-merge date",
+        "One draft entry per list in ops/drafts/, matching that list's format, with only claims the repo supports",
+        "Not submitted: Luca reviews first"
+      ],
+      "evidence": [],
+      "attempts": 0,
+      "notes": "Added in the 2026-12-14 weekly review for the ROADMAP 60-day item 'Listed in at least one curated MCP tooling list'. Nothing else is ready, so this gives work sessions useful work that does not depend on Luca."
+    },
+    {
+      "id": "T17",
+      "title": "mcp-gauntlet: write down the 1.0 stability contract (library API, lockfile format, exit codes) with tests that pin it",
+      "repo": "velutinous/mcp-gauntlet",
+      "priority": 3,
+      "status": "ready",
+      "acceptance": [
+        "docs/stability.md lists what 1.0 will keep stable and what may change",
+        "Tests fail if an exported name, lockfile field or exit code changes unintentionally",
+        "PR only; no version bump"
+      ],
+      "evidence": [],
+      "attempts": 0,
+      "notes": "Added in the 2026-12-14 weekly review for the ROADMAP 90-day item '1.0 with a stable library API and lockfile format'. First step only; no release."
     }
   ]
 }
