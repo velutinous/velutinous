@@ -1,33 +1,16 @@
 {
+  "figures": {
+    "projects": 47,
+    "lines": 7,
+    "interchanges": 10,
+    "tryable": 20,
+    "samples": 9,
+    "status": 1
+  },
   "lines": [
     {
-      "id": "wire",
-      "name": "Wire",
-      "sub": "protocols, from the raw bytes up",
-      "stations": [
-        "minidns",
-        "miniws",
-        "miniresp",
-        "minilb",
-        "certwatch",
-        "cidrlab"
-      ]
-    },
-    {
-      "id": "engine",
-      "name": "Engine",
-      "sub": "engines and algorithms, from scratch",
-      "stations": [
-        "gradlab",
-        "quill",
-        "regexlab",
-        "difflab",
-        "miniraft",
-        "litesearch"
-      ]
-    },
-    {
       "id": "ship",
+      "code": "S",
       "name": "Ship",
       "sub": "launch and run websites",
       "stations": [
@@ -44,35 +27,27 @@
       ]
     },
     {
-      "id": "guard",
-      "name": "Guard",
-      "sub": "security",
+      "id": "prove",
+      "code": "P",
+      "name": "Prove",
+      "sub": "test a change before you trust it",
       "stations": [
-        "ownproof",
-        "pages-gate",
-        "siterisk",
-        "claude-guard",
-        "secretsentry"
-      ]
-    },
-    {
-      "id": "context",
-      "name": "Context",
-      "sub": "MCP servers and tooling",
-      "stations": [
-        "datapeek",
-        "findmcp",
-        "recall",
-        "sitecheck-mcp",
-        "repomap",
-        "toolmarshal",
+        "donegate",
+        "patchtrial",
+        "contractlab",
+        "racedrill",
+        "lockdrill",
+        "issuecapsule",
+        "buildlens",
+        "wakegraph",
         "mcp-gauntlet"
       ]
     },
     {
       "id": "toolkit",
+      "code": "T",
       "name": "Toolkit",
-      "sub": "tools for working with Claude Code",
+      "sub": "work with Claude Code",
       "stations": [
         "donegate",
         "review-tour",
@@ -91,455 +66,615 @@
       ]
     },
     {
-      "id": "prove",
-      "name": "Prove",
-      "sub": "test a change before you trust it",
+      "id": "context",
+      "code": "C",
+      "name": "Context",
+      "sub": "MCP servers and tooling",
       "stations": [
-        "donegate",
-        "patchtrial",
-        "contractlab",
-        "racedrill",
-        "lockdrill",
-        "issuecapsule",
-        "buildlens",
-        "wakegraph",
+        "datapeek",
+        "findmcp",
+        "recall",
+        "sitecheck-mcp",
+        "repomap",
+        "toolmarshal",
         "mcp-gauntlet"
+      ]
+    },
+    {
+      "id": "guard",
+      "code": "G",
+      "name": "Guard",
+      "sub": "security",
+      "stations": [
+        "ownproof",
+        "pages-gate",
+        "siterisk",
+        "claude-guard",
+        "secretsentry"
+      ]
+    },
+    {
+      "id": "engine",
+      "code": "E",
+      "name": "Engine",
+      "sub": "algorithms, from scratch",
+      "stations": [
+        "gradlab",
+        "quill",
+        "regexlab",
+        "difflab",
+        "miniraft",
+        "litesearch"
+      ]
+    },
+    {
+      "id": "wire",
+      "code": "W",
+      "name": "Wire",
+      "sub": "protocols, from the bytes up",
+      "stations": [
+        "minidns",
+        "miniws",
+        "miniresp",
+        "minilb",
+        "certwatch",
+        "cidrlab"
       ]
     }
   ],
   "stations": [
     {
       "id": "addtocal",
+      "repo": "https://github.com/velutinous/addtocal",
+      "purpose": "Turns one event into an .ics file and Add to Calendar links.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/addtocal/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "ship"
-      ],
-      "grid": "A2",
-      "tag": "RFC 5545",
-      "demo": true
+      ]
     },
     {
       "id": "autoformat",
+      "repo": "https://github.com/velutinous/autoformat",
+      "purpose": "Runs your project's formatter right after Claude edits a file.",
+      "demo": null,
       "lines": [
         "toolkit"
-      ],
-      "grid": "A3",
-      "tag": "PostToolUse",
-      "demo": false
+      ]
     },
     {
       "id": "buildlens",
+      "repo": "https://github.com/velutinous/buildlens",
+      "purpose": "Explains why a webpack build got slower between two commits.",
+      "demo": {
+        "kind": "sample",
+        "url": "https://velutinous.github.io/buildlens/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "prove"
-      ],
-      "grid": "D4",
-      "tag": "webpack",
-      "demo": false
+      ]
     },
     {
       "id": "certwatch",
+      "repo": "https://github.com/velutinous/certwatch",
+      "purpose": "Reads TLS certificates and warns before they or the domain expire.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/certwatch/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
-        "wire",
-        "ship"
-      ],
-      "grid": "C2",
-      "tag": "X.509 · DER",
-      "demo": true
+        "ship",
+        "wire"
+      ]
     },
     {
       "id": "cfpages-lint",
+      "repo": "https://github.com/velutinous/cfpages-lint",
+      "purpose": "Finds mistakes in Cloudflare Pages redirects, headers and routes before you deploy.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/cfpages-lint/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "ship"
-      ],
-      "grid": "B2",
-      "tag": "_headers",
-      "demo": true
+      ]
     },
     {
       "id": "changelogger",
+      "repo": "https://github.com/velutinous/changelogger",
+      "purpose": "Turns commits since the last release into a grouped changelog section.",
+      "demo": null,
       "lines": [
         "toolkit"
-      ],
-      "grid": "C3",
-      "tag": "skill",
-      "demo": false
+      ]
     },
     {
       "id": "cidrlab",
+      "repo": "https://github.com/velutinous/cidrlab",
+      "purpose": "Plans IPv4 and IPv6 subnets and summarises routes.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/cidrlab/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "wire"
-      ],
-      "grid": "C3",
-      "tag": "VLSM",
-      "demo": true
+      ]
     },
     {
       "id": "claude-guard",
+      "repo": "https://github.com/velutinous/claude-guard",
+      "purpose": "Blocks destructive commands and keeps secrets out of Claude Code.",
+      "demo": null,
       "lines": [
-        "guard",
-        "toolkit"
-      ],
-      "grid": "E3",
-      "tag": "PreToolUse",
-      "demo": false
+        "toolkit",
+        "guard"
+      ]
     },
     {
       "id": "claude-web-skills",
+      "repo": "https://github.com/velutinous/claude-web-skills",
+      "purpose": "Five Claude Code skills that review a website's launch, speed, access, SEO and config.",
+      "demo": null,
       "lines": [
         "toolkit"
-      ],
-      "grid": "B3",
-      "tag": "5 skills",
-      "demo": false
+      ]
     },
     {
       "id": "commitcraft",
+      "repo": "https://github.com/velutinous/commitcraft",
+      "purpose": "Writes a Conventional Commit message from your staged diff.",
+      "demo": null,
       "lines": [
         "toolkit"
-      ],
-      "grid": "C3",
-      "tag": "skill",
-      "demo": false
+      ]
     },
     {
       "id": "contractlab",
+      "repo": "https://github.com/velutinous/contractlab",
+      "purpose": "Compares two API contracts and shows which consumers a change breaks.",
+      "demo": {
+        "kind": "sample",
+        "url": "https://velutinous.github.io/contractlab/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "prove"
-      ],
-      "grid": "B4",
-      "tag": "OpenAPI diff",
-      "demo": false
+      ]
     },
     {
       "id": "datapeek",
+      "repo": "https://github.com/velutinous/datapeek",
+      "purpose": "Lets an AI assistant run read-only queries over CSV and JSON files.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/datapeek/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "context"
-      ],
-      "grid": "E1",
-      "tag": "SQL SELECT",
-      "demo": true
+      ]
     },
     {
       "id": "difflab",
+      "repo": "https://github.com/velutinous/difflab",
+      "purpose": "A text diff engine built on Myers' algorithm.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/difflab/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "engine"
-      ],
-      "grid": "B2",
-      "tag": "Myers O(ND)",
-      "demo": true
+      ]
     },
     {
       "id": "donegate",
+      "repo": "https://github.com/velutinous/donegate",
+      "purpose": "Stops Claude Code calling a task done until your checks pass.",
+      "demo": null,
       "lines": [
-        "toolkit",
-        "prove"
-      ],
-      "grid": "A4",
-      "tag": "Stop hook",
-      "demo": false
+        "prove",
+        "toolkit"
+      ]
     },
     {
       "id": "envcheck",
+      "repo": "https://github.com/velutinous/envcheck",
+      "purpose": "Compares the environment variables your code reads with .env.example.",
+      "demo": null,
       "lines": [
         "toolkit"
-      ],
-      "grid": "C3",
-      "tag": "skill",
-      "demo": false
+      ]
     },
     {
       "id": "findmcp",
+      "repo": "https://github.com/velutinous/findmcp",
+      "purpose": "Lets an AI assistant search and read one local folder.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/findmcp/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "context"
-      ],
-      "grid": "E1",
-      "tag": "BM25 search",
-      "demo": true
+      ]
     },
     {
       "id": "gradlab",
+      "repo": "https://github.com/velutinous/gradlab",
+      "purpose": "A neural network engine with models you can use in the browser.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/gradlab/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "engine"
-      ],
-      "grid": "A1",
-      "tag": "autodiff",
-      "demo": true
+      ]
     },
     {
       "id": "issuecapsule",
+      "repo": "https://github.com/velutinous/issuecapsule",
+      "purpose": "Packs a failing Playwright test into a redacted capsule others can re-run.",
+      "demo": {
+        "kind": "sample",
+        "url": "https://velutinous.github.io/issuecapsule/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "prove"
-      ],
-      "grid": "D4",
-      "tag": "Playwright",
-      "demo": true
+      ]
     },
     {
       "id": "licensecheck",
+      "repo": "https://github.com/velutinous/licensecheck",
+      "purpose": "Flags dependencies whose licence clashes with your own.",
+      "demo": null,
       "lines": [
         "toolkit"
-      ],
-      "grid": "D3",
-      "tag": "SPDX",
-      "demo": false
+      ]
     },
     {
       "id": "litesearch",
+      "repo": "https://github.com/velutinous/litesearch",
+      "purpose": "Adds ranked full-text search to a static site, with no server.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/litesearch/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
-        "engine",
-        "ship"
-      ],
-      "grid": "B2",
-      "tag": "BM25",
-      "demo": true
+        "ship",
+        "engine"
+      ]
     },
     {
       "id": "lockdrill",
+      "repo": "https://github.com/velutinous/lockdrill",
+      "purpose": "Rehearses PostgreSQL migrations under load and records who waited on which lock.",
+      "demo": {
+        "kind": "sample",
+        "url": "https://velutinous.github.io/lockdrill/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "prove"
-      ],
-      "grid": "C4",
-      "tag": "Postgres locks",
-      "demo": false
+      ]
     },
     {
       "id": "mcp-gauntlet",
+      "repo": "https://github.com/velutinous/mcp-gauntlet",
+      "purpose": "Runs an MCP server through every client's rules and says what will break.",
+      "demo": null,
       "lines": [
         "prove",
         "context"
-      ],
-      "grid": "F4",
-      "tag": "client rules",
-      "demo": false
+      ]
     },
     {
       "id": "mdlink",
+      "repo": "https://github.com/velutinous/mdlink",
+      "purpose": "Finds broken links and dead anchors in Markdown docs.",
+      "demo": null,
       "lines": [
         "toolkit"
-      ],
-      "grid": "D3",
-      "tag": "anchors",
-      "demo": false
+      ]
     },
     {
       "id": "minidns",
+      "repo": "https://github.com/velutinous/minidns",
+      "purpose": "A DNS resolver that builds and decodes raw packets.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/minidns/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "wire"
-      ],
-      "grid": "B1",
-      "tag": "RFC 1035",
-      "demo": true
+      ]
     },
     {
       "id": "minilb",
+      "repo": "https://github.com/velutinous/minilb",
+      "purpose": "A reverse proxy and load balancer with health checks.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/minilb/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "wire"
-      ],
-      "grid": "C2",
-      "tag": "health checks",
-      "demo": true
+      ]
     },
     {
       "id": "miniraft",
+      "repo": "https://github.com/velutinous/miniraft",
+      "purpose": "Raft consensus you can watch elect a leader and survive a split.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/miniraft/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "engine"
-      ],
-      "grid": "B2",
-      "tag": "Raft",
-      "demo": true
+      ]
     },
     {
       "id": "miniresp",
+      "repo": "https://github.com/velutinous/miniresp",
+      "purpose": "A server that speaks the Redis protocol.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/miniresp/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "wire"
-      ],
-      "grid": "C1",
-      "tag": "RESP",
-      "demo": true
+      ]
     },
     {
       "id": "miniws",
+      "repo": "https://github.com/velutinous/miniws",
+      "purpose": "A WebSocket server and client written from the protocol up.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/miniws/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "wire"
-      ],
-      "grid": "C1",
-      "tag": "RFC 6455",
-      "demo": true
+      ]
     },
     {
       "id": "ownproof",
+      "repo": "https://github.com/velutinous/ownproof",
+      "purpose": "A practice security lab, plus audits only for sites you prove you own.",
+      "demo": null,
       "lines": [
         "guard"
-      ],
-      "grid": "D1",
-      "tag": "proof-gated",
-      "demo": false
+      ]
     },
     {
       "id": "pages-gate",
+      "repo": "https://github.com/velutinous/pages-gate",
+      "purpose": "Password-protects a Cloudflare Pages site with one file.",
+      "demo": null,
       "lines": [
         "ship",
         "guard"
-      ],
-      "grid": "D2",
-      "tag": "password gate",
-      "demo": false
+      ]
     },
     {
       "id": "patchtrial",
+      "repo": "https://github.com/velutinous/patchtrial",
+      "purpose": "Checks whether a proposed change really fixes the reported problem.",
+      "demo": {
+        "kind": "sample",
+        "url": "https://velutinous.github.io/patchtrial/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "prove"
-      ],
-      "grid": "B4",
-      "tag": "base vs head",
-      "demo": true
+      ]
     },
     {
       "id": "quill",
+      "repo": "https://github.com/velutinous/quill",
+      "purpose": "A small programming language with a bytecode compiler and virtual machine.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/quill/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "engine"
-      ],
-      "grid": "A1",
-      "tag": "bytecode VM",
-      "demo": true
+      ]
     },
     {
       "id": "racedrill",
+      "repo": "https://github.com/velutinous/racedrill",
+      "purpose": "Fires overlapping requests at an HTTP API to expose race conditions.",
+      "demo": {
+        "kind": "sample",
+        "url": "https://velutinous.github.io/racedrill/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "prove"
-      ],
-      "grid": "C4",
-      "tag": "concurrency",
-      "demo": true
+      ]
     },
     {
       "id": "recall",
+      "repo": "https://github.com/velutinous/recall",
+      "purpose": "Gives an AI assistant a lasting memory kept as plain Markdown files.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/recall/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "context"
-      ],
-      "grid": "F2",
-      "tag": "memory",
-      "demo": true
+      ]
     },
     {
       "id": "regexlab",
+      "repo": "https://github.com/velutinous/regexlab",
+      "purpose": "A regular-expression engine you can watch run as a state machine.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/regexlab/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "engine"
-      ],
-      "grid": "B1",
-      "tag": "NFA · O(n)",
-      "demo": true
+      ]
     },
     {
       "id": "repomap",
+      "repo": "https://github.com/velutinous/repomap",
+      "purpose": "Gives an AI assistant a map of a codebase's functions, types and exports.",
+      "demo": null,
       "lines": [
-        "context",
-        "toolkit"
-      ],
-      "grid": "F3",
-      "tag": "symbols",
-      "demo": false
+        "toolkit",
+        "context"
+      ]
     },
     {
       "id": "review-tour",
+      "repo": "https://github.com/velutinous/review-tour",
+      "purpose": "Turns a branch into a guided, chapter-by-chapter review.",
+      "demo": null,
       "lines": [
         "toolkit"
-      ],
-      "grid": "A4",
-      "tag": "guided review",
-      "demo": false
+      ]
     },
     {
       "id": "richdata",
+      "repo": "https://github.com/velutinous/richdata",
+      "purpose": "Builds schema.org JSON-LD and checks it for rich results.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/richdata/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "ship"
-      ],
-      "grid": "A2",
-      "tag": "JSON-LD",
-      "demo": true
+      ]
     },
     {
       "id": "secretsentry",
+      "repo": "https://github.com/velutinous/secretsentry",
+      "purpose": "Blocks Claude from writing a secret into a file.",
+      "demo": null,
       "lines": [
-        "guard",
-        "toolkit"
-      ],
-      "grid": "D3",
-      "tag": "PreToolUse",
-      "demo": false
+        "toolkit",
+        "guard"
+      ]
     },
     {
       "id": "shipcheck",
+      "repo": "https://github.com/velutinous/shipcheck",
+      "purpose": "Checks a website build and says whether it is ready to launch.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/shipcheck/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "ship"
-      ],
-      "grid": "D2",
-      "tag": "pre-launch",
-      "demo": true
+      ]
     },
     {
       "id": "sitecheck-mcp",
+      "repo": "https://github.com/velutinous/sitecheck-mcp",
+      "purpose": "Lets an AI assistant scan a live site or check a build, read-only.",
+      "demo": null,
       "lines": [
         "ship",
         "context"
-      ],
-      "grid": "F2",
-      "tag": "MCP · no SDK",
-      "demo": false
+      ]
     },
     {
       "id": "siterisk",
+      "repo": "https://github.com/velutinous/siterisk",
+      "purpose": "Scans a website for common security risks and gives a grade with fixes.",
+      "demo": {
+        "kind": "sample",
+        "url": "https://velutinous.github.io/siterisk/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "ship",
         "guard"
-      ],
-      "grid": "E2",
-      "tag": "A–F grade",
-      "demo": true
+      ]
     },
     {
       "id": "statuslight",
+      "repo": "https://github.com/velutinous/statuslight",
+      "purpose": "Monitors uptime and publishes a status page, run entirely by GitHub.",
+      "demo": {
+        "kind": "status",
+        "url": "https://velutinous.github.io/statuslight/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "ship"
-      ],
-      "grid": "C2",
-      "tag": "uptime",
-      "demo": true
+      ]
     },
     {
       "id": "stayrun",
+      "repo": "https://github.com/velutinous/stayrun",
+      "purpose": "Runs long AI coding jobs that survive crashes and never blindly repeat a push.",
+      "demo": {
+        "kind": "sample",
+        "url": "https://velutinous.github.io/stayrun/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "toolkit"
-      ],
-      "grid": "E3",
-      "tag": "durable jobs",
-      "demo": true
+      ]
     },
     {
       "id": "testwatch",
+      "repo": "https://github.com/velutinous/testwatch",
+      "purpose": "Runs a file's related test the moment Claude edits it.",
+      "demo": null,
       "lines": [
         "toolkit"
-      ],
-      "grid": "B3",
-      "tag": "PostToolUse",
-      "demo": false
+      ]
     },
     {
       "id": "toolmarshal",
+      "repo": "https://github.com/velutinous/toolmarshal",
+      "purpose": "Allows, denies or asks a human about each MCP tool call, with an audit trail.",
+      "demo": {
+        "kind": "sample",
+        "url": "https://velutinous.github.io/toolmarshal/demo/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "context"
-      ],
-      "grid": "F4",
-      "tag": "policy gateway",
-      "demo": true
+      ]
     },
     {
       "id": "wakegraph",
+      "repo": "https://github.com/velutinous/wakegraph",
+      "purpose": "Shows what a change could affect in a JavaScript or TypeScript monorepo, and why.",
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/wakegraph/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "prove"
-      ],
-      "grid": "E4",
-      "tag": "impact graph",
-      "demo": true
+      ]
     }
   ]
 }
