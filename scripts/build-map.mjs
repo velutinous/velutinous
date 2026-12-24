@@ -5,7 +5,7 @@
 //   node scripts/build-map.mjs            write the files
 //   node scripts/build-map.mjs --check    fail if any file is out of date
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { profileBanner } from "./map/profile.mjs";
+import { profileBanner, experiment } from "./map/profile.mjs";
 import { LINES, PROJECTS, byId, figures, linesOf } from "./map/projects.mjs";
 import { overview, poster } from "./map/editions.mjs";
 import { C, badge, text } from "./map/draw.mjs";
@@ -91,26 +91,29 @@ const region = (name, body) => {
 };
 write("assets/profile.svg", profileBanner());
 const picks = [
-  ["gradlab", "Experiment with a neural network."],
-  ["quill", "Run a program in a language I built."],
-  ["minidns", "Follow a DNS lookup down to the packet."],
+  ["gradlab", "Experiment with a neural network"],
+  ["quill", "Run code in a small language I built"],
+  ["minidns", "Look inside a DNS packet"],
 ];
-const rows = picks.map(([id, line]) => {
+const cards = picks.map(([id, label]) => {
   const p = byId.get(id);
   if (p?.demo?.kind !== "try") throw new Error(`Expected a browser demo for ${id}`);
-  return `| [**${id}**](${p.repo}) | ${line} | [Try ${id}](${p.demo.url}) |`;
+  write(`assets/try-${id}.svg`, experiment(id));
+  return `<a href="${p.demo.url}"><img src="assets/try-${id}.svg" width="32%" alt="${id} · ${label}" /></a>`;
 });
-region("map", `<a href="MAP.md"><img src="assets/profile.svg" alt="Luca · Web developer. Open the project map." width="100%"></a>
+region("map", `<p><img src="assets/profile.svg" alt="Luca · Web developer" width="100%" /></p>
 
-I build websites for events and communities, and open-source tools that show how software works.
+I build websites for events and communities. My open-source work explores how code runs, how networks communicate and how AI assistants use tools.
 
-**[Explore all ${f.projects} projects](MAP.md)** · [${f.tryable} browser demos](MAP.md#browser-demos) · [Get in touch](mailto:dev@noface.cc)
+[All ${f.projects} projects](MAP.md) &nbsp; · &nbsp; [${f.tryable} interactive demos](MAP.md#browser-demos) &nbsp; · &nbsp; [Contact](mailto:dev@noface.cc)
 
-## Try it in your browser
+## Browser experiments
 
-| Source | What you can do | Demo |
-| --- | --- | --- |
-${rows.join("\n")}`);
+<p align="center">
+  ${cards.join("\n  ")}
+</p>
+
+Select a project to experiment with a neural network, run code in Quill or look inside a DNS packet.`);
 write("README.md", readme);
 
 if (check && stale.length) { console.error("out of date: " + stale.join(", ") + "\nrun: node scripts/build-map.mjs"); process.exit(1); }
