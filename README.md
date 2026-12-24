@@ -3,19 +3,60 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/network-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/network-light.svg" />
-    <img src="assets/network-dark.svg" alt="Network map: 35 open-source projects drawn as stations on 6 transit lines (Wire, Engine, Ship, Guard, Context, Toolkit). A project that belongs to two kinds of work sits on both lines as an interchange. Trains run along every line." width="100%" />
+    <img src="assets/network-dark.svg" alt="Network map: 47 open-source projects drawn as stations on 7 transit lines (Prove, Wire, Engine, Ship, Guard, Context, Toolkit). A project that belongs to two kinds of work sits on both lines as an interchange. Trains run along every line." width="100%" />
   </picture>
   </a>
 </p>
 
 <p align="center">
-  <b>Web developer.</b> I build fast, secure websites for events and communities, and open-source tools that help teams ship safely — small, tested, and dependency-free.<br/>
-  <sub>35 projects · 500+ automated tests · 0 runtime dependencies · 21 live demos</sub>
+  <b>Web developer.</b> I build fast, secure websites for events and communities, and open-source tools that help teams ship safely — small, tested, and light on dependencies.<br/>
+  <sub>47 projects · 1,700+ automated tests · 41 with zero third-party runtime dependencies · 27 live demos</sub>
 </p>
 
 <p align="center">
   <sub><b>Reading the map.</b> A line is a kind of work and a station is a project. A ring marks a project that belongs to two lines. A dot marks one that runs live in your browser.<br/>Each line is listed below in station order. Every card opens the real thing.</sub>
 </p>
+
+<br/>
+
+<h3 align="center">Start here: mcp-gauntlet</h3>
+
+<p align="center">An MCP server that works in one client can still fail in another. mcp-gauntlet connects to yours like a real client,<br/>then tells you what will break in Claude, Claude Code, Cursor, OpenAI, Gemini and VS Code, and how to fix it.</p>
+
+<p align="center">
+  <a href="https://github.com/velutinous/mcp-gauntlet"><img src="assets/cards/mcp-gauntlet.png" alt="mcp-gauntlet — run your MCP server through every client&#39;s rules before your users hit them" width="98%" /></a>
+</p>
+
+<br/>
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/lines/prove-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/lines/prove-light.svg" />
+    <img src="assets/lines/prove-dark.svg" alt="Prove line: test a change before you trust it. 9 stations." width="100%" />
+  </picture>
+</p>
+
+<p align="center"><sub>Calls at <a href="https://github.com/velutinous/donegate"><code>donegate</code></a> ⇄ Toolkit · <a href="https://github.com/velutinous/patchtrial"><code>patchtrial</code></a> · <a href="https://github.com/velutinous/contractlab"><code>contractlab</code></a> · <a href="https://github.com/velutinous/racedrill"><code>racedrill</code></a> · <a href="https://github.com/velutinous/lockdrill"><code>lockdrill</code></a> · <a href="https://github.com/velutinous/issuecapsule"><code>issuecapsule</code></a> · <a href="https://github.com/velutinous/buildlens"><code>buildlens</code></a> · <a href="https://github.com/velutinous/wakegraph"><code>wakegraph</code></a> · <a href="https://github.com/velutinous/mcp-gauntlet"><code>mcp-gauntlet</code></a> ⇄ Context</sub></p>
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://github.com/velutinous/donegate"><img src="assets/cards/donegate.png" alt="donegate — a Claude Code Stop hook: Claude can&#39;t call a task done until your checks pass" /></a></td>
+    <td width="50%"><a href="https://velutinous.github.io/patchtrial/"><img src="assets/cards/patchtrial.png" alt="patchtrial — checks whether a proposed change really fixes the reported problem, and flags tampered tests" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/velutinous/contractlab"><img src="assets/cards/contractlab.png" alt="contractlab — finds out which API changes break which consumers before you ship them" /></a></td>
+    <td width="50%"><a href="https://velutinous.github.io/racedrill/"><img src="assets/cards/racedrill.png" alt="racedrill — concurrency testing for HTTP and JSON APIs, with failures shrunk to a minimal repro" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/velutinous/lockdrill"><img src="assets/cards/lockdrill.png" alt="lockdrill — rehearses PostgreSQL migrations under load and shows who waited on which lock" /></a></td>
+    <td width="50%"><a href="https://velutinous.github.io/issuecapsule/demo/"><img src="assets/cards/issuecapsule.png" alt="issuecapsule — turns a failing Playwright test into a redacted capsule that others can inspect and re-run" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/velutinous/buildlens"><img src="assets/cards/buildlens.png" alt="buildlens — finds and explains webpack build-time regressions between two commits" /></a></td>
+    <td width="50%"><a href="https://velutinous.github.io/wakegraph/"><img src="assets/cards/wakegraph.png" alt="wakegraph — shows what a change could affect in a JavaScript or TypeScript monorepo, and why" /></a></td>
+  </tr>
+</table>
 
 <br/>
 
@@ -131,11 +172,15 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/lines/context-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/lines/context-light.svg" />
-    <img src="assets/lines/context-dark.svg" alt="Context line: MCP servers. 5 stations." width="100%" />
+    <img src="assets/lines/context-dark.svg" alt="Context line: MCP servers and tooling. 7 stations." width="100%" />
   </picture>
 </p>
 
-<p align="center"><sub>Calls at <a href="https://github.com/velutinous/datapeek"><code>datapeek</code></a> · <a href="https://github.com/velutinous/findmcp"><code>findmcp</code></a> · <a href="https://github.com/velutinous/recall"><code>recall</code></a> · <a href="https://github.com/velutinous/sitecheck-mcp"><code>sitecheck-mcp</code></a> ⇄ Ship · <a href="https://github.com/velutinous/repomap"><code>repomap</code></a> ⇄ Toolkit</sub></p>
+<p align="center"><sub>Calls at <a href="https://github.com/velutinous/datapeek"><code>datapeek</code></a> · <a href="https://github.com/velutinous/findmcp"><code>findmcp</code></a> · <a href="https://github.com/velutinous/recall"><code>recall</code></a> · <a href="https://github.com/velutinous/sitecheck-mcp"><code>sitecheck-mcp</code></a> ⇄ Ship · <a href="https://github.com/velutinous/repomap"><code>repomap</code></a> ⇄ Toolkit · <a href="https://github.com/velutinous/toolmarshal"><code>toolmarshal</code></a> · <a href="https://github.com/velutinous/mcp-gauntlet"><code>mcp-gauntlet</code></a> ⇄ Prove</sub></p>
+
+<p align="center">
+  <a href="https://velutinous.github.io/toolmarshal/demo/"><img src="assets/cards/toolmarshal.png" alt="toolmarshal — a policy gateway for MCP tools: per-call rules, human approvals and an audit trail" width="98%" /></a>
+</p>
 
 <table>
   <tr>
@@ -154,13 +199,19 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/lines/toolkit-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/lines/toolkit-light.svg" />
-    <img src="assets/lines/toolkit-dark.svg" alt="Toolkit line: Claude Code plugins, skills and hooks. 11 stations." width="100%" />
+    <img src="assets/lines/toolkit-dark.svg" alt="Toolkit line: tools for working with Claude Code. 14 stations." width="100%" />
   </picture>
 </p>
 
-<p align="center"><sub>Calls at <a href="https://github.com/velutinous/claude-web-skills"><code>claude-web-skills</code></a> · <a href="https://github.com/velutinous/autoformat"><code>autoformat</code></a> · <a href="https://github.com/velutinous/testwatch"><code>testwatch</code></a> · <a href="https://github.com/velutinous/commitcraft"><code>commitcraft</code></a> · <a href="https://github.com/velutinous/changelogger"><code>changelogger</code></a> · <a href="https://github.com/velutinous/envcheck"><code>envcheck</code></a> · <a href="https://github.com/velutinous/licensecheck"><code>licensecheck</code></a> · <a href="https://github.com/velutinous/mdlink"><code>mdlink</code></a> · <a href="https://github.com/velutinous/secretsentry"><code>secretsentry</code></a> ⇄ Guard · <a href="https://github.com/velutinous/claude-guard"><code>claude-guard</code></a> ⇄ Guard · <a href="https://github.com/velutinous/repomap"><code>repomap</code></a> ⇄ Context</sub></p>
+<p align="center"><sub>Calls at <a href="https://github.com/velutinous/donegate"><code>donegate</code></a> ⇄ Prove · <a href="https://github.com/velutinous/review-tour"><code>review-tour</code></a> · <a href="https://github.com/velutinous/autoformat"><code>autoformat</code></a> · <a href="https://github.com/velutinous/claude-web-skills"><code>claude-web-skills</code></a> · <a href="https://github.com/velutinous/testwatch"><code>testwatch</code></a> · <a href="https://github.com/velutinous/commitcraft"><code>commitcraft</code></a> · <a href="https://github.com/velutinous/changelogger"><code>changelogger</code></a> · <a href="https://github.com/velutinous/envcheck"><code>envcheck</code></a> · <a href="https://github.com/velutinous/licensecheck"><code>licensecheck</code></a> · <a href="https://github.com/velutinous/mdlink"><code>mdlink</code></a> · <a href="https://github.com/velutinous/secretsentry"><code>secretsentry</code></a> ⇄ Guard · <a href="https://github.com/velutinous/claude-guard"><code>claude-guard</code></a> ⇄ Guard · <a href="https://github.com/velutinous/stayrun"><code>stayrun</code></a> · <a href="https://github.com/velutinous/repomap"><code>repomap</code></a> ⇄ Context</sub></p>
+
+<p align="center"><sub>Install any of the plugins from one marketplace: <code>/plugin marketplace add velutinous/claude-plugins</code> (<a href="https://github.com/velutinous/claude-plugins">catalogue</a>)</sub></p>
 
 <table>
+  <tr>
+    <td width="50%"><a href="https://velutinous.github.io/stayrun/"><img src="assets/cards/stayrun.png" alt="stayrun — a durable runner for long AI coding jobs that survives crashes and never blindly repeats an external action" /></a></td>
+    <td width="50%"><a href="https://github.com/velutinous/review-tour"><img src="assets/cards/review-tour.png" alt="review-tour — an agent skill that turns any branch into a guided, chapter-by-chapter review" /></a></td>
+  </tr>
   <tr>
     <td width="50%"><a href="https://github.com/velutinous/claude-web-skills"><img src="assets/cards/claude-web-skills.png" alt="claude-web-skills — five one-command website reviews: launch, speed, accessibility and SEO" /></a></td>
     <td width="50%"><a href="https://github.com/velutinous/autoformat"><img src="assets/cards/autoformat.png" alt="autoformat — a plugin that runs your project's formatter the moment Claude edits a file" /></a></td>

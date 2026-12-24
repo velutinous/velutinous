@@ -15,10 +15,10 @@ import { writeFileSync, mkdirSync } from "node:fs";
 
 // ---- curated, verified facts (update when they change) ----------------------
 const CURATED = {
-  projects: 35,      // public project repos (excludes this profile repo)
-  liveDemos: 21,     // repos with a live interactive demo page
-  tests: 500,        // automated test cases across all repos (a true floor; shown as "500+")
-  dependencies: 0,   // runtime dependencies, summed across every repo
+  projects: 47,      // public project repos (excludes this profile repo)
+  liveDemos: 27,     // repos with a live interactive demo page
+  tests: 1700,       // test cases declared across all repos (counted 2026-12-24; shown as "1700+")
+  zeroDeps: 41,      // projects with no third-party runtime dependencies
 };
 
 // Live metrics, filled from GitHub when possible.
@@ -63,8 +63,8 @@ const W = 860, H = 230;
 const tiles = [
   { n: String(projects), l: "public projects" },
   { n: String(CURATED.liveDemos), l: "live demos" },
-  { n: `${CURATED.tests}+`, l: "tests passing" },
-  { n: String(CURATED.dependencies), l: "runtime deps" },
+  { n: `${CURATED.tests}+`, l: "automated tests" },
+  { n: String(CURATED.zeroDeps), l: "with zero deps" },
 ];
 
 const tileW = (W - 48 * 2 - 24 * 3) / 4; // padding 48, gaps 24
@@ -97,7 +97,7 @@ const legend = langBar
 
 const starLine = stars > 0 || forks > 0 ? ` · ★ ${stars} · ⑂ ${forks}` : "";
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="At a glance: ${projects} public projects, ${CURATED.liveDemos} live demos, ${CURATED.tests}+ tests, ${CURATED.dependencies} runtime dependencies.">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="At a glance: ${projects} public projects, ${CURATED.liveDemos} live demos, ${CURATED.tests}+ tests, ${CURATED.zeroDeps} with zero third-party runtime dependencies.">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0B0B14"/><stop offset="1" stop-color="#0E1420"/>

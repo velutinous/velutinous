@@ -58,22 +58,26 @@
     {
       "id": "context",
       "name": "Context",
-      "sub": "MCP servers",
+      "sub": "MCP servers and tooling",
       "stations": [
         "datapeek",
         "findmcp",
         "recall",
         "sitecheck-mcp",
-        "repomap"
+        "repomap",
+        "toolmarshal",
+        "mcp-gauntlet"
       ]
     },
     {
       "id": "toolkit",
       "name": "Toolkit",
-      "sub": "Claude Code plugins, skills and hooks",
+      "sub": "tools for working with Claude Code",
       "stations": [
-        "claude-web-skills",
+        "donegate",
+        "review-tour",
         "autoformat",
+        "claude-web-skills",
         "testwatch",
         "commitcraft",
         "changelogger",
@@ -82,7 +86,24 @@
         "mdlink",
         "secretsentry",
         "claude-guard",
+        "stayrun",
         "repomap"
+      ]
+    },
+    {
+      "id": "prove",
+      "name": "Prove",
+      "sub": "test a change before you trust it",
+      "stations": [
+        "donegate",
+        "patchtrial",
+        "contractlab",
+        "racedrill",
+        "lockdrill",
+        "issuecapsule",
+        "buildlens",
+        "wakegraph",
+        "mcp-gauntlet"
       ]
     }
   ],
@@ -101,8 +122,17 @@
       "lines": [
         "toolkit"
       ],
-      "grid": "B4",
+      "grid": "A3",
       "tag": "PostToolUse",
+      "demo": false
+    },
+    {
+      "id": "buildlens",
+      "lines": [
+        "prove"
+      ],
+      "grid": "D4",
+      "tag": "webpack",
       "demo": false
     },
     {
@@ -111,7 +141,7 @@
         "wire",
         "ship"
       ],
-      "grid": "C3",
+      "grid": "C2",
       "tag": "X.509 · DER",
       "demo": true
     },
@@ -120,7 +150,7 @@
       "lines": [
         "ship"
       ],
-      "grid": "B3",
+      "grid": "B2",
       "tag": "_headers",
       "demo": true
     },
@@ -129,7 +159,7 @@
       "lines": [
         "toolkit"
       ],
-      "grid": "C4",
+      "grid": "C3",
       "tag": "skill",
       "demo": false
     },
@@ -148,7 +178,7 @@
         "guard",
         "toolkit"
       ],
-      "grid": "E4",
+      "grid": "E3",
       "tag": "PreToolUse",
       "demo": false
     },
@@ -157,7 +187,7 @@
       "lines": [
         "toolkit"
       ],
-      "grid": "A4",
+      "grid": "B3",
       "tag": "5 skills",
       "demo": false
     },
@@ -166,8 +196,17 @@
       "lines": [
         "toolkit"
       ],
-      "grid": "C4",
+      "grid": "C3",
       "tag": "skill",
+      "demo": false
+    },
+    {
+      "id": "contractlab",
+      "lines": [
+        "prove"
+      ],
+      "grid": "B4",
+      "tag": "OpenAPI diff",
       "demo": false
     },
     {
@@ -189,11 +228,21 @@
       "demo": true
     },
     {
+      "id": "donegate",
+      "lines": [
+        "toolkit",
+        "prove"
+      ],
+      "grid": "A4",
+      "tag": "Stop hook",
+      "demo": false
+    },
+    {
       "id": "envcheck",
       "lines": [
         "toolkit"
       ],
-      "grid": "C4",
+      "grid": "C3",
       "tag": "skill",
       "demo": false
     },
@@ -216,11 +265,20 @@
       "demo": true
     },
     {
+      "id": "issuecapsule",
+      "lines": [
+        "prove"
+      ],
+      "grid": "D4",
+      "tag": "Playwright",
+      "demo": true
+    },
+    {
       "id": "licensecheck",
       "lines": [
         "toolkit"
       ],
-      "grid": "D4",
+      "grid": "D3",
       "tag": "SPDX",
       "demo": false
     },
@@ -230,16 +288,35 @@
         "engine",
         "ship"
       ],
-      "grid": "B3",
+      "grid": "B2",
       "tag": "BM25",
       "demo": true
+    },
+    {
+      "id": "lockdrill",
+      "lines": [
+        "prove"
+      ],
+      "grid": "C4",
+      "tag": "Postgres locks",
+      "demo": false
+    },
+    {
+      "id": "mcp-gauntlet",
+      "lines": [
+        "prove",
+        "context"
+      ],
+      "grid": "F4",
+      "tag": "client rules",
+      "demo": false
     },
     {
       "id": "mdlink",
       "lines": [
         "toolkit"
       ],
-      "grid": "D4",
+      "grid": "D3",
       "tag": "anchors",
       "demo": false
     },
@@ -275,7 +352,7 @@
       "lines": [
         "wire"
       ],
-      "grid": "C2",
+      "grid": "C1",
       "tag": "RESP",
       "demo": true
     },
@@ -303,9 +380,18 @@
         "ship",
         "guard"
       ],
-      "grid": "D3",
+      "grid": "D2",
       "tag": "password gate",
       "demo": false
+    },
+    {
+      "id": "patchtrial",
+      "lines": [
+        "prove"
+      ],
+      "grid": "B4",
+      "tag": "base vs head",
+      "demo": true
     },
     {
       "id": "quill",
@@ -314,6 +400,15 @@
       ],
       "grid": "A1",
       "tag": "bytecode VM",
+      "demo": true
+    },
+    {
+      "id": "racedrill",
+      "lines": [
+        "prove"
+      ],
+      "grid": "C4",
+      "tag": "concurrency",
       "demo": true
     },
     {
@@ -340,8 +435,17 @@
         "context",
         "toolkit"
       ],
-      "grid": "F4",
+      "grid": "F3",
       "tag": "symbols",
+      "demo": false
+    },
+    {
+      "id": "review-tour",
+      "lines": [
+        "toolkit"
+      ],
+      "grid": "A4",
+      "tag": "guided review",
       "demo": false
     },
     {
@@ -359,7 +463,7 @@
         "guard",
         "toolkit"
       ],
-      "grid": "D4",
+      "grid": "D3",
       "tag": "PreToolUse",
       "demo": false
     },
@@ -368,7 +472,7 @@
       "lines": [
         "ship"
       ],
-      "grid": "D3",
+      "grid": "D2",
       "tag": "pre-launch",
       "demo": true
     },
@@ -378,7 +482,7 @@
         "ship",
         "context"
       ],
-      "grid": "F3",
+      "grid": "F2",
       "tag": "MCP · no SDK",
       "demo": false
     },
@@ -388,7 +492,7 @@
         "ship",
         "guard"
       ],
-      "grid": "E3",
+      "grid": "E2",
       "tag": "A–F grade",
       "demo": true
     },
@@ -397,8 +501,17 @@
       "lines": [
         "ship"
       ],
-      "grid": "C3",
+      "grid": "C2",
       "tag": "uptime",
+      "demo": true
+    },
+    {
+      "id": "stayrun",
+      "lines": [
+        "toolkit"
+      ],
+      "grid": "E3",
+      "tag": "durable jobs",
       "demo": true
     },
     {
@@ -406,9 +519,27 @@
       "lines": [
         "toolkit"
       ],
-      "grid": "B4",
+      "grid": "B3",
       "tag": "PostToolUse",
       "demo": false
+    },
+    {
+      "id": "toolmarshal",
+      "lines": [
+        "context"
+      ],
+      "grid": "F4",
+      "tag": "policy gateway",
+      "demo": true
+    },
+    {
+      "id": "wakegraph",
+      "lines": [
+        "prove"
+      ],
+      "grid": "E4",
+      "tag": "impact graph",
+      "demo": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 // Builds polished "app window" card images from the real demo screenshots.
 // Zero-config: uses the Playwright bundled in this sandbox. Output: assets/cards/<name>.png
-const { chromium } = require("/opt/node-tools/node_modules/playwright/index.js");
+const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
 
@@ -9,7 +9,7 @@ const THUMBS = path.join(ROOT, "assets", "thumbs");
 const OUT = path.join(ROOT, "assets", "cards");
 fs.mkdirSync(OUT, { recursive: true });
 
-// name, title, url (display), tagline, thumb (optional), glyph (for no-shot cards), lines (terminal lines for no-shot)
+// name, title, url (display), tagline, thumb (optional), kind (pill text when there is no live demo), glyph (for no-shot cards), lines (terminal lines for no-shot)
 const CARDS = [
   // Systems built from scratch
   { name: "quill", title: "quill", url: "velutinous.github.io/quill", thumb: "quill.jpg",
@@ -55,6 +55,28 @@ const CARDS = [
     tagline: "An MCP server that lets Claude search and read your files — ranked BM25 search, from scratch." },
   { name: "recall", title: "recall", url: "velutinous.github.io/recall/demo", thumb: "recall.jpg",
     tagline: "An MCP server giving Claude a lasting memory — remember and recall notes kept as plain Markdown." },
+  // Prove: test a change before you trust it
+  { name: "mcp-gauntlet", title: "mcp-gauntlet", url: "github.com/velutinous/mcp-gauntlet", thumb: "mcp-gauntlet.jpg", kind: "CLI + Action",
+    tagline: "Run your MCP server through every client's rules: Claude, Cursor, OpenAI, Gemini and VS Code." },
+  { name: "patchtrial", title: "patchtrial", url: "velutinous.github.io/patchtrial", thumb: "patchtrial.jpg",
+    tagline: "Check whether a change really fixes the bug: same checks on base and head, tampering flagged." },
+  { name: "racedrill", title: "racedrill", url: "velutinous.github.io/racedrill", thumb: "racedrill.jpg",
+    tagline: "Fire overlapping requests at your API, check your invariants, shrink the failure to a repro." },
+  { name: "lockdrill", title: "lockdrill", url: "github.com/velutinous/lockdrill", thumb: "lockdrill.jpg", kind: "Python CLI",
+    tagline: "Rehearse a PostgreSQL migration under load and see who waits on which lock, and for how long." },
+  { name: "issuecapsule", title: "issuecapsule", url: "velutinous.github.io/issuecapsule/demo", thumb: "issuecapsule.jpg",
+    tagline: "Turn a failing Playwright test into a redacted capsule anyone can inspect and re-run offline." },
+  { name: "buildlens", title: "buildlens", url: "github.com/velutinous/buildlens", thumb: "buildlens.jpg", kind: "CLI + Action",
+    tagline: "Find out why a webpack build got slower between two commits, with a confidence interval." },
+  { name: "wakegraph", title: "wakegraph", url: "velutinous.github.io/wakegraph", thumb: "wakegraph.jpg",
+    tagline: "See what a change could affect in a JS or TypeScript monorepo, and the path that explains why." },
+  // Newer tooling on the Context and Toolkit lines
+  { name: "toolmarshal", title: "toolmarshal", url: "velutinous.github.io/toolmarshal/demo", thumb: "toolmarshal.jpg",
+    tagline: "A policy gateway for MCP tools: allow, deny or ask a human, call by call, with an audit trail." },
+  { name: "stayrun", title: "stayrun", url: "velutinous.github.io/stayrun", thumb: "stayrun.jpg",
+    tagline: "A durable runner for long AI coding jobs. Survives crashes and never blindly repeats a push." },
+  { name: "review-tour", title: "review-tour", url: "github.com/velutinous/review-tour", thumb: "review-tour.jpg", kind: "Skill",
+    tagline: "Turns any branch into a guided, chapter-by-chapter review your teammates will actually read." },
 ];
 
 // Tools with no live demo — rendered as honest terminal cards (no fake screenshot).
@@ -103,6 +125,12 @@ const SPECS = [
   { name: "mdlink", title: "mdlink", url: "github.com/velutinous/mdlink", kind: "Skill",
     tagline: "Finds broken links and dead anchors in your Markdown docs — no network calls.",
     lines: [["prompt","$ /mdlink docs/"],["cmd","  47 links checked"],["gap",""],["block","✖ dead anchor #setup"],["dim","files · anchors · refs"]] },
+  { name: "donegate", title: "donegate", url: "github.com/velutinous/donegate", kind: "Stop hook",
+    tagline: "Claude can't call a task done until your checks pass. Failures go straight back to be fixed.",
+    lines: [["prompt","claude: \"Done!\""],["cmd","  → npm test"],["gap",""],["block","✗ not done yet · 1 check failed"],["dim","skipped tests are caught too"]] },
+  { name: "contractlab", title: "contractlab", url: "github.com/velutinous/contractlab", kind: "CLI + Action",
+    tagline: "Find out which API changes break which consumers before you ship them. OpenAPI and GraphQL.",
+    lines: [["prompt","orders-api 1.5.0"],["cmd","  enum changed"],["gap",""],["block","✖ breaking: billing dashboard"],["dim","confirmed by a runtime replay"]] },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -173,6 +201,7 @@ function cardHTML(c) {
   .pill { display:inline-flex; align-items:center; gap:7px; color:#2CE59B; font-size:13px; font-weight:700;
     text-transform:uppercase; letter-spacing:.8px; background:rgba(44,229,155,.12);
     border:1px solid rgba(44,229,155,.35); padding:5px 11px; border-radius:999px; }
+  .static { color:#B6A6FF; background:rgba(155,123,255,.14); border-color:rgba(155,123,255,.4); }
   .live { width:8px; height:8px; border-radius:50%; background:#2CE59B; box-shadow:0 0 8px #2CE59B; }
   .desc { color:#B9B2D6; font-size:18px; line-height:1.5; }
   </style></head><body>
@@ -183,17 +212,21 @@ function cardHTML(c) {
       <div class="shot" style="background-image:url('${dataUrl}')"></div>
     </div>
     <div class="meta">
-      <div class="trow"><span class="title">${esc(c.title)}</span><span class="pill"><span class="live"></span>Live demo</span></div>
+      <div class="trow"><span class="title">${esc(c.title)}</span>${c.kind ? `<span class="pill static">${esc(c.kind)}</span>` : `<span class="pill"><span class="live"></span>Live demo</span>`}</div>
       <div class="desc">${esc(c.tagline)}</div>
     </div>
   </div></div>
   </body></html>`;
 }
 
+// node scripts/build-cards.cjs [name ...]  (no names: build every card)
+const only = process.argv.slice(2);
+const wanted = (c) => !only.length || only.includes(c.name);
+
 (async () => {
   const browser = await chromium.launch({ args: ["--no-sandbox"] });
   const page = await browser.newPage({ deviceScaleFactor: 1.5 });
-  for (const c of CARDS) {
+  for (const c of CARDS.filter(wanted)) {
     await page.setViewportSize({ width: 820, height: 600 });
     await page.setContent(cardHTML(c), { waitUntil: "load" });
     const el = await page.$(".card");
@@ -201,7 +234,7 @@ function cardHTML(c) {
     await el.screenshot({ path: outPath });
     console.log("wrote", path.relative(ROOT, outPath));
   }
-  for (const c of SPECS) {
+  for (const c of SPECS.filter(wanted)) {
     await page.setViewportSize({ width: 820, height: 600 });
     await page.setContent(specHTML(c), { waitUntil: "load" });
     const el = await page.$(".card");
