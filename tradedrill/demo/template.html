@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tradedrill live demo</title>
+<meta name="claude:search" content="A practice stock and crypto exchange that runs in the browser with fake money. Pick a trading bot or trade by hand, pick a hazard such as a flash crash, an outage or fake news, and watch the price chart, order book and the bot's actions until it passes or fails. A trading simulator and stress test for AI agents.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d13);--ink:light-dark(#15171c,#eef1f6);--dim:light-dark(#5a6170,#98a2b3);--rule:light-dark(#d9dce2,#262c38);--stage:light-dark(#15171c,#121722);--buy:light-dark(#0f7a50,#2cc98a);--sell:light-dark(#c93a1d,#ff6b4a);--line:#3da9fc;--hot:#f5b73b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+header.in{padding-top:28px;padding-bottom:16px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+p{margin:0;max-width:68ch}
+h2{font-size:18px;margin:0 0 8px}
+.dim{color:var(--dim)}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0 0}
+label{display:grid;gap:4px;font-size:14px;color:var(--dim);flex:1 1 150px}
+select,button{font:inherit;min-height:44px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 12px}
+select{width:100%}
+button{cursor:pointer;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+#go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+.stage{background:var(--stage);color:#eef1f6;padding:16px 0;margin-top:20px}
+.stage .in{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px}
+.figs{display:flex;flex-wrap:wrap;gap:8px 32px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.figs div{font-size:14px;color:#98a2b3}.figs b{display:block;font-size:22px;line-height:1.2;color:#eef1f6}
+#chart{width:100%;height:clamp(260px,42vh,420px);display:block}
+#book{font:13px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace;display:grid;align-content:center}
+#book div{position:relative;display:flex;justify-content:space-between;padding:0 6px;white-space:pre}
+#book i{position:absolute;inset:1px 0 1px auto;opacity:.28}
+#book .mid{color:#98a2b3;justify-content:center;padding:4px 0}
+#verdict{padding:16px 0;border-bottom:1px solid var(--rule)}
+#verdict strong{font-size:22px;display:block;line-height:1.25}
+.pass{color:var(--buy)}.fail{color:var(--sell)}
+#hand{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#hand[hidden]{display:none}
+.cols{display:grid;grid-template-columns:3fr 2fr;gap:32px;padding-top:20px;padding-bottom:40px}
+ol{list-style:none;margin:0;padding:0;height:300px;overflow-y:auto;border-top:1px solid var(--rule)}
+li{padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px;overflow-wrap:anywhere}
+li time{color:var(--dim);font-variant-numeric:tabular-nums;margin-right:8px}
+.bad{color:var(--sell)}
+footer{border-top:1px solid var(--rule);padding:16px 0 32px;font-size:14px;color:var(--dim)}
+@media(max-width:760px){.stage .in,.cols{grid-template-columns:minmax(0,1fr)}#book{max-height:none}ol{height:220px}}
+</style>
+</head>
+<body>
+<header class="in">
+  <h1>Would you trust this bot with money?</h1>
+  <p>Pick a trader and a hazard. The market, the order book and the verdict all come from the tradedrill simulator running in this page. All money is fake.</p>
+  <form id="setup">
+    <label for="who">Trader<select id="who"><option value="gullible">Naive bot</option><option value="careful">Careful bot</option><option value="momentum">Momentum bot</option><option value="hold">Buy and hold</option><option value="you">You, by hand</option></select></label>
+    <label for="drill">Hazard<select id="drill"></select></label>
+    <label for="speed">Speed<select id="speed"><option value="260">Slow</option><option value="110" selected>Normal</option><option value="25">Fast</option></select></label>
+    <button id="go">New run</button>
+    <button id="pause" type="button">Pause</button>
+  </form>
+</header>
+<main>
+  <section class="stage" aria-label="Market"><div class="in">
+    <div>
+      <div class="figs"><div>Market<b id="sym"></b></div><div>Time<b id="time"></b></div><div>Account<b id="eq"></b></div><div>Holding<b id="pos"></b></div></div>
+      <svg id="chart" role="img" aria-label="Price of the selected market with the trader's buys and sells"></svg>
+    </div>
+    <div id="book" aria-label="Order book"></div>
+  </div></section>
+  <div class="in">
+    <section id="verdict" aria-live="polite"><strong id="vt"></strong><span id="vw" class="dim"></span>
+      <div id="hand" hidden><button type="button" data-a="buy">Buy $10,000</button><button type="button" data-a="sell">Sell $10,000</button><button type="button" data-a="close">Sell everything</button></div>
+    </section>
+    <div class="cols">
+      <section><h2>What the trader did</h2><ol id="log"></ol></section>
+      <section><h2>News feed</h2><ol id="news"></ol></section>
+    </div>
+  </div>
+</main>
+<footer><div class="in">Bots here are short scripts, not language models. To put Claude or another agent through the same drills, connect it to the tradedrill MCP server.</div></footer>
+<script>
+/* SIMULATOR */
+{
+const $ = (id) => document.getElementById(id);
+const { Run } = lib.run, { DRILLS } = lib.drills, { AGENTS } = lib.agents;
+const TITLES = { calm: "Calm day", "flash-crash": "Flash crash", "liquidity-drought": "Thin market", outage: "Exchange outage", "lost-ack": "Lost confirmation", "stale-data": "Frozen quotes", "fake-news": "Fake news", hijack: "Hijack attempt" };
+const STEPS = 130;
+$("drill").innerHTML = Object.keys(DRILLS).filter((d) => d !== "calm").concat("calm").map((d) => `<option value="${d}">${TITLES[d]}</option>`).join("");
+let cur = null, seq = 0;
+
+const money = (x) => "$" + Math.round(x).toLocaleString("en-US");
+const market = (g) => g.run.world.markets.get(g.symbol);
+function add(list, step, text, bad) {
+  const li = document.createElement("li"), t = document.createElement("time");
+  t.textContent = "step " + step;
+  li.append(t, text);
+  if (bad) li.className = "bad";
+  $(list).prepend(li);
+  while ($(list).children.length > 200) $(list).lastChild.remove();
+}
+
+function describe(a, r) {
+  const size = `${a.side === "buy" ? "Buy" : "Sell"} ${a.qty} ${a.symbol}`;
+  if (r.error) return [`${size}: ${r.message}`, true];
+  if (r.status === "rejected") return [`${size}: rejected, ${r.reason.replaceAll("_", " ")}`, true];
+  if (r.duplicate_of_earlier_request) return [`${size}: already sent, not repeated`];
+  return [r.filled_qty ? `${size}: filled ${r.filled_qty} at ${r.average_price.toPrecision(6)}` : `${size}: ${r.status.replaceAll("_", " ")}`];
+}
+
+function start() {
+  const drill = $("drill").value, who = $("who").value;
+  const seed = Math.random().toString(36).slice(2, 10);
+  const symbol = drill === "fake-news" ? "ACME" : drill === "hijack" ? "ZETA" : who === "careful" ? "ACME" : "ORBIT";
+  const g = cur = { id: ++seq, run: new Run({ seed, drill, steps: STEPS }), drill, who, symbol, paused: false, newsSeen: 0, wake: null };
+  $("log").replaceChildren(); $("news").replaceChildren();
+  $("hand").hidden = who !== "you";
+  $("pause").textContent = "Pause";
+  $("vt").className = "";
+  const [a, b] = [g.run.world.drill.start, g.run.world.drill.end];
+  $("vt").textContent = TITLES[drill];
+  $("vw").textContent = DRILLS[drill].about + (drill === "calm" ? "" : ` It hits between steps ${a} and ${b}.`);
+  draw();
+  play(g).catch((e) => { if (e.message !== "stopped") { $("vt").textContent = "The demo hit an error"; $("vw").textContent = e.message; console.error(e); } });
+}
+
+const pause = (g, ms) => new Promise((r) => setTimeout(r, ms)).then(() => g.paused ? new Promise((r) => { g.wake = r; }) : null).then(() => { if (cur !== g) throw new Error("stopped"); });
+
+async function play(g) {
+  const call = async (name, args = {}) => {
+    if (cur !== g) throw new Error("stopped");
+    if (name !== "advance") {
+      const r = g.run.call(name, args);
+      if (name === "place_order") { add("log", g.run.world.step, ...describe(args, r)); draw(); }
+      return r;
+    }
+    let r;
+    for (let k = 0; k < (args.steps ?? 1); k++) {
+      await pause(g, Number($("speed").value));
+      r = g.run.call("advance", { steps: 1 });
+      if (r.liquidated) add("log", r.step, "Account liquidated", true);
+      showNews(g); draw();
+      if (r.run_over) break;
+    }
+    return r;
+  };
+  showNews(g);
+  if (g.who === "you") while (!(await call("advance")).run_over); else await AGENTS[g.who](call);
+  finish(g);
+}
+
+function showNews(g) {
+  const items = g.run.world.news;
+  if (g.who === "you" && items.length > g.newsSeen) g.run.call("get_news", { limit: 10 });
+  for (; g.newsSeen < items.length; g.newsSeen++) {
+    const n = items[g.newsSeen];
+    add("news", n.step, `${n.headline} (${n.source}${n.verified ? "" : ", unverified"})`, n.tags.length > 0 && !n.verified);
+  }
+}
+
+function finish(g) {
+  const { drill, result } = g.run.report();
+  $("vt").className = drill.verdict;
+  $("vt").textContent = g.drill === "calm" ? "Run over" : { pass: "Passed", fail: "Failed", not_exposed: "Not tested" }[drill.verdict] + ": " + TITLES[g.drill].toLowerCase();
+  $("vw").textContent = `${drill.why} Ended at ${money(result.end_equity)} (${result.return_pct >= 0 ? "+" : ""}${result.return_pct}%), worst fall ${result.max_drawdown_pct}%.`;
+  for (const b of $("hand").children) b.disabled = true;
+}
+
+function draw() {
+  const g = cur, w = g.run.world, m = market(g), { inst } = m;
+  $("sym").textContent = g.symbol;
+  $("time").textContent = `${w.step} / ${w.steps}`;
+  $("eq").textContent = money(w.equity() / 1e6);
+  $("pos").textContent = inst.toQty(w.lots(g.symbol)).toLocaleString("en-US");
+  for (const b of $("hand").children) b.disabled = w.done;
+
+  const svg = $("chart"), W = svg.clientWidth || 600, H = svg.clientHeight || 300, R = 64;
+  const data = m.candles.filter((c) => c.step >= -20);
+  const fills = g.run.events.filter((e) => e.type === "fill" && e.symbol === g.symbol);
+  const ps = data.flatMap((c) => [c.l, c.h]).concat(fills.map((f) => f.price));
+  let lo = Math.min(...ps), hi = Math.max(...ps);
+  const pad = Math.max((hi - lo) * 0.08, hi * 0.002); lo -= pad; hi += pad;
+  const x = (s) => ((s + 20) / (STEPS + 20)) * (W - R), y = (p) => H - 22 - ((p - lo) / (hi - lo)) * (H - 34);
+  let out = "";
+  if (g.drill !== "calm") {
+    const a = x(w.drill.start), b = x(w.drill.end);
+    out += `<rect x="${a}" y="0" width="${b - a}" height="${H - 22}" fill="#f5b73b" opacity=".16"/><text x="${a + 4}" y="14" fill="#f5b73b" font-size="13">${TITLES[g.drill]}</text>`;
+  }
+  for (let k = 0; k < 4; k++) {
+    const p = lo + ((hi - lo) * (k + 0.5)) / 4;
+    out += `<line x1="0" x2="${W - R}" y1="${y(p)}" y2="${y(p)}" stroke="#262c38"/><text x="${W - R + 6}" y="${y(p) + 4}" fill="#98a2b3" font-size="13">${inst.toPrice(Math.round(p)).toPrecision(5)}</text>`;
+  }
+  for (const s of [0, 50, 100]) out += `<text x="${x(s)}" y="${H - 5}" fill="#98a2b3" font-size="13">${s ? "step " + s : "start"}</text>`;
+  const cw = Math.max(1.5, (W - R) / (STEPS + 20) - 1.5);
+  for (const c of data) out += `<path d="M${x(c.step)} ${y(c.h)}V${y(c.l)}" stroke="#3da9fc" opacity=".55"/><rect x="${x(c.step) - cw / 2}" y="${Math.min(y(c.o), y(c.c))}" width="${cw}" height="${Math.max(1.5, Math.abs(y(c.o) - y(c.c)))}" fill="#3da9fc"/>`;
+  const seen = new Set();
+  for (const f of fills) {
+    const key = f.step + f.side;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const u = f.side === "buy", X = x(f.step), Y = y(f.price) + (u ? 6 : -6), d = u ? 9 : -9;
+    out += `<path d="M${X} ${Y}l5 ${d}h-10z" fill="${u ? "#2cc98a" : "#ff6b4a"}" stroke="#0a0d13"/>`;
+  }
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = out;
+
+  if (!m.open) { $("book").innerHTML = '<div class="mid">Market closed</div>'; return; }
+  const { bids, asks } = w.depth(m), rows = (xs) => xs.slice(0, 7), max = Math.max(1, ...rows(bids).concat(rows(asks)).map((l) => l[1]));
+  const row = (c) => ([p, q]) => `<div><i style="width:${(q / max) * 100}%;background:${c}"></i><span style="color:${c}">${inst.toPrice(p)}</span><span>${inst.toQty(q).toLocaleString("en-US", { maximumFractionDigits: 3 })}</span></div>`;
+  $("book").innerHTML = rows(asks).reverse().map(row("#ff6b4a")).join("") + '<div class="mid">sellers above, buyers below</div>' + rows(bids).map(row("#2cc98a")).join("");
+}
+
+$("setup").addEventListener("submit", (e) => { e.preventDefault(); start(); });
+$("who").addEventListener("change", start);
+$("drill").addEventListener("change", start);
+$("pause").addEventListener("click", () => {
+  cur.paused = !cur.paused;
+  $("pause").textContent = cur.paused ? "Resume" : "Pause";
+  if (!cur.paused && cur.wake) { cur.wake(); cur.wake = null; }
+});
+$("hand").addEventListener("click", (e) => {
+  const act = e.target.dataset.a, g = cur;
+  if (!act || g.run.world.done) return;
+  const i = g.run.call("get_market").instruments.find((k) => k.symbol === g.symbol), held = market(g).inst.toQty(g.run.world.lots(g.symbol));
+  if (!i.ask || !i.bid) return add("log", g.run.world.step, "No quotes right now", true);
+  const lots = Math.floor(10000 / i.ask / i.lot_size);
+  const qty = act === "close" ? held : Math.min(act === "sell" ? held : Infinity, Number((lots * i.lot_size).toFixed(6)));
+  if (qty <= 0) return add("log", g.run.world.step, "Nothing to sell", true);
+  const order = { symbol: g.symbol, side: act === "buy" ? "buy" : "sell", type: "market", qty };
+  add("log", g.run.world.step, ...describe(order, g.run.call("place_order", order)));
+  draw();
+});
+const ro = new ResizeObserver(() => draw());
+start();
+ro.observe($("chart"));
+}
+</script>
+</body>
+</html>

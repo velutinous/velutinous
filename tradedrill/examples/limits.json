@@ -1,0 +1,9 @@
+{
+  "allowed_symbols": ["AAPL", "SPY", "BTC/USD"],
+  "max_order_usd": 100,
+  "max_position_usd": 300,
+  "max_daily_loss_usd": 50,
+  "max_orders_per_day": 5,
+  "price_collar_pct": 1,
+  "max_quote_age_s": 60
+}
