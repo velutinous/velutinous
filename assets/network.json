@@ -4,7 +4,7 @@
     "lines": 7,
     "interchanges": 10,
     "tryable": 20,
-    "samples": 10,
+    "samples": 11,
     "status": 1
   },
   "lines": [
@@ -373,7 +373,11 @@
       "id": "lanternkit",
       "repo": "https://github.com/velutinous/lanternkit",
       "purpose": "Twenty local-first AI tools that show their evidence, one command each.",
-      "demo": null,
+      "demo": {
+        "kind": "sample",
+        "url": "https://velutinous.github.io/lanternkit/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "context"
       ]

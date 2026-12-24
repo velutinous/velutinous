@@ -4,7 +4,7 @@
 
 <a href="assets/map-poster.svg"><img src="assets/map-poster.svg" alt="Labelled map of 57 projects on 7 lines. The same projects are listed as text below." width="100%"></a>
 
-**57 projects, 7 lines, 10 interchanges.** 20 have a demo you can use in your browser, 10 show recorded or sample output, and 1 is a live status page. Every demo page was last opened on 2026-12-24.
+**57 projects, 7 lines, 10 interchanges.** 20 have a demo you can use in your browser, 11 show recorded or sample output, and 1 is a live status page. Every demo page was last opened on 2026-12-24.
 
 **Lines:** [S Ship](#ship) · [P Prove](#prove) · [T Toolkit](#toolkit) · [C Context](#context) · [G Guard](#guard) · [E Engine](#engine) · [W Wire](#wire)
 
@@ -139,7 +139,7 @@ C line, 10 projects: MCP servers and tooling.
 
 - **[logsift](https://github.com/velutinous/logsift)**<br>Boils huge log files down to patterns an AI assistant can read.
 
-- **[lanternkit](https://github.com/velutinous/lanternkit)**<br>Twenty local-first AI tools that show their evidence, one command each.
+- **[lanternkit](https://github.com/velutinous/lanternkit)**<br>Twenty local-first AI tools that show their evidence, one command each.<br>[See sample output](https://velutinous.github.io/lanternkit/)
 
 - **[tradedrill](https://github.com/velutinous/velutinous/tree/main/tradedrill)**<br>Lets AI agents practise trading on a simulated exchange.
 
