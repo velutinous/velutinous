@@ -54,6 +54,11 @@ test("the hero shows every station, hides no track and respects reduced motion",
   assert.match(hero.svg, /prefers-reduced-motion:reduce/);
   assert.doesNotMatch(hero.svg, /NaN|<(text|script|image|a)\b|font-family|href=/);
 });
+test("the front page links every project and each line card names its stations", () => {
+  const front = read("README.md");
+  for (const p of PROJECTS) assert.ok(front.includes(`](${p.repo})`), p.id);
+  for (const l of LINES) assert.match(read(`assets/lines/${l.id}.svg`), new RegExp(`<desc id="d">${l.stops.length} projects: ${l.stops.join(", ")}\\.`), l.name);
+});
 test("the index lists each line's projects with a purpose, and START is real", () => {
   const md = read("MAP.md");
   for (const l of LINES) {
