@@ -8,7 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { profileBanner, experiment } from "./map/profile.mjs";
 import { LINES, PROJECTS, byId, figures, linesOf } from "./map/projects.mjs";
 import { overview, poster } from "./map/editions.mjs";
-import { C, badge, text } from "./map/draw.mjs";
+import { C, badge, strokes, text } from "./map/draw.mjs";
 
 const root = new URL("../", import.meta.url);
 const check = process.argv.includes("--check");
@@ -27,25 +27,34 @@ for (const [name, e] of [["poster", full], ["overview", small]]) {
 write("assets/map-poster.svg", full.svg);
 write("assets/map-overview.svg", small.svg);
 
-// ---- line strips used as gallery headings ----------------------------------------
-function strip(l, theme) {
-  const W = 1200, H = 66, y = 48, LW = 9, x0 = 12, x1 = W - 12;
-  const [ink, dim, bg, hue] = theme === "dark" ? [C.ink, C.dim, "#0d1117", l.hue] : ["#15171C", "#5A6170", "#ffffff", l.ink];
-  const name = text(l.name, 38, 21, 22, { fill: ink });
-  const step = (x1 - x0) / (l.stops.length - 1);
-  const marks = l.stops.map((id, i) => {
-    const x = +(x0 + i * step).toFixed(1);
-    if (linesOf(id).length > 1) return `<circle cx="${x}" cy="${y}" r="9.2" fill="${bg}" stroke="${ink}" stroke-width="3.4"/>`;
-    return i === 0 || i === l.stops.length - 1 ? `<path d="M${x} ${y - 11}v22" stroke="${hue}" stroke-width="${LW}"/>` : `<path d="M${x} ${y - 3}v-10" stroke="${hue}" stroke-width="6.5"/>`;
-  });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${l.name} line: ${l.sub}. ${l.stops.length} stations.">
-${badge({ ...l, hue }, 14, 14, 26).svg}${name.svg}${text(l.sub, 38 + name.width + 14, 21, 17, { weight: "regular", fill: dim }).svg}
-<path d="M${x0} ${y}H${x1}" stroke="${hue}" stroke-width="${LW}"/>
-${marks.join("\n")}
+// ---- line strips and project tiles: the front page index, all in black -------------
+const CARD = "#0c0d0f";
+function lineStrip(l) {
+  const W = 1200, H = 92, y = 46;
+  const title = text(l.name, 84, y + 12, 34), sub = text(l.sub, 84 + title.width + 18, y + 11, 24, { weight: "regular", fill: C.dim });
+  const count = text(`${l.stops.length} projects`, W - 36, y + 9, 24, { weight: "regular", fill: C.dim, anchor: "end" });
+  const from = 84 + title.width + 18 + sub.width + 36, to = W - 36 - count.width - 36;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${l.name} line: ${l.sub}. ${l.stops.length} projects.">
+<rect width="${W}" height="${H}" rx="16" fill="${CARD}"/>
+${badge(l, 46, y, 40).svg}${title.svg}${sub.svg}${count.svg}
+${strokes(l.pattern, `M${Math.round(from)} ${y}H${Math.round(to)}`, 12)}
 </svg>
 `;
 }
-for (const l of LINES) for (const t of ["dark", "light"]) write(`assets/lines/${l.id}-${t}.svg`, strip(l, t));
+// A tile is one project. A triangle means the tile opens a demo you can use.
+function tile(p) {
+  const W = 300, H = 84, live = p.demo?.kind === "try", room = W - 36 - (live ? 30 : 0);
+  let size = 31, name = text(p.id, 0, 0, size);
+  if (name.width > room) { size = Math.floor((size * room) / name.width * 10) / 10; name = text(p.id, 0, 0, size); }
+  const x = (W - name.width - (live ? 30 : 0)) / 2 + (live ? 30 : 0);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${p.id}">
+<rect width="${W}" height="${H}" rx="12" fill="${CARD}"/><rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="11.25" fill="none" stroke="#2a2d32" stroke-width="1.5"/>
+${live ? `<path d="M${(x - 30).toFixed(1)} 31v22l19-11z" fill="${C.ink}"/>` : ""}${text(p.id, x, 42 + size * 0.36, size).svg}
+</svg>
+`;
+}
+for (const l of LINES) write(`assets/lines/${l.id}.svg`, lineStrip(l));
+for (const p of PROJECTS) write(`assets/tiles/${p.id}.svg`, tile(p));
 
 // ---- data copy for other tools -----------------------------------------------------
 write("assets/network.json", JSON.stringify({ figures: figures(), lines: LINES.map(({ id, code, name, sub, stops }) => ({ id, code, name, sub, stations: stops })),
@@ -116,6 +125,17 @@ I build websites for events and communities. My open-source work explores how co
 </p>
 
 Select a project to experiment with a neural network, run code in Quill or look inside a DNS packet.`);
+// every project, line by line, as black tiles
+const tileLink = (id) => { const p = byId.get(id), live = p.demo?.kind === "try"; return `<a href="${live ? p.demo.url : p.repo}"><img src="assets/tiles/${id}.svg" width="32%" alt="${id}${live ? " (live demo)" : ""}" /></a>`; };
+region("index", `## All ${f.projects} projects
+
+A triangle opens a demo you can use straight away. Every other tile opens the code.
+
+${LINES.map((l) => `<a href="MAP.md#${l.id}"><img src="assets/lines/${l.id}.svg" alt="${l.name} line: ${l.sub}. ${l.stops.length} projects." width="100%" /></a>
+
+<p align="center">
+  ${l.stops.map(tileLink).join("\n  ")}
+</p>`).join("\n\n")}`);
 write("README.md", readme);
 
 if (check && stale.length) { console.error("out of date: " + stale.join(", ") + "\nrun: node scripts/build-map.mjs"); process.exit(1); }

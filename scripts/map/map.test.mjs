@@ -54,6 +54,14 @@ test("the hero shows every station, hides no track and respects reduced motion",
   assert.match(hero.svg, /prefers-reduced-motion:reduce/);
   assert.doesNotMatch(hero.svg, /NaN|<(text|script|image|a)\b|font-family|href=/);
 });
+test("the front page has a tile for every project that opens its demo or its code", () => {
+  const front = read("README.md");
+  for (const p of PROJECTS) {
+    const to = p.demo?.kind === "try" ? p.demo.url : p.repo;
+    assert.ok(front.includes(`<a href="${to}"><img src="assets/tiles/${p.id}.svg"`), p.id);
+    assert.equal(read(`assets/tiles/${p.id}.svg`).includes("M") && /<path d="M[\d.]+ 31v22l19-11z"/.test(read(`assets/tiles/${p.id}.svg`)), p.demo?.kind === "try", p.id);
+  }
+});
 test("the index lists each line's projects with a purpose, and START is real", () => {
   const md = read("MAP.md");
   for (const l of LINES) {
