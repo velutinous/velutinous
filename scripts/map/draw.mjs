@@ -126,7 +126,7 @@ export function network(g) {
   put("recall", ctx, g.recall, { dir: g.ctxDir }); put("toolmarshal", ctx, g.marshal, { dir: g.ctxDir });
   put("ownproof", own[0], own[1]);
   side.forEach((id, i) => put(id, xp(0), g.sideY[i], { dir: right }));
-  ["logsift", "lanternkit", "tradedrill"].forEach((id, i) => put(id, ctx, g.ctxY[i], { dir: g.ctxDir }));
+  ["logsift", "lanternkit", "tandemdesk", "tradedrill"].forEach((id, i) => put(id, ctx, g.ctxY[i], { dir: g.ctxDir }));
   ["weakspot", "repo-steward"].forEach((id, i) => put(id, uturn, g.turnY[i], { dir: left }));
   for (const id of g.above) st[id].dir = up;
   return { st, paths, off, ...g };

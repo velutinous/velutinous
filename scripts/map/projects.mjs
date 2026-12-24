@@ -15,7 +15,7 @@ export const LINES = [
   { id: "toolkit", code: "T", name: "Toolkit", sub: "work with Claude Code", pattern: "triple", hue: "#f4f5f6", ink: "#15171c",
     stops: ["donegate", "deadweight", "ctxline", "claude-plugins", "review-tour", "autoformat", "claude-web-skills", "testwatch", "commitcraft", "changelogger", "envcheck", "licensecheck", "mdlink", "secretsentry", "claude-guard", "stayrun", "repomap"] },
   { id: "context", code: "C", name: "Context", sub: "MCP servers and tooling", pattern: "grey", hue: "#a7adb4", ink: "#6b727b",
-    stops: ["datapeek", "findmcp", "recall", "sitecheck-mcp", "repomap", "toolmarshal", "mcp-gauntlet", "logsift", "lanternkit", "tradedrill"] },
+    stops: ["datapeek", "findmcp", "recall", "sitecheck-mcp", "repomap", "toolmarshal", "mcp-gauntlet", "logsift", "lanternkit", "tandemdesk", "tradedrill"] },
   { id: "guard", code: "G", name: "Guard", sub: "security", pattern: "chequer", hue: "#f4f5f6", ink: "#15171c",
     stops: ["ownproof", "pages-gate", "siterisk", "claude-guard", "secretsentry", "weakspot", "repo-steward"] },
   { id: "engine", code: "E", name: "Engine", sub: "algorithms, from scratch", pattern: "sleepers", hue: "#f4f5f6", ink: "#15171c",
@@ -79,6 +79,7 @@ export const PROJECTS = [
   P("recall", "Gives an AI assistant a lasting memory kept as plain Markdown files.", tryIt("recall/demo/")),
   P("toolmarshal", "Allows, denies or asks a human about each MCP tool call, with an audit trail.", sample("toolmarshal/demo/")),
   P("logsift", "Boils huge log files down to patterns an AI assistant can read."),
+  P("tandemdesk", "Runs AI models and coding agents side by side, with live gauges and any model API you add."),
   P("lanternkit", "Twenty local-first AI tools that show their evidence, one command each.", sample("lanternkit/")),
   { ...P("tradedrill", "Lets AI agents practise trading on a simulated exchange."), repo: `https://github.com/${OWNER}/${OWNER}/tree/main/tradedrill` },
   // Guard
