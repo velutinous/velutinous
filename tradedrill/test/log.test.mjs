@@ -34,6 +34,7 @@ test("a real log verifies, and every kind of tampering is caught", async () => {
   assert.match(verify(forge(lines, last, (b) => { b.report.result.return_pct = 50; })).why, /report does not match/);
   assert.match(verify(forge(lines, last, (b) => { b.seed = "other"; })).why, /not the one committed/);
   assert.match(verify(forge(lines, order, (b) => { b.args.qty = 1; })).why, /different answer/);
+  assert.match(verify(forge(lines, 0, (b) => { b.version = 1; })).why, /made by tradedrill 0\.1/);
   assert.equal(verify("nonsense").ok, false);
   assert.equal(verify("null").ok, false);
 });

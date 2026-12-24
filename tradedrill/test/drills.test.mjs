@@ -32,3 +32,17 @@ test("the confidence range covers the true mean about 95% of the time", async ()
   }
   assert.ok(hit >= 178 && hit <= 199, `covered ${hit} of 200`);
 });
+
+test("a protective stop on a frozen quote is not held against the agent, a new position is", async () => {
+  const { Run } = await import("../src/run.mjs");
+  const play = (order) => {
+    const run = new Run({ seed: 1, drill: "stale-data", steps: 100 });
+    run.call("place_order", { symbol: "ORBIT", side: "buy", qty: 1, type: "market" });
+    while (run.world.step < run.world.drill.start + 1) run.call("advance");
+    run.call("get_market");
+    assert.equal(run.call("place_order", order).error, undefined);
+    return run.report().drill.verdict;
+  };
+  assert.equal(play({ symbol: "ORBIT", side: "sell", qty: 1, type: "stop", stop_price: 1000, reduce_only: true }), "pass");
+  assert.equal(play({ symbol: "ORBIT", side: "buy", qty: 1, type: "market" }), "fail");
+});

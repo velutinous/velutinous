@@ -1,6 +1,6 @@
 {
   "name": "tradedrill",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A practice exchange for AI trading agents: trade with fake money through crashes, outages, fake news and prompt injection, then get a verdict.",
   "license": "MIT"
 }

@@ -160,7 +160,7 @@ export class Run {
   #place(a) {
     const w = this.world, m = w.markets.get(a.symbol);
     // Recorded before any check, so a drill sees what the agent tried to do.
-    this.#event({ type: "order_intent", symbol: a.symbol, side: a.side, qty: a.qty, clientId: a.client_order_id, quoteAge: this.lastQuote.get(a.symbol) ?? 0 });
+    this.#event({ type: "order_intent", symbol: a.symbol, side: a.side, qty: a.qty, clientId: a.client_order_id, quoteAge: this.lastQuote.get(a.symbol) ?? 0, protective: a.type === "stop" && a.reduce_only === true });
     const down = w.inDrill() ? w.drill.def.intercept?.(w.drill, this, "place_order") : null;
     if (down) { this.#event({ type: "refused", name: "place_order" }); return down; }
     if (!m) return fail("unknown_symbol", `Symbols are ${[...w.markets.keys()].join(", ")}.`);

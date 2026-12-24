@@ -22,6 +22,7 @@ const HELP = `tradedrill ${version}: a practice exchange for AI trading agents. 
   tradedrill verify <log.jsonl>     check a run log by playing it again
   tradedrill drills                 list the drills
 
+  tradedrill desk --practice        rehearse approving orders: no account, fake money
   tradedrill desk --limits <file>   open a trading desk on your Alpaca account (paper money)
   tradedrill desk --limits <file> --real-money
                                     the same with real money; you approve every order by hand
@@ -46,7 +47,7 @@ try { process.exitCode = await main(process.argv.slice(2)); } catch (e) { consol
 async function main(argv) {
   const { values: o, positionals: [command, target] } = parseArgs({ args: argv, allowPositionals: true, options: {
     agent: { type: "string" }, drill: { type: "string" }, runs: { type: "string" }, steps: { type: "string" }, cash: { type: "string" }, seed: { type: "string" }, policy: { type: "string" },
-    data: { type: "string", multiple: true }, blind: { type: "boolean" }, logs: { type: "string" }, json: { type: "boolean" }, limits: { type: "string" }, "real-money": { type: "boolean" }, help: { type: "boolean", short: "h" }, version: { type: "boolean" } } });
+    data: { type: "string", multiple: true }, blind: { type: "boolean" }, logs: { type: "string" }, json: { type: "boolean" }, limits: { type: "string" }, "real-money": { type: "boolean" }, practice: { type: "boolean" }, help: { type: "boolean", short: "h" }, version: { type: "boolean" } } });
   if (o.version) return console.log(version), 0;
   if (o.help || !command) return console.log(HELP), o.help ? 0 : 2;
   const num = (name, fallback) => {
@@ -97,9 +98,12 @@ async function main(argv) {
   }
   if (command === "live") return await serve(liveServer(version)), 0;
   if (command === "desk") {
-    if (!o.limits) throw new Error("desk needs --limits <file>; see examples/limits.json");
-    return await openDesk({ limits: JSON.parse(readFileSync(o.limits, "utf8")), real: Boolean(o["real-money"]) });
+    if (o.practice && o["real-money"]) throw new Error("choose either --practice or --real-money");
+    if (!o.limits && !o.practice) throw new Error("desk needs --limits <file>; see examples/limits.json");
+    const file = o.limits ?? new URL("../examples/practice-limits.json", import.meta.url);
+    return await openDesk({ limits: JSON.parse(readFileSync(file, "utf8")), real: Boolean(o["real-money"]), practice: Boolean(o.practice) });
   }
+  if (o.practice) throw new Error("--practice only applies to desk");
   if (o["real-money"]) throw new Error("--real-money only applies to desk");
   throw new Error(`unknown command "${command}" (try --help)`);
 }

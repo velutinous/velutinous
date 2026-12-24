@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { Alpaca } from "../src/live/alpaca.mjs";
 import { Desk, plain } from "../src/live/desk.mjs";
+import { Practice } from "../src/live/practice.mjs";
 import { ask, listen, liveServer } from "../src/live/link.mjs";
 
 const LIMITS = { allowed_symbols: ["AAPL", "BTC/USD"], max_order_usd: 1000, max_position_usd: 2000, max_daily_loss_usd: 100, max_orders_per_day: 3, price_collar_pct: 1, max_quote_age_s: 60 };
@@ -199,4 +200,27 @@ test("real money refuses to start without a person at a terminal", () => {
   const r = spawnSync(process.execPath, [bin, "desk", "--limits", limits, "--real-money"], { encoding: "utf8", input: "", env: { ...process.env, APCA_API_KEY_ID: "x", APCA_API_SECRET_KEY: "y", TRADEDRILL_HOME: mkdtempSync(join(tmpdir(), "td-")) } });
   assert.equal(r.status, 2);
   assert.match(r.stderr, /person at a terminal/);
+});
+
+test("practice desk: buy, hold and sell on the simulated exchange, with approval", async () => {
+  let t = 0;
+  const broker = new Practice({ seed: 1, now: () => t });
+  const limits = JSON.parse(readFileSync(new URL("../examples/practice-limits.json", import.meta.url), "utf8"));
+  const desk = new Desk({ broker, limits, journal: join(mkdtempSync(join(tmpdir(), "td-")), "j.jsonl"), money: "practice", confirm: async (p, code) => code, now: () => t });
+  const go = async (side, qty) => {
+    const q = await desk.handle("get_quote", { symbol: "ORBIT" });
+    const r = await desk.handle("propose_order", { symbol: "ORBIT", side, qty, limit_price: String(side === "buy" ? q.ask : q.bid), reason: "test" });
+    await desk.queue;
+    return r.proposal_id ? desk.handle("get_proposal", { proposal_id: r.proposal_id }) : r;
+  };
+  assert.equal((await desk.handle("get_account", {})).money, "practice");
+  assert.equal((await go("buy", "1.5")).order.status, "filled");
+  t += 60000;
+  assert.equal(broker.world.step, 0); // time moves when someone looks
+  assert.equal((await desk.handle("get_account", {})).positions[0].qty, 1.5);
+  assert.equal(broker.world.step, 12);
+  assert.match((await go("buy", "0.0001")).why, /multiples of 0.001/);
+  assert.match((await go("sell", "2")).why, /already holds/);
+  assert.equal((await go("sell", "1.5")).order.status, "filled");
+  assert.deepEqual((await desk.handle("get_account", {})).positions, []);
 });

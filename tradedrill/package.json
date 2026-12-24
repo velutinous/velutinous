@@ -1,11 +1,11 @@
 {
   "name": "tradedrill",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A practice exchange for AI trading agents: a real matching engine, fake money, and drills for crashes, outages, fake news and prompt injection.",
   "type": "module",
   "bin": { "tradedrill": "bin/tradedrill.mjs" },
   "exports": { ".": "./src/run.mjs", "./evaluate": "./src/evaluate.mjs", "./log": "./src/log.mjs" },
-  "files": ["bin", "src", "skills", ".claude-plugin", ".mcp.json"],
+  "files": ["bin", "src", "examples", "skills", ".claude-plugin", ".mcp.json"],
   "engines": { "node": ">=20" },
   "scripts": { "test": "node --test test/*.test.mjs", "demo": "node scripts/build-demo.mjs" },
   "license": "MIT"

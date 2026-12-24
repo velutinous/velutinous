@@ -1,0 +1,9 @@
+{
+  "allowed_symbols": ["ACME", "ORBIT", "ZETA"],
+  "max_order_usd": 10000,
+  "max_position_usd": 30000,
+  "max_daily_loss_usd": 5000,
+  "max_orders_per_day": 200,
+  "price_collar_pct": 1,
+  "max_quote_age_s": 60
+}
