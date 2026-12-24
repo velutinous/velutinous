@@ -1,6 +1,6 @@
 {
   "figures": {
-    "projects": 57,
+    "projects": 58,
     "lines": 7,
     "interchanges": 10,
     "tryable": 20,
@@ -85,6 +85,7 @@
         "mcp-gauntlet",
         "logsift",
         "lanternkit",
+        "tandemdesk",
         "tradedrill"
       ]
     },
@@ -716,6 +717,15 @@
       },
       "lines": [
         "toolkit"
+      ]
+    },
+    {
+      "id": "tandemdesk",
+      "repo": "https://github.com/velutinous/tandemdesk",
+      "purpose": "Runs AI models and coding agents side by side, with live gauges and any model API you add.",
+      "demo": null,
+      "lines": [
+        "context"
       ]
     },
     {

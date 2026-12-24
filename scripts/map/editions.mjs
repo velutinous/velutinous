@@ -25,7 +25,7 @@ export function poster() {
   const net = network({
     LW, R: 36, gutter: 6, S: 570, T: 810, P: 975, top: 290, drop: 60, xs, xt, xp, ctx: 1230, uturn: 62,
     eng: 110, quill: 224, engY: [392, 448, 504], wire: 466, miniws: 582, wireY: [408, 484], cidr: 672,
-    ctxStart: 962, findmcp: 1090, ctxDir: [1, 0], recall: 430, marshal: 892, own: [170, 110], gateLead: 26, badgeT: 892, sideY: [864, 890, 916], ctxY: [500, 650, 730], turnY: [650, 730],
+    ctxStart: 962, findmcp: 1090, ctxDir: [1, 0], recall: 430, marshal: 892, own: [170, 110], gateLead: 26, badgeT: 892, sideY: [864, 890, 916], ctxY: [500, 650, 690, 730], turnY: [650, 730],
     above: ["gradlab", "quill", "minidns", "miniws", "datapeek", "findmcp", "richdata", "cfpages-lint", "certwatch", "pages-gate", "sitecheck-mcp",
       "review-tour", "claude-web-skills", "commitcraft", "envcheck", "mdlink", "claude-guard", "repomap", "patchtrial", "racedrill", "issuecapsule", "wakegraph", "upgradebench"],
   });
@@ -70,7 +70,7 @@ export function smallNetwork() {
   return network({
     LW, R: 24, gutter: 4, S: 285, T: 366, P: 440, top: 166, drop: 34, xs, xt, xp, ctx: 931.5, uturn: 48,
     eng: 72, quill: 150, engY: [217, 237, 257], wire: 360, miniws: 440, wireY: [217, 249], cidr: 326,
-    ctxStart: 740, findmcp: 825, ctxDir: [-1, 0], recall: 222, marshal: 388, own: [110, 34], gateLead: 22, badgeT: 398, sideY: [385, 403, 421], ctxY: [252, 312, 340], turnY: [313, 340],
+    ctxStart: 740, findmcp: 825, ctxDir: [-1, 0], recall: 222, marshal: 388, own: [110, 34], gateLead: 22, badgeT: 398, sideY: [385, 403, 421], ctxY: [252, 308, 326, 344], turnY: [313, 340],
     above: ["siterisk", "miniws", "donegate", "mcp-gauntlet"],
   });
 }
