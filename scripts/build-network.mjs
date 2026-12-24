@@ -16,11 +16,11 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const W = 1200, H = 756;
+const W = 1200, H = 914;
 const U = 42, X0 = 20, Y0 = -40;
 const LW = 8;            // line width
 const D = LW;            // offset between two lines sharing track
-const MAP_TOP = 92, MAP_BOTTOM = 638;
+const MAP_TOP = 92, MAP_BOTTOM = 772;
 const px = (x) => X0 + x * U;
 const py = (y) => Y0 + y * U;
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -37,10 +37,12 @@ const LINES = [
   { id: "guard", name: "Guard", sub: "security",
     pts: [[17.5, 6.1], [17.5, 10, 0, D], [19.75, 10, 0, D], [19.75, 13.7, 0, -D], [17.5, 13.7, 0, -D]],
     flag: "N", radius: 9 },
-  { id: "context", name: "Context", sub: "MCP servers",
-    pts: [[19.5, 4.5], [22.7, 4.5], [24, 5.8], [24, 13.7]], flag: "W" },
-  { id: "toolkit", name: "Toolkit", sub: "Claude Code plugins, skills and hooks",
-    pts: [[2.6, 14.6], [8.1, 14.6], [9, 13.7], [24, 13.7]], flag: "W" },
+  { id: "context", name: "Context", sub: "MCP servers and tooling",
+    pts: [[19.5, 4.5], [22.7, 4.5], [24, 5.8], [24, 17.6]], flag: "W" },
+  { id: "toolkit", name: "Toolkit", sub: "tools for working with Claude Code",
+    pts: [[2.2, 17.6], [2.2, 15.3], [2.9, 14.6], [8.1, 14.6], [9, 13.7], [24, 13.7]], flagAt: [2.2, 16.1] },
+  { id: "prove", name: "Prove", sub: "test a change before you trust it",
+    pts: [[2.2, 17.6], [24, 17.6]], flagAt: [2.2, 17.6] },
 ];
 
 // ---- stations ---------------------------------------------------------------
@@ -79,15 +81,28 @@ const STATIONS = [
   ["findmcp", 21.6, 4.5, "N", "BM25 search", 1, ["context"]],
   ["recall", 24, 7.6, "E", "memory", 1, ["context"]],
   ["repomap", 24, 13.7, "E", "symbols", 0, ["context", "toolkit"]],
+  ["toolmarshal", 24, 15.6, "E", "policy gateway", 1, ["context"]],
   // Toolkit
-  ["claude-web-skills", 2.6, 14.6, "S", "5 skills", 0, ["toolkit"]],
-  ["autoformat", 4.6, 14.6, "N", "PostToolUse", 0, ["toolkit"]],
-  ["testwatch", 6.5, 14.6, "S", "PostToolUse", 0, ["toolkit"]],
+  ["claude-web-skills", 4.8, 14.6, "S", "5 skills", 0, ["toolkit"]],
+  ["autoformat", 3.6, 14.6, "N", "PostToolUse", 0, ["toolkit"]],
+  ["testwatch", 6.4, 14.6, "N", "PostToolUse", 0, ["toolkit"]],
   ["commitcraft", 9.5, 13.7, "N", "skill", 0, ["toolkit"]],
   ["changelogger", 11.2, 13.7, "S", "skill", 0, ["toolkit"]],
   ["envcheck", 12.9, 13.7, "N", "skill", 0, ["toolkit"]],
   ["licensecheck", 14.5, 13.7, "S", "SPDX", 0, ["toolkit"]],
   ["mdlink", 16, 13.7, "N", "anchors", 0, ["toolkit"]],
+  ["stayrun", 21.9, 13.7, "N", "durable jobs", 1, ["toolkit"]],
+  ["review-tour", 2.2, 15.9, "E", "guided review", 0, ["toolkit"]],
+  // Prove
+  ["donegate", 2.2, 17.6, "S", "Stop hook", 0, ["toolkit", "prove"]],
+  ["patchtrial", 5.1, 17.6, "N", "base vs head", 1, ["prove"]],
+  ["contractlab", 7.6, 17.6, "S", "OpenAPI diff", 0, ["prove"]],
+  ["racedrill", 10.3, 17.6, "N", "concurrency", 1, ["prove"]],
+  ["lockdrill", 13, 17.6, "S", "Postgres locks", 0, ["prove"]],
+  ["issuecapsule", 15.7, 17.6, "N", "Playwright", 1, ["prove"]],
+  ["buildlens", 18.4, 17.6, "S", "webpack", 0, ["prove"]],
+  ["wakegraph", 21.1, 17.6, "N", "impact graph", 1, ["prove"]],
+  ["mcp-gauntlet", 24, 17.6, "S", "client rules", 0, ["prove", "context"]],
 ].map(([id, x, y, pos, tag, demo, lines, opts]) => ({ id, x, y, pos, tag, demo: !!demo, lines, ...(opts || {}) }));
 
 // ---- themes -----------------------------------------------------------------
@@ -96,13 +111,13 @@ const THEMES = {
     bg: "#0A0D13", ink: "#EEF1F6", dim: "#98A2B3", faint: "#525B6B",
     grid: "#FFFFFF", gridOp: 0.045, border: "#FFFFFF", borderOp: 0.1,
     ringStroke: "#FFFFFF", ringFill: "#0A0D13", train: "#FFFFFF", flagInk: "#0A0D13",
-    lines: { wire: "#FF6B4A", engine: "#F5B73B", ship: "#2CC98A", guard: "#F0539B", context: "#A084FF", toolkit: "#3DA9FC" },
+    lines: { wire: "#FF6B4A", engine: "#F5B73B", ship: "#2CC98A", guard: "#F0539B", context: "#A084FF", toolkit: "#3DA9FC", prove: "#B7D63A" },
   },
   light: {
     bg: "#FBFAF6", ink: "#15171C", dim: "#5A6170", faint: "#A3A199",
     grid: "#000000", gridOp: 0.05, border: "#000000", borderOp: 0.12,
     ringStroke: "#15171C", ringFill: "#FFFFFF", train: "#FFFFFF", flagInk: "#FFFFFF",
-    lines: { wire: "#E24A2B", engine: "#D9980F", ship: "#149E68", guard: "#D6337F", context: "#7B5BEA", toolkit: "#1E86DB" },
+    lines: { wire: "#E24A2B", engine: "#D9980F", ship: "#149E68", guard: "#D6337F", context: "#7B5BEA", toolkit: "#1E86DB", prove: "#6E8B0E" },
   },
 };
 
@@ -183,24 +198,27 @@ function render(themeName) {
     );
     // terminus bars + line flag at the first end
     const ends = [[pts[0], pts[1], ln.pts[0]], [pts[pts.length - 1], pts[pts.length - 2], ln.pts[ln.pts.length - 1]]];
+    const flag = (e) => {
+      const label = ln.name.toUpperCase();
+      const fw = Math.round(label.length * 7.4 + 16);
+      let fx, fy;
+      if (ln.flag === "N") { fx = e[0] - fw / 2; fy = e[1] - 34; }
+      else { fx = e[0] - 16 - fw; fy = e[1] - 9.5; }
+      out.push(
+        `<rect x="${r1(fx)}" y="${r1(fy)}" width="${fw}" height="19" rx="4" fill="${color}"/>`,
+        `<text class="sans" x="${r1(fx + fw / 2)}" y="${r1(fy + 13.5)}" font-size="10.5" font-weight="800" letter-spacing="1.2" text-anchor="middle" fill="${T.flagInk}">${label}</text>`
+      );
+    };
     ends.forEach(([e, n, raw], k) => {
       const st = STATIONS.find((s) => s.x === raw[0] && s.y === raw[1]);
       if (st && isIx(st)) return;
       const vx = e[0] - n[0], vy = e[1] - n[1], vl = Math.hypot(vx, vy);
       const nx = -vy / vl, ny = vx / vl;
       out.push(`<path d="M${r1(e[0] - nx * 11)} ${r1(e[1] - ny * 11)}L${r1(e[0] + nx * 11)} ${r1(e[1] + ny * 11)}" stroke="${color}" stroke-width="${LW}" stroke-linecap="butt"/>`);
-      if (k === 0) {
-        const label = ln.name.toUpperCase();
-        const fw = Math.round(label.length * 7.4 + 16);
-        let fx, fy;
-        if (ln.flag === "N") { fx = e[0] - fw / 2; fy = e[1] - 34; }
-        else { fx = e[0] - 16 - fw; fy = e[1] - 9.5; }
-        out.push(
-          `<rect x="${r1(fx)}" y="${r1(fy)}" width="${fw}" height="19" rx="4" fill="${color}"/>`,
-          `<text class="sans" x="${r1(fx + fw / 2)}" y="${r1(fy + 13.5)}" font-size="10.5" font-weight="800" letter-spacing="1.2" text-anchor="middle" fill="${T.flagInk}">${label}</text>`
-        );
-      }
+      if (k === 0 && !ln.flagAt) flag(e);
     });
+    // lines that start at an interchange have no terminus, so place their flag by hand
+    if (ln.flagAt) flag(toPx(ln.flagAt));
   });
 
   // stations
@@ -247,7 +265,7 @@ function render(themeName) {
   out.push(`<g>
     <text class="sans" x="40" y="58" font-size="40" font-weight="800" letter-spacing="-1.2" fill="${T.ink}">Luca</text>
     <text class="mono" x="142" y="40" font-size="12.5" font-weight="700" letter-spacing="3.2" fill="${T.ink}">NETWORK MAP</text>
-    <text class="sans" x="142" y="60" font-size="13.5" fill="${T.dim}">Every station is a real project: tested, documented, zero runtime dependencies.</text>
+    <text class="sans" x="142" y="60" font-size="13.5" fill="${T.dim}">Every station is a real project: tested, documented and open source.</text>
     <text class="mono" x="${W - 40}" y="40" font-size="12.5" text-anchor="end" fill="${T.ink}">${STATIONS.length} stations · ${LINES.length} lines · ${nIx} interchanges · ${nLive} live</text>
     <text class="mono" x="${W - 40}" y="60" font-size="11.5" text-anchor="end" fill="${T.dim}">web developer · open source · edition 2026.12</text>
     <path d="M40 ${MAP_TOP - 12}H${W - 40}" stroke="${T.border}" stroke-opacity="${T.borderOp}"/>
@@ -307,8 +325,9 @@ const ORDER = {
   engine: ["gradlab", "quill", "regexlab", "difflab", "miniraft", "litesearch"],
   ship: ["richdata", "addtocal", "litesearch", "cfpages-lint", "statuslight", "certwatch", "shipcheck", "pages-gate", "siterisk", "sitecheck-mcp"],
   guard: ["ownproof", "pages-gate", "siterisk", "claude-guard", "secretsentry"],
-  context: ["datapeek", "findmcp", "recall", "sitecheck-mcp", "repomap"],
-  toolkit: ["claude-web-skills", "autoformat", "testwatch", "commitcraft", "changelogger", "envcheck", "licensecheck", "mdlink", "secretsentry", "claude-guard", "repomap"],
+  context: ["datapeek", "findmcp", "recall", "sitecheck-mcp", "repomap", "toolmarshal", "mcp-gauntlet"],
+  toolkit: ["donegate", "review-tour", "autoformat", "claude-web-skills", "testwatch", "commitcraft", "changelogger", "envcheck", "licensecheck", "mdlink", "secretsentry", "claude-guard", "stayrun", "repomap"],
+  prove: ["donegate", "patchtrial", "contractlab", "racedrill", "lockdrill", "issuecapsule", "buildlens", "wakegraph", "mcp-gauntlet"],
 };
 
 function renderStrip(ln, themeName) {
