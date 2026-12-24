@@ -40,7 +40,7 @@ test("text on the ink background meets 4.5:1, tracks meet 3:1", () => {
   const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   for (const c of ["#F4F3ED", "#A7B4C5"]) assert.ok(ratio(c, "#0A1018") >= 4.5, c);
-  for (const l of LINES) { assert.ok(ratio(l.hue, "#0A1018") >= 4.5, `${l.name} badge`); assert.ok(ratio(l.ink, "#ffffff") >= 2.4, `${l.name} light`); }
+  for (const l of LINES) { assert.ok(ratio(l.hue, "#0A1018") >= 4.5, `${l.name} badge`); assert.ok(ratio(l.ink, "#ffffff") >= 3, `${l.name} light`); }
 });
 test("the index lists each line's projects with a purpose, and START is real", () => {
   const md = read("MAP.md");

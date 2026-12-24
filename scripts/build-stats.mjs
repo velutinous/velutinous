@@ -47,7 +47,7 @@ try {
 }
 
 // ---- values to render -------------------------------------------------------
-const projects = live.repos != null ? Math.max(live.repos - 1, CURATED.projects) : CURATED.projects; // -1 for the profile repo
+const projects = CURATED.projects; // from the map data, so empty and unlisted repositories are never counted
 const stars = live.stars;
 const forks = live.forks;
 const updated = new Date().toISOString().slice(0, 10);

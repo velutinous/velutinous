@@ -18,7 +18,7 @@ export const LINES = [
     stops: ["datapeek", "findmcp", "recall", "sitecheck-mcp", "repomap", "toolmarshal", "mcp-gauntlet"] },
   { id: "guard", code: "G", name: "Guard", sub: "security", hue: "#F0539B", ink: "#D6337F",
     stops: ["ownproof", "pages-gate", "siterisk", "claude-guard", "secretsentry"] },
-  { id: "engine", code: "E", name: "Engine", sub: "algorithms, from scratch", hue: "#F5B73B", ink: "#D9980F",
+  { id: "engine", code: "E", name: "Engine", sub: "algorithms, from scratch", hue: "#F5B73B", ink: "#B27A08",
     stops: ["gradlab", "quill", "regexlab", "difflab", "miniraft", "litesearch"] },
   { id: "wire", code: "W", name: "Wire", sub: "protocols, from the bytes up", hue: "#FF6B4A", ink: "#E24A2B",
     stops: ["minidns", "miniws", "miniresp", "minilb", "certwatch", "cidrlab"] },
