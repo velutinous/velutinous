@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { LINES, figures } from "./projects.mjs";
 
 const GLYPHS = JSON.parse(readFileSync(new URL("./glyphs.json", import.meta.url), "utf8"));
-export const C = { bg: "#0A1018", ink: "#F4F3ED", dim: "#A7B4C5" };
+export const C = { bg: "#090a0c", ink: "#f4f5f6", dim: "#a7adb4" };
 const r = (n) => Math.round(n * 10) / 10;
 const line = (id) => LINES.find((l) => l.id === id);
 
@@ -52,6 +52,22 @@ export function track(pts, R) {
 }
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const unit = (a, b) => { const l = dist(a, b); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+
+// ---- line patterns: how black-and-white railway maps tell their lines apart ----
+// Each pattern is a stack of strokes along the same path: [width, colour, dashes].
+const PATTERNS = {
+  solid: [[1, C.ink]],
+  grey: [[1, "#858b93"]],
+  rails: [[1, C.ink], [0.56, C.bg]],
+  triple: [[1, C.ink], [0.72, C.bg], [0.24, C.ink]],
+  chequer: [[1, C.ink], [0.6, C.bg, [1.5, 1.5]]],
+  sleepers: [[0.3, C.ink], [1, C.ink, [0.28, 0.5]]],
+  dashes: [[1, C.ink, [2, 0.6]]],
+};
+export function strokes(pattern, d, LW, attrs = "") {
+  if (!PATTERNS[pattern]) throw new Error(`no line pattern "${pattern}"`);
+  return PATTERNS[pattern].map(([w, c, dash]) => `<path d="${d}" stroke="${c}" stroke-width="${r(LW * w)}"${dash ? ` stroke-dasharray="${dash.map((n) => r(n * LW)).join(" ")}"` : ""} fill="none"${attrs}/>`).join("");
+}
 
 // ---- the L monogram: a transfer ring, one bend and a terminal cap -------------
 export function monogram(x, y, s, color = C.ink) {
@@ -117,7 +133,7 @@ export function drawNetwork(net, { labels, size, pad, nudge = {} }) {
   const { st, paths, LW, R } = net;
   const out = [], tracks = {}, boxes = [], shapes = [];
   for (const l of LINES) tracks[l.id] = track(paths[l.id], R);
-  for (const l of LINES) out.push(`<path d="${tracks[l.id].d}" stroke="${l.hue}" stroke-width="${LW}" fill="none"/>`);
+  for (const l of LINES) out.push(strokes(l.pattern, tracks[l.id].d, LW));
 
   // terminal caps, only where a line ends at an ordinary station
   const lines = (id) => LINES.filter((l) => l.stops.includes(id));

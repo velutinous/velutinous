@@ -8,19 +8,19 @@
 // No demo entry means the project links to its repository only.
 
 export const LINES = [
-  { id: "ship", code: "S", name: "Ship", sub: "launch and run websites", hue: "#2CC98A", ink: "#149E68",
+  { id: "ship", code: "S", name: "Ship", sub: "launch and run websites", pattern: "solid", hue: "#f4f5f6", ink: "#15171c",
     stops: ["richdata", "addtocal", "litesearch", "cfpages-lint", "statuslight", "certwatch", "shipcheck", "pages-gate", "siterisk", "sitecheck-mcp"] },
-  { id: "prove", code: "P", name: "Prove", sub: "test a change before you trust it", hue: "#B7D63A", ink: "#6E8B0E",
+  { id: "prove", code: "P", name: "Prove", sub: "test a change before you trust it", pattern: "rails", hue: "#f4f5f6", ink: "#15171c",
     stops: ["donegate", "patchtrial", "contractlab", "racedrill", "lockdrill", "issuecapsule", "buildlens", "wakegraph", "mcp-gauntlet"] },
-  { id: "toolkit", code: "T", name: "Toolkit", sub: "work with Claude Code", hue: "#3DA9FC", ink: "#1E86DB",
+  { id: "toolkit", code: "T", name: "Toolkit", sub: "work with Claude Code", pattern: "triple", hue: "#f4f5f6", ink: "#15171c",
     stops: ["donegate", "review-tour", "autoformat", "claude-web-skills", "testwatch", "commitcraft", "changelogger", "envcheck", "licensecheck", "mdlink", "secretsentry", "claude-guard", "stayrun", "repomap"] },
-  { id: "context", code: "C", name: "Context", sub: "MCP servers and tooling", hue: "#A084FF", ink: "#7B5BEA",
+  { id: "context", code: "C", name: "Context", sub: "MCP servers and tooling", pattern: "grey", hue: "#a7adb4", ink: "#6b727b",
     stops: ["datapeek", "findmcp", "recall", "sitecheck-mcp", "repomap", "toolmarshal", "mcp-gauntlet"] },
-  { id: "guard", code: "G", name: "Guard", sub: "security", hue: "#F0539B", ink: "#D6337F",
+  { id: "guard", code: "G", name: "Guard", sub: "security", pattern: "chequer", hue: "#f4f5f6", ink: "#15171c",
     stops: ["ownproof", "pages-gate", "siterisk", "claude-guard", "secretsentry"] },
-  { id: "engine", code: "E", name: "Engine", sub: "algorithms, from scratch", hue: "#F5B73B", ink: "#B27A08",
+  { id: "engine", code: "E", name: "Engine", sub: "algorithms, from scratch", pattern: "sleepers", hue: "#f4f5f6", ink: "#15171c",
     stops: ["gradlab", "quill", "regexlab", "difflab", "miniraft", "litesearch"] },
-  { id: "wire", code: "W", name: "Wire", sub: "protocols, from the bytes up", hue: "#FF6B4A", ink: "#E24A2B",
+  { id: "wire", code: "W", name: "Wire", sub: "protocols, from the bytes up", pattern: "dashes", hue: "#f4f5f6", ink: "#15171c",
     stops: ["minidns", "miniws", "miniresp", "minilb", "certwatch", "cidrlab"] },
 ];
 
