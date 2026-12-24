@@ -134,4 +134,4 @@ A triangle opens a demo you can use straight away. Every other tile opens the co
 
 ---
 
-I work on [noface.cc](https://noface.cc) and the Extreme BHP track day website. For project enquiries, reach me at [dev@noface.cc](mailto:dev@noface.cc).
+I work on [noface.cc](https://noface.cc). For project enquiries, reach me at [dev@noface.cc](mailto:dev@noface.cc).
