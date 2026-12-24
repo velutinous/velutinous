@@ -3,7 +3,7 @@
 
 I build websites for events and communities. My open-source work explores how code runs, how networks communicate and how AI assistants use tools.
 
-[All 58 projects](MAP.md) &nbsp; · &nbsp; [20 interactive demos](MAP.md#browser-demos) &nbsp; · &nbsp; [Contact](mailto:dev@noface.cc)
+[All 58 projects](MAP.md) &nbsp; · &nbsp; [21 interactive demos](MAP.md#browser-demos) &nbsp; · &nbsp; [Contact](mailto:dev@noface.cc)
 
 ## Browser experiments
 
@@ -94,7 +94,7 @@ A triangle opens a demo you can use straight away. Every other tile opens the co
   <a href="https://github.com/velutinous/mcp-gauntlet"><img src="assets/tiles/mcp-gauntlet.svg" width="32%" alt="mcp-gauntlet" /></a>
   <a href="https://github.com/velutinous/logsift"><img src="assets/tiles/logsift.svg" width="32%" alt="logsift" /></a>
   <a href="https://github.com/velutinous/lanternkit"><img src="assets/tiles/lanternkit.svg" width="32%" alt="lanternkit" /></a>
-  <a href="https://github.com/velutinous/tandemdesk"><img src="assets/tiles/tandemdesk.svg" width="32%" alt="tandemdesk" /></a>
+  <a href="https://velutinous.github.io/tandemdesk/preview/"><img src="assets/tiles/tandemdesk.svg" width="32%" alt="tandemdesk (live demo)" /></a>
   <a href="https://github.com/velutinous/velutinous/tree/main/tradedrill"><img src="assets/tiles/tradedrill.svg" width="32%" alt="tradedrill" /></a>
 </p>
 
