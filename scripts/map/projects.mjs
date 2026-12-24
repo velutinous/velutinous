@@ -79,7 +79,7 @@ export const PROJECTS = [
   P("recall", "Gives an AI assistant a lasting memory kept as plain Markdown files.", tryIt("recall/demo/")),
   P("toolmarshal", "Allows, denies or asks a human about each MCP tool call, with an audit trail.", sample("toolmarshal/demo/")),
   P("logsift", "Boils huge log files down to patterns an AI assistant can read."),
-  P("lanternkit", "Twenty local-first AI tools that show their evidence, one command each."),
+  P("lanternkit", "Twenty local-first AI tools that show their evidence, one command each.", sample("lanternkit/")),
   { ...P("tradedrill", "Lets AI agents practise trading on a simulated exchange."), repo: `https://github.com/${OWNER}/${OWNER}/tree/main/tradedrill` },
   // Guard
   P("ownproof", "A practice security lab, plus audits only for sites you prove you own."),
