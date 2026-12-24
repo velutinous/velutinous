@@ -241,11 +241,11 @@
 
 ### 💼 Client work
 
-I design and build production websites on **Cloudflare Pages**, including event sites and members-only areas such as **[privateparty.cc](https://privateparty.cc)** and the **Extreme BHP** track days and events site.
+I design and build production websites on **Cloudflare Pages**, including event sites and members-only areas such as **[noface.cc](https://noface.cc)** and the **Extreme BHP** track days and events site.
 
 ### 📬 Get in touch
 
-For project enquiries, email **[bye@privateparty.cc](mailto:bye@privateparty.cc)**.
+For project enquiries, email **[dev@noface.cc](mailto:dev@noface.cc)**.
 
 ### 🛠️ Tech I use
 

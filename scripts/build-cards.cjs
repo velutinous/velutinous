@@ -86,7 +86,7 @@ const SPECS = [
     lines: [["prompt","$ claude is about to run"],["cmd","  rm -rf /  "],["gap",""],["block","⛔  blocked — destructive command"],["dim","   100+ tested cases"]] },
   { name: "sitecheck-mcp", title: "sitecheck-mcp", url: "github.com/velutinous/sitecheck-mcp", kind: "MCP server",
     tagline: "Lets Claude scan sites and check builds itself — the Model Context Protocol, no SDK.",
-    lines: [["prompt","▸ scan_website"],["cmd","  privateparty.cc"],["gap",""],["ok","grade: A   ·   2 findings"],["dim","email: SPF + DMARC ok"]] },
+    lines: [["prompt","▸ scan_website"],["cmd","  your-site.com"],["gap",""],["ok","grade: A   ·   2 findings"],["dim","email: SPF + DMARC ok"]] },
   { name: "claude-web-skills", title: "claude-web-skills", url: "github.com/velutinous/claude-web-skills", kind: "Skills",
     tagline: "Five one-command website reviews — launch, speed, accessibility and SEO — with evidence.",
     lines: [["prompt","$ /speed-check"],["cmd","  your-site.com"],["gap",""],["ok","LCP 1.2s   ·   CLS 0.01"],["dim","5 evidence-based reviews"]] },
