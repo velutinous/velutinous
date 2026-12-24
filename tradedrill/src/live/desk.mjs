@@ -30,9 +30,9 @@ export const plain = (s) => String(s).replace(/[^\x20-\x7E\u00A0-\u024F]/g, " ")
 
 export class Desk {
   // confirm(proposal, code) resolves to what the person typed. null on paper.
-  constructor({ broker, limits, journal, confirm = null, real = false, now = Date.now, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), say = () => {} }) {
+  constructor({ broker, limits, journal, confirm = null, real = false, money = real ? "real" : "paper", now = Date.now, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), say = () => {} }) {
     if (real && !confirm) throw new Error("real money needs a person to confirm each order");
-    Object.assign(this, { broker, limits: checkLimits(limits), journal, confirm, real, now, sleep, say });
+    Object.assign(this, { broker, limits: checkLimits(limits), journal, confirm, real, money, now, sleep, say });
     this.proposals = new Map();
     this.halted = false;
     this.queue = Promise.resolve();
@@ -61,7 +61,7 @@ export class Desk {
     try {
       if (name === "get_account") {
         const [account, positions] = [await this.broker.account(), await this.broker.positions()];
-        return { money: this.real ? "real" : "paper", trading_halted: this.halted, ...account, positions, limits: this.limits };
+        return { money: this.money, trading_halted: this.halted, ...account, positions, limits: this.limits };
       }
       if (name === "get_quote") {
         if (!SYMBOL.test(args.symbol)) return no("bad_symbol", "Use a symbol such as AAPL or BTC/USD.");
@@ -136,7 +136,7 @@ export class Desk {
     }
     Object.assign(p, { status: "waiting_for_person", quote: first.quote, usd: first.usd, asked: this.now() });
     const done = (this.queue = this.queue.then(() => this.#decide(p)).catch((e) => { Object.assign(p, { status: "refused", why: e.message }); this.say(`Error on ${p.id}: ${plain(e.message)}`); }));
-    if (!this.real) await done;
+    if (!this.confirm) await done;
     return view(p);
   }
 

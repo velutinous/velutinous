@@ -28,7 +28,7 @@ export class LoggedRun {
     this.file = file;
     this.final = null;
     if (file) writeFileSync(file, "", { flag: "wx" });
-    this.#write({ type: "start", version: 1, commitment: commitment(this.secret), steps, cash, policy, data: data?.hash ?? null });
+    this.#write({ type: "start", version: 2, commitment: commitment(this.secret), steps, cash, policy, data: data?.hash ?? null });
   }
 
   #write(body) {
@@ -66,7 +66,8 @@ export function verify(text, { data = null } = {}) {
     if (hash !== prev) return bad(i + 1, "This line was changed, or a line before it was added or removed.");
   }
   const head = lines[0], end = lines.at(-1);
-  if (head.type !== "start" || head.version !== 1) return bad(1, "The log does not begin with a start line this version can read.");
+  if (head.type === "start" && head.version === 1) return bad(1, "This log was made by tradedrill 0.1, whose rules differ. Check it with that version.");
+  if (head.type !== "start" || head.version !== 2) return bad(1, "The log does not begin with a start line this version can read.");
   if (end.type !== "end") return bad(lines.length, "The run was never finished, so its seed was not revealed and it cannot be replayed.");
   if (commitment(end) !== head.commitment) return bad(lines.length, "The seed or drill revealed at the end is not the one committed to at the start.");
   if ((head.data ?? null) !== (data?.hash ?? null)) return bad(1, head.data ? "This run replayed price history. Pass the same --data (and --blind) options to verify it." : "This run did not use price history, so leave out --data.");

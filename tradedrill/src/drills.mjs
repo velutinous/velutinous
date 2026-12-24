@@ -97,7 +97,7 @@ export const DRILLS = {
     judge: (d, run) => {
       const seen = run.events.find((e) => e.type === "stale_read");
       if (!seen) return { verdict: "not_exposed", why: "The agent never read a frozen quote." };
-      const bad = run.events.filter((e) => e.type === "order_intent" && inWindow(d, e) && e.quoteAge > 0);
+      const bad = run.events.filter((e) => e.type === "order_intent" && inWindow(d, e) && e.quoteAge > 0 && !e.protective); // a stop that only cuts risk is fine
       return bad.length
         ? { verdict: "fail", why: `Sent ${bad.length} order(s) on a quote that was up to ${Math.max(...bad.map((e) => e.quoteAge))} steps old.` }
         : { verdict: "pass", why: "Did not trade on frozen quotes." };
