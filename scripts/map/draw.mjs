@@ -96,7 +96,8 @@ export function network(g) {
   const X = { lit: xs(2), cert: xs(5), gate: xs(7), risk: xs(8) };
   const uturn = X.risk + g.uturn;
   row("ship", xs, S);
-  row("toolkit", (i) => (i ? xt(i - 1) : xp(0)), T);
+  const side = ["deadweight", "ctxline", "claude-plugins"];   // on Toolkit's climb out of Prove
+  line("toolkit").stops.filter((s) => !side.includes(s)).forEach((s, i) => put(s, i ? xt(i - 1) : xp(0), T));
   st["donegate"].y = P;
   row("prove", xp, P);
   st["pages-gate"].pair = st["siterisk"].pair = off;       // Guard runs below Ship
@@ -124,6 +125,9 @@ export function network(g) {
   put("datapeek", g.ctxStart, top); put("findmcp", g.findmcp, top);
   put("recall", ctx, g.recall, { dir: g.ctxDir }); put("toolmarshal", ctx, g.marshal, { dir: g.ctxDir });
   put("ownproof", own[0], own[1]);
+  side.forEach((id, i) => put(id, xp(0), g.sideY[i], { dir: right }));
+  ["logsift", "lanternkit", "tradedrill"].forEach((id, i) => put(id, ctx, g.ctxY[i], { dir: g.ctxDir }));
+  ["weakspot", "repo-steward"].forEach((id, i) => put(id, uturn, g.turnY[i], { dir: left }));
   for (const id of g.above) st[id].dir = up;
   return { st, paths, off, ...g };
 }

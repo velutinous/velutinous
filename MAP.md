@@ -2,9 +2,9 @@
 
 # Open-source project map
 
-<a href="assets/map-poster.svg"><img src="assets/map-poster.svg" alt="Labelled map of 47 projects on 7 lines. The same projects are listed as text below." width="100%"></a>
+<a href="assets/map-poster.svg"><img src="assets/map-poster.svg" alt="Labelled map of 57 projects on 7 lines. The same projects are listed as text below." width="100%"></a>
 
-**47 projects, 7 lines, 10 interchanges.** 20 have a demo you can use in your browser, 9 show recorded or sample output, and 1 is a live status page. Every demo page was last opened on 2026-12-24.
+**57 projects, 7 lines, 10 interchanges.** 20 have a demo you can use in your browser, 10 show recorded or sample output, and 1 is a live status page. Every demo page was last opened on 2026-12-24.
 
 **Lines:** [S Ship](#ship) · [P Prove](#prove) · [T Toolkit](#toolkit) · [C Context](#context) · [G Guard](#guard) · [E Engine](#engine) · [W Wire](#wire)
 
@@ -57,7 +57,7 @@ S line, 10 projects: launch and run websites.
 
 ## Prove
 
-P line, 9 projects: test a change before you trust it.
+P line, 11 projects: test a change before you trust it.
 
 - **[donegate](https://github.com/velutinous/donegate)**<br>Stops Claude Code calling a task done until your checks pass.<br>Also on Toolkit
 
@@ -75,13 +75,23 @@ P line, 9 projects: test a change before you trust it.
 
 - **[wakegraph](https://github.com/velutinous/wakegraph)**<br>Shows what a change could affect in a JavaScript or TypeScript monorepo, and why.<br>[Try it in your browser](https://velutinous.github.io/wakegraph/)
 
+- **[rewindci](https://github.com/velutinous/rewindci)**<br>Rebuilds a failed GitHub Actions job on your machine and says whether it reproduced.
+
+- **[upgradebench](https://github.com/velutinous/upgradebench)**<br>Compares a Node.js app before and after a dependency upgrade, with tests and timings.
+
 - **[mcp-gauntlet](https://github.com/velutinous/mcp-gauntlet)**<br>Runs an MCP server through every client's rules and says what will break.<br>Also on Context
 
 ## Toolkit
 
-T line, 14 projects: work with Claude Code.
+T line, 17 projects: work with Claude Code.
 
 - **[donegate](https://github.com/velutinous/donegate)**<br>Stops Claude Code calling a task done until your checks pass.<br>Also on Prove
+
+- **[deadweight](https://github.com/velutinous/deadweight)**<br>Finds unused files, exports and dependencies in a JavaScript or TypeScript project.
+
+- **[ctxline](https://github.com/velutinous/ctxline)**<br>A Claude Code status line showing context left, cost, rate-limit pace and git state.
+
+- **[claude-plugins](https://github.com/velutinous/claude-plugins)**<br>One marketplace for all my Claude Code plugins.
 
 - **[review-tour](https://github.com/velutinous/review-tour)**<br>Turns a branch into a guided, chapter-by-chapter review.
 
@@ -111,7 +121,7 @@ T line, 14 projects: work with Claude Code.
 
 ## Context
 
-C line, 7 projects: MCP servers and tooling.
+C line, 10 projects: MCP servers and tooling.
 
 - **[datapeek](https://github.com/velutinous/datapeek)**<br>Lets an AI assistant run read-only queries over CSV and JSON files.<br>[Try it in your browser](https://velutinous.github.io/datapeek/demo/)
 
@@ -127,9 +137,15 @@ C line, 7 projects: MCP servers and tooling.
 
 - **[mcp-gauntlet](https://github.com/velutinous/mcp-gauntlet)**<br>Runs an MCP server through every client's rules and says what will break.<br>Also on Prove
 
+- **[logsift](https://github.com/velutinous/logsift)**<br>Boils huge log files down to patterns an AI assistant can read.
+
+- **[lanternkit](https://github.com/velutinous/lanternkit)**<br>Twenty local-first AI tools that show their evidence, one command each.
+
+- **[tradedrill](https://github.com/velutinous/velutinous/tree/main/tradedrill)**<br>Lets AI agents practise trading on a simulated exchange.
+
 ## Guard
 
-G line, 5 projects: security.
+G line, 7 projects: security.
 
 - **[ownproof](https://github.com/velutinous/ownproof)**<br>A practice security lab, plus audits only for sites you prove you own.
 
@@ -140,6 +156,10 @@ G line, 5 projects: security.
 - **[claude-guard](https://github.com/velutinous/claude-guard)**<br>Blocks destructive commands and keeps secrets out of Claude Code.<br>Also on Toolkit
 
 - **[secretsentry](https://github.com/velutinous/secretsentry)**<br>Blocks Claude from writing a secret into a file.<br>Also on Toolkit
+
+- **[weakspot](https://github.com/velutinous/weakspot)**<br>Finds security weaknesses in websites you own, proves them safely and says how to fix them.<br>[See sample output](https://velutinous.github.io/weakspot/)
+
+- **[repo-steward](https://github.com/velutinous/repo-steward)**<br>Triages issues, writes and tests fixes, and opens draft pull requests for a human to merge.
 
 ## Engine
 
