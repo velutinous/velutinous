@@ -27,33 +27,34 @@ for (const [name, e] of [["poster", full], ["overview", small]]) {
 write("assets/map-poster.svg", full.svg);
 write("assets/map-overview.svg", small.svg);
 
-// ---- line cards: one per line, every station named ---------------------------------
-function lineCard(l) {
-  const W = 1200, LW = 12, size = 27, turn = -36, x0 = 64, x1 = W - 215, card = "#0c0d0f";
-  const rad = (-turn * Math.PI) / 180;
-  const names = l.stops.map((id) => text(id, 0, 0, size));
-  const rise = Math.max(...names.map((n) => n.width)) * Math.sin(rad);
-  const y = 104 + rise + 34, H = Math.round(y + 44);
-  const step = (x1 - x0) / (l.stops.length - 1);
-  const title = text(l.name, 92, 56, 34);
-  const count = text(`${l.stops.length} projects`, W - 40, 56, 24, { weight: "regular", fill: C.dim, anchor: "end" });
-  const marks = l.stops.map((id, i) => {
-    const x = +(x0 + i * step).toFixed(1);
-    const mark = linesOf(id).length > 1
-      ? `<circle cx="${x}" cy="${y}" r="12.5" fill="${card}" stroke="${C.ink}" stroke-width="4.6"/>`
-      : `<circle cx="${x}" cy="${y}" r="7.5" fill="${C.ink}" stroke="${card}" stroke-width="3.4"/>`;
-    return `${mark}<g transform="translate(${x + 6} ${y - 24}) rotate(${turn})">${names[i].svg}</g>`;
-  });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
-<title id="t">${l.name} line: ${l.sub}</title><desc id="d">${l.stops.length} projects: ${l.stops.join(", ")}.</desc>
-<rect width="${W}" height="${H}" rx="18" fill="${card}"/>
-${badge(l, 52, 44, 40).svg}${title.svg}${text(l.sub, 92 + title.width + 18, 56, 24, { weight: "regular", fill: C.dim }).svg}${count.svg}
-${strokes(l.pattern, `M${x0 - 28} ${y}H${x1 + 28}`, LW)}
-${marks.join("\n")}
+// ---- line strips and project tiles: the front page index, all in black -------------
+const CARD = "#0c0d0f";
+function lineStrip(l) {
+  const W = 1200, H = 92, y = 46;
+  const title = text(l.name, 84, y + 12, 34), sub = text(l.sub, 84 + title.width + 18, y + 11, 24, { weight: "regular", fill: C.dim });
+  const count = text(`${l.stops.length} projects`, W - 36, y + 9, 24, { weight: "regular", fill: C.dim, anchor: "end" });
+  const from = 84 + title.width + 18 + sub.width + 36, to = W - 36 - count.width - 36;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${l.name} line: ${l.sub}. ${l.stops.length} projects.">
+<rect width="${W}" height="${H}" rx="16" fill="${CARD}"/>
+${badge(l, 46, y, 40).svg}${title.svg}${sub.svg}${count.svg}
+${strokes(l.pattern, `M${Math.round(from)} ${y}H${Math.round(to)}`, 12)}
 </svg>
 `;
 }
-for (const l of LINES) write(`assets/lines/${l.id}.svg`, lineCard(l));
+// A tile is one project. A triangle means the tile opens a demo you can use.
+function tile(p) {
+  const W = 300, H = 84, live = p.demo?.kind === "try", room = W - 36 - (live ? 30 : 0);
+  let size = 31, name = text(p.id, 0, 0, size);
+  if (name.width > room) { size = Math.floor((size * room) / name.width * 10) / 10; name = text(p.id, 0, 0, size); }
+  const x = (W - name.width - (live ? 30 : 0)) / 2 + (live ? 30 : 0);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${p.id}">
+<rect width="${W}" height="${H}" rx="12" fill="${CARD}"/><rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="11.25" fill="none" stroke="#2a2d32" stroke-width="1.5"/>
+${live ? `<path d="M${(x - 30).toFixed(1)} 31v22l19-11z" fill="${C.ink}"/>` : ""}${text(p.id, x, 42 + size * 0.36, size).svg}
+</svg>
+`;
+}
+for (const l of LINES) write(`assets/lines/${l.id}.svg`, lineStrip(l));
+for (const p of PROJECTS) write(`assets/tiles/${p.id}.svg`, tile(p));
 
 // ---- data copy for other tools -----------------------------------------------------
 write("assets/network.json", JSON.stringify({ figures: figures(), lines: LINES.map(({ id, code, name, sub, stops }) => ({ id, code, name, sub, stations: stops })),
@@ -124,16 +125,17 @@ I build websites for events and communities. My open-source work explores how co
 </p>
 
 Select a project to experiment with a neural network, run code in Quill or look inside a DNS packet.`);
-// every project, line by line: the card names the stations, the links make them clickable
-const SHORT = { try: "demo", sample: "sample", status: "status" };
-const link = (id) => { const p = byId.get(id); return `[**${id}**](${p.repo})` + (p.demo ? ` <sup>[${SHORT[p.demo.kind]}](${p.demo.url})</sup>` : ""); };
+// every project, line by line, as black tiles
+const tileLink = (id) => { const p = byId.get(id), live = p.demo?.kind === "try"; return `<a href="${live ? p.demo.url : p.repo}"><img src="assets/tiles/${id}.svg" width="32%" alt="${id}${live ? " (live demo)" : ""}" /></a>`; };
 region("index", `## All ${f.projects} projects
 
-Seven lines, one for each kind of work. A ring marks a project that sits on two lines.
+A triangle opens a demo you can use straight away. Every other tile opens the code.
 
 ${LINES.map((l) => `<a href="MAP.md#${l.id}"><img src="assets/lines/${l.id}.svg" alt="${l.name} line: ${l.sub}. ${l.stops.length} projects." width="100%" /></a>
 
-${l.stops.map(link).join(" &nbsp;·&nbsp; ")}`).join("\n\n")}`);
+<p align="center">
+  ${l.stops.map(tileLink).join("\n  ")}
+</p>`).join("\n\n")}`);
 write("README.md", readme);
 
 if (check && stale.length) { console.error("out of date: " + stale.join(", ") + "\nrun: node scripts/build-map.mjs"); process.exit(1); }
