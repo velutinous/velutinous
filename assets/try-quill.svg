@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="318" viewBox="0 0 420 318" role="img">
+<title>quill</title><rect width="420" height="318" rx="16" fill="#0c0d0f"/>
+<polyline points="210,121 320,163 210,205 100,163 210,121" fill="#0c0d0f" stroke="#e8ebef" stroke-opacity="0.4" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="210,107 320,149 210,191 100,149 210,107" fill="#0c0d0f" stroke="#e8ebef" stroke-opacity="0.5" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="210,93 320,135 210,177 100,135 210,93" fill="#0c0d0f" stroke="#e8ebef" stroke-opacity="0.6" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="210,79 320,121 210,163 100,121 210,79" fill="#0c0d0f" stroke="#e8ebef" stroke-opacity="0.7" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="210,65 320,107 210,149 100,107 210,65" fill="#0c0d0f" stroke="#e8ebef" stroke-opacity="0.8" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="210,51 320,93 210,135 100,93 210,51" fill="#0c0d0f" stroke="#e8ebef" stroke-opacity="0.9" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="210,37 320,79 210,121 100,79 210,37" fill="#0c0d0f" stroke="#e8ebef" stroke-opacity="1" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="137,70 171,57" fill="none" stroke="#e8ebef" stroke-opacity="0.9" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="151,75.3 198,57.4" fill="none" stroke="#e8ebef" stroke-opacity="0.9" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="165,80.7 225,57.8" fill="none" stroke="#e8ebef" stroke-opacity="0.9" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="179,86 213,73" fill="none" stroke="#e8ebef" stroke-opacity="0.9" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="193,91.4 240,73.4" fill="none" stroke="#e8ebef" stroke-opacity="0.9" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="207,96.8 267,73.8" fill="none" stroke="#e8ebef" stroke-opacity="0.9" stroke-width="3" stroke-linejoin="round"/>
+<g fill="#f3f4f5"><path transform="translate(156.7 276)scale(0.058)" d="M546 204V-546H441V-457H433C414 -491 377 -553 275 -553C144 -553 47 -449 47 -271C47 -95 143 11 275 11C374 11 414 -51 433 -85H438V204ZM299 -81C206 -81 157 -164 157 -272C157 -380 204 -461 299 -461C391 -461 440 -386 440 -272C440 -159 390 -81 299 -81Z"/><path transform="translate(190.5 276)scale(0.058)" d="M258 7C333 7 392 -27 426 -106L427 0H530V-546H422V-223C422 -136 368 -87 295 -87C224 -87 180 -134 180 -212V-546H72V-199C72 -64 147 7 258 7Z"/><path transform="translate(223.5 276)scale(0.058)" d="M72 0H180V-546H72ZM126 -629C164 -629 194 -658 194 -693C194 -729 164 -757 126 -757C89 -757 59 -729 59 -693C59 -658 89 -629 126 -629Z"/><path transform="translate(236.1 276)scale(0.058)" d="M180 -728H72V0H180Z"/><path transform="translate(248.7 276)scale(0.058)" d="M180 -728H72V0H180Z"/></g>
+</svg>

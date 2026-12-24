@@ -8,6 +8,29 @@
 
 **Lines:** [S Ship](#ship) · [P Prove](#prove) · [T Toolkit](#toolkit) · [C Context](#context) · [G Guard](#guard) · [E Engine](#engine) · [W Wire](#wire)
 
+## Browser demos
+
+- [addtocal](https://velutinous.github.io/addtocal/demo/) · Turns one event into an .ics file and Add to Calendar links.
+- [certwatch](https://velutinous.github.io/certwatch/demo/) · Reads TLS certificates and warns before they or the domain expire.
+- [cfpages-lint](https://velutinous.github.io/cfpages-lint/demo/) · Finds mistakes in Cloudflare Pages redirects, headers and routes before you deploy.
+- [cidrlab](https://velutinous.github.io/cidrlab/demo/) · Plans IPv4 and IPv6 subnets and summarises routes.
+- [datapeek](https://velutinous.github.io/datapeek/demo/) · Lets an AI assistant run read-only queries over CSV and JSON files.
+- [difflab](https://velutinous.github.io/difflab/demo/) · A text diff engine built on Myers' algorithm.
+- [findmcp](https://velutinous.github.io/findmcp/demo/) · Lets an AI assistant search and read one local folder.
+- [gradlab](https://velutinous.github.io/gradlab/) · A neural network engine with models you can use in the browser.
+- [litesearch](https://velutinous.github.io/litesearch/demo/) · Adds ranked full-text search to a static site, with no server.
+- [minidns](https://velutinous.github.io/minidns/demo/) · A DNS resolver that builds and decodes raw packets.
+- [minilb](https://velutinous.github.io/minilb/demo/) · A reverse proxy and load balancer with health checks.
+- [miniraft](https://velutinous.github.io/miniraft/demo/) · Raft consensus you can watch elect a leader and survive a split.
+- [miniresp](https://velutinous.github.io/miniresp/demo/) · A server that speaks the Redis protocol.
+- [miniws](https://velutinous.github.io/miniws/demo/) · A WebSocket server and client written from the protocol up.
+- [quill](https://velutinous.github.io/quill/demo/) · A small programming language with a bytecode compiler and virtual machine.
+- [recall](https://velutinous.github.io/recall/demo/) · Gives an AI assistant a lasting memory kept as plain Markdown files.
+- [regexlab](https://velutinous.github.io/regexlab/demo/) · A regular-expression engine you can watch run as a state machine.
+- [richdata](https://velutinous.github.io/richdata/demo/) · Builds schema.org JSON-LD and checks it for rich results.
+- [shipcheck](https://velutinous.github.io/shipcheck/demo/) · Checks a website build and says whether it is ready to launch.
+- [wakegraph](https://velutinous.github.io/wakegraph/) · Shows what a change could affect in a JavaScript or TypeScript monorepo, and why.
+
 ## Ship
 
 S line, 10 projects: launch and run websites.
