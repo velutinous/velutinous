@@ -4,7 +4,7 @@
 
 <a href="assets/map-poster.svg"><img src="assets/map-poster.svg" alt="Labelled map of 58 projects on 7 lines. The same projects are listed as text below." width="100%"></a>
 
-**58 projects, 7 lines, 10 interchanges.** 20 have a demo you can use in your browser, 11 show recorded or sample output, and 1 is a live status page. Every demo page was last opened on 2026-12-24.
+**58 projects, 7 lines, 10 interchanges.** 21 have a demo you can use in your browser, 11 show recorded or sample output, and 1 is a live status page. Every demo page was last opened on 2026-12-24.
 
 **Lines:** [S Ship](#ship) · [P Prove](#prove) · [T Toolkit](#toolkit) · [C Context](#context) · [G Guard](#guard) · [E Engine](#engine) · [W Wire](#wire)
 
@@ -29,6 +29,7 @@
 - [regexlab](https://velutinous.github.io/regexlab/demo/) · A regular-expression engine you can watch run as a state machine.
 - [richdata](https://velutinous.github.io/richdata/demo/) · Builds schema.org JSON-LD and checks it for rich results.
 - [shipcheck](https://velutinous.github.io/shipcheck/demo/) · Checks a website build and says whether it is ready to launch.
+- [tandemdesk](https://velutinous.github.io/tandemdesk/preview/) · Runs AI models and coding agents side by side, with live gauges and any model API you add.
 - [wakegraph](https://velutinous.github.io/wakegraph/) · Shows what a change could affect in a JavaScript or TypeScript monorepo, and why.
 
 ## Ship
@@ -141,7 +142,7 @@ C line, 11 projects: MCP servers and tooling.
 
 - **[lanternkit](https://github.com/velutinous/lanternkit)**<br>Twenty local-first AI tools that show their evidence, one command each.<br>[See sample output](https://velutinous.github.io/lanternkit/)
 
-- **[tandemdesk](https://github.com/velutinous/tandemdesk)**<br>Runs AI models and coding agents side by side, with live gauges and any model API you add.
+- **[tandemdesk](https://github.com/velutinous/tandemdesk)**<br>Runs AI models and coding agents side by side, with live gauges and any model API you add.<br>[Try it in your browser](https://velutinous.github.io/tandemdesk/preview/)
 
 - **[tradedrill](https://github.com/velutinous/velutinous/tree/main/tradedrill)**<br>Lets AI agents practise trading on a simulated exchange.
 

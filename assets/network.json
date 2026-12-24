@@ -3,7 +3,7 @@
     "projects": 58,
     "lines": 7,
     "interchanges": 10,
-    "tryable": 20,
+    "tryable": 21,
     "samples": 11,
     "status": 1
   },
@@ -723,7 +723,11 @@
       "id": "tandemdesk",
       "repo": "https://github.com/velutinous/tandemdesk",
       "purpose": "Runs AI models and coding agents side by side, with live gauges and any model API you add.",
-      "demo": null,
+      "demo": {
+        "kind": "try",
+        "url": "https://velutinous.github.io/tandemdesk/preview/",
+        "checked": "2026-12-24"
+      },
       "lines": [
         "context"
       ]
