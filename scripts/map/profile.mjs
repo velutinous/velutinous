@@ -1,34 +1,96 @@
-// Parametric line engraving. Back-to-front opaque fills hide distant contours.
-// The banner is self-contained and uses the map's existing outlined type.
-import { text } from "./draw.mjs";
+// The profile artwork: the project map as a night railway laid over engraved hills.
+// Everything is computed here; the lettering is the map's outlined type.
+import { C, strokes, text, track } from "./draw.mjs";
+import { smallNetwork } from "./editions.mjs";
+import { LINES, linesOf } from "./projects.mjs";
+
+const W = 1440, H = 720;
+const n1 = (v) => Math.round(v * 10) / 10;
+const bell = (x) => Math.exp(-x * x);
+const step = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+
+// Ground height at a point. u runs left to right across the map and v runs back
+// to front; the map itself covers 0 to 1 both ways, with mountains behind it.
+function height(u, v) {
+  const range = (1 - step(-0.62, 0.0, v)) * (0.72 + 0.28 * step(-1.05, -0.6, v));
+  const peaks = 108 * bell((u - 0.735 - 0.12 * v) / 0.105) + 124 * bell((u - 0.93 + 0.1 * v) / 0.085) + 128 * bell((u - 0.545 + 0.06 * v) / 0.075)
+    + 92 * bell((u - 1.12) / 0.09) + 40 * bell((u - 0.38) / 0.09) + 12 * Math.sin(31 * u + 5 * v) * bell((u - 0.75) / 0.3);
+  return range * peaks
+    + 52 * bell((u - 0.42) / 0.13) * bell((v - 0.66) / 0.3) + 40 * bell((u - 0.79) / 0.12) * bell((v - 0.2) / 0.28)
+    + 34 * bell((u - 0.06) / 0.12) * bell((v - 0.45) / 0.3) - 26 * bell((u - 0.63) / 0.1) * bell((v - 0.85) / 0.3)
+    + 10 * Math.sin(9 * u + 3.2 * v) + 7 * Math.cos(15 * u - 4 * v);
+}
+// The camera sits in front and above, so the far edge is narrower and flatter.
+function project(u, v) {
+  const near = 0.82 + 0.18 * v, y = 372 + 250 * (v * 0.78 + v * Math.abs(v) * 0.22);
+  return [W / 2 + (u - 0.5) * 1270 * near, y - height(u, v) * near];
+}
 
 export function profileBanner() {
-  const base = "#090a0c";
-  const code = [
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 418" width="1440" height="418" role="img" aria-labelledby="title">',
-    '<title id="title">Luca · Web developer</title>',
-    '<defs><linearGradient id="light"><stop stop-color="#5d636a"/><stop offset=".25" stop-color="#cfd2d6"/><stop offset=".56" stop-color="#fafafa"/><stop offset=".84" stop-color="#a7adb4"/><stop offset="1" stop-color="#4c535c"/></linearGradient>',
-    '<linearGradient id="falloff"><stop stop-color="'+base+'"/><stop offset=".375" stop-color="'+base+'"/><stop offset=".52" stop-color="'+base+'" stop-opacity=".3"/><stop offset=".61" stop-color="'+base+'" stop-opacity="0"/></linearGradient></defs>',
-    '<rect width="1440" height="418" fill="'+base+'"/>'
+  const net = smallNetwork(), LW = 8;
+  const [x0, x1, y0, y1] = [net.xs(0), net.ctx, net.top, net.P];
+  const at = (x, y) => { const v = (y - y0) / (y1 - y0); return [...project((x - x0) / (x1 - x0), v), v]; };
+  const out = [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">`,
+    '<title id="t">Luca, web developer</title><desc id="d">The project map drawn as a railway crossing engraved hills, with a few trains running.</desc>',
+    '<defs><linearGradient id="light" gradientUnits="userSpaceOnUse" x1="0" x2="1440"><stop stop-color="#2b2e33"/><stop offset=".3" stop-color="#555a61"/><stop offset=".5" stop-color="#b4b8bd"/><stop offset=".64" stop-color="#fafafa"/><stop offset=".8" stop-color="#a7adb4"/><stop offset="1" stop-color="#565c64"/></linearGradient>',
+    `<linearGradient id="near" x2="0" y2="1"><stop offset=".5" stop-color="${C.bg}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg}" stop-opacity=".55"/></linearGradient>`,
+    `<radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="250" cy="150" r="420" gradientTransform="matrix(1 0 0 .55 0 68)"><stop offset=".55" stop-color="${C.bg}"/><stop offset="1" stop-color="${C.bg}" stop-opacity="0"/></radialGradient></defs>`,
+    // Trains are the only movement, and they stop for people who ask for less motion.
+    "<style>.t{fill:none;stroke:#fff;animation:run linear infinite}@keyframes run{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.t{animation:none;stroke-opacity:0}}</style>",
+    `<rect width="${W}" height="${H}" fill="${C.bg}"/>`,
   ];
-  const bell = x => Math.exp(-x*x);
-  for (let j=0; j<86; j++) {
-    const t=j/85, pts=[];
-    for (let x=250; x<=1510; x+=9) {
-      const y = 268+225*t
-        - (198+110*t)*bell((x-1105-340*t)/(210+104*t))
-        - 190*Math.sin(2.7*t)*bell((x-650-315*t)/155)
-        + 43*Math.cos(0.012*x-2.8*t+1.6)
-        + 29*Math.sin(0.019*x+5*t);
-      pts.push(x+','+y.toFixed(1));
-    }
-    code.push('<path d="M'+pts.join(' ')+' V650 H250Z" fill="'+base+'" stroke="url(#light)" stroke-width="1.55" stroke-linejoin="round"/>');
+
+  // hills, back to front: each opaque row hides whatever lies behind it
+  const rows = [];
+  for (let j = 0; j <= 100; j++) {
+    const v = -1 + (2.4 * j) / 100, pts = [];
+    for (let i = 0; i <= 200; i++) pts.push(project(-0.45 + (1.9 * i) / 200, v));
+    rows.push({ v, pts });
+    const fade = 0.34 + 0.66 * (1 - step(-0.35, 0.05, v));
+    out.push(`<path d="M${pts.map((p) => p.map(n1).join(",")).join(" ")}V${H + 40}H-400Z" fill="${C.bg}" stroke="url(#light)" stroke-opacity="${n1(fade * 10) / 10}" stroke-width="1.25"/>`);
   }
-  code.push('<rect width="1440" height="418" fill="url(#falloff)"/>',
-    text("Luca",56,247,214,{weight:"regular",track:-13,fill:"#f4f5f6"}).svg,
-    text("Web developer",70,318,39,{weight:"regular",track:-1,fill:"#b6b9be"}).svg,
-    '</svg>\n');
-  return code.join('\n');
+  out.push(`<rect width="${W}" height="${H}" fill="url(#near)"/><rect width="${W}" height="330" fill="url(#sky)"/>`);
+
+  // tracks, resampled finely enough to follow the ground
+  const laid = {};
+  for (const l of LINES) {
+    const { poly } = track(net.paths[l.id], net.R), pts = [];
+    for (let i = 1; i < poly.length; i++) {
+      const [a, b] = [poly[i - 1], poly[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 9));
+      for (let s = i === 1 ? 0 : 1; s <= n; s++) pts.push(at(a[0] + ((b[0] - a[0]) * s) / n, a[1] + ((b[1] - a[1]) * s) / n));
+    }
+    let length = 0;
+    for (let i = 1; i < pts.length; i++) length += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    laid[l.id] = { pts, length, d: "M" + pts.map(([x, y]) => `${n1(x)},${n1(y)}`).join(" ") };
+  }
+  const hidden = Object.entries(laid).flatMap(([id, t]) => t.pts.filter((p) => behind(rows, p)).map(() => id));
+  for (const l of LINES) out.push(`<path d="${laid[l.id].d}" stroke="${C.bg}" stroke-width="${LW + 8}" fill="none" stroke-linejoin="round"/>`);
+  for (const l of LINES) out.push(strokes(l.pattern, laid[l.id].d, LW, ' stroke-linejoin="round"'));
+
+  // trains: three cars each
+  for (const [id, seconds, delay] of [["toolkit", 44, -15], ["context", 30, -7], ["prove", 38, -22], ["engine", 26, -9]]) {
+    const { d, length } = laid[id], L = Math.ceil(length);
+    out.push(`<path class="t" d="${d}" stroke-width="${LW + 5}" stroke-dasharray="20 4 20 4 20 ${L + 68}" stroke-dashoffset="${L + 136}" style="animation-duration:${seconds}s;animation-delay:${delay}s"/>`);
+  }
+
+  // stations: a dot for each project, a ring where two lines meet
+  for (const s of Object.values(net.st)) {
+    const [x, y] = at(s.x, s.y + (s.pair || 0) / 2).map(n1), two = linesOf(s.id).length > 1;
+    out.push(two ? `<ellipse cx="${x}" cy="${y}" rx="11" ry="${s.pair ? 14 : 9.5}" fill="${C.bg}" stroke="${C.ink}" stroke-width="4"/>`
+      : `<ellipse cx="${x}" cy="${y}" rx="5.8" ry="5" fill="${C.ink}" stroke="${C.bg}" stroke-width="3"/>`);
+  }
+  out.push(text("Luca", 52, 196, 206, { weight: "regular", track: -12 }).svg,
+    text("Web developer", 64, 258, 38, { weight: "regular", track: -1, fill: "#b6b9be" }).svg, "</svg>\n");
+  return { svg: out.join("\n"), hidden, stations: Object.keys(net.st) };
+}
+// A point is hidden when a row of ground in front of it rises above it.
+function behind(rows, [x, y, v]) {
+  return rows.some((row) => {
+    const { pts } = row, k = ((x - pts[0][0]) / (pts.at(-1)[0] - pts[0][0])) * (pts.length - 1), i = Math.floor(k);
+    if (row.v <= v || i < 0 || i >= pts.length - 1) return false;
+    return pts[i][1] + (pts[i + 1][1] - pts[i][1]) * (k - i) < y - 1;
+  });
 }
 
 // Three line studies. The labels are outlined to render without a web font.

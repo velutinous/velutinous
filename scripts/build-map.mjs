@@ -89,7 +89,9 @@ const region = (name, body) => {
   if (!re.test(readme)) throw new Error(`README.md has no ${name} region`);
   readme = readme.replace(re, (_, a, b) => `${a}\n${body}\n${b}`);
 };
-write("assets/profile.svg", profileBanner());
+const hero = profileBanner();
+if (hero.hidden.length) { console.error("hero: hills hide part of " + [...new Set(hero.hidden)].join(", ")); process.exit(1); }
+write("assets/profile.svg", hero.svg);
 const picks = [
   ["gradlab", "Experiment with a neural network"],
   ["quill", "Run code in a small language I built"],
@@ -101,7 +103,7 @@ const cards = picks.map(([id, label]) => {
   write(`assets/try-${id}.svg`, experiment(id));
   return `<a href="${p.demo.url}"><img src="assets/try-${id}.svg" width="32%" alt="${id} · ${label}" /></a>`;
 });
-region("map", `<p><img src="assets/profile.svg" alt="Luca · Web developer" width="100%" /></p>
+region("map", `<a href="MAP.md"><img src="assets/profile.svg" alt="Luca · Web developer. Open the project map." width="100%" /></a>
 
 I build websites for events and communities. My open-source work explores how code runs, how networks communicate and how AI assistants use tools.
 

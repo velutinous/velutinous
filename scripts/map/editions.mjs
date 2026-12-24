@@ -1,6 +1,6 @@
 // The two editions of the map: a labelled poster and a 2:1 overview.
 import { LINES, PROJECTS, figures } from "./projects.mjs";
-import { C, audit, badge, drawNetwork, figureLine, monogram, network, text } from "./draw.mjs";
+import { C, audit, badge, drawNetwork, figureLine, monogram, network, strokes, text } from "./draw.mjs";
 
 const frame = (W, H, title, desc, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
 <title id="t">${title}</title>
@@ -49,11 +49,11 @@ export function poster() {
   body.push(`<path d="M64 ${y0 - 34}H1376" stroke="${C.dim}" stroke-opacity=".35"/>`);
   LINES.forEach((l, i) => {
     const x = 78 + (i % 4) * 336, y = y0 + 6 + Math.floor(i / 4) * 54;
-    body.push(badge(l, x, y, 28).svg, text(l.name, x + 26, y - 1, 17).svg, text(l.sub, x + 26, y + 19, 14.5, { weight: "regular", fill: C.dim }).svg);
+    body.push(badge(l, x, y, 28).svg, strokes(l.pattern, `M${x + 24} ${y}h44`, LW), text(l.name, x + 80, y - 1, 17).svg, text(l.sub, x + 80, y + 19, 14.5, { weight: "regular", fill: C.dim }).svg);
   });
   const kx = 78 + 3 * 336, ky = y0 + 60;
-  body.push(`<circle cx="${kx}" cy="${ky}" r="11.2" fill="${C.bg}" stroke="${C.ink}" stroke-width="4.2"/>`, text("Transfer", kx + 26, ky - 1, 17).svg,
-    text("project on two lines", kx + 26, ky + 19, 14.5, { weight: "regular", fill: C.dim }).svg);
+  body.push(`<circle cx="${kx}" cy="${ky}" r="11.2" fill="${C.bg}" stroke="${C.ink}" stroke-width="4.2"/>`, text("Transfer", kx + 80, ky - 1, 17).svg,
+    text("project on two lines", kx + 80, ky + 19, 14.5, { weight: "regular", fill: C.dim }).svg);
   const f = figures();
   return {
     svg: frame(W, H, "Luca: open-source project map", `All ${f.projects} projects on ${f.lines} lines. ${LINES.map((l) => `${l.name} (${l.sub}): ${l.stops.join(", ")}`).join(". ")}.`, body.join("\n")),
@@ -63,15 +63,20 @@ export function poster() {
 
 export const KEY_STOPS = ["quill", "minidns", "siterisk", "donegate", "contractlab", "buildlens", "mcp-gauntlet"];
 
-export function overview() {
-  const W = 1000, H = 500, LW = 9;
+// The small layout: the overview draws it flat, the profile hero drapes it over hills.
+export function smallNetwork() {
+  const LW = 9;
   const xs = (i) => 72 + i * 95.5, xt = (i) => 131.5 + i * (800 / 12), xp = (i) => 72 + i * 107.4375;
-  const net = network({
+  return network({
     LW, R: 24, gutter: 4, S: 285, T: 366, P: 440, top: 166, drop: 34, xs, xt, xp, ctx: 931.5, uturn: 48,
     eng: 72, quill: 150, engY: [217, 237, 257], wire: 360, miniws: 440, wireY: [217, 249], cidr: 326,
     ctxStart: 740, findmcp: 825, ctxDir: [-1, 0], recall: 222, marshal: 388, own: [110, 34], gateLead: 22, badgeT: 398,
     above: ["siterisk", "miniws", "donegate", "mcp-gauntlet"],
   });
+}
+
+export function overview() {
+  const W = 1000, H = 500, LW = 9, net = smallNetwork();
   const art = drawNetwork(net, { labels: KEY_STOPS, size: 30, pad: 7,
     nudge: { minidns: { x: 50 }, donegate: { dir: [1, 0], anchor: "start", y: -28, x: -2 }, "mcp-gauntlet": { dir: [-1, 0], y: -28, x: 2 } } });
   const badges = starts(net, 28, 12);
