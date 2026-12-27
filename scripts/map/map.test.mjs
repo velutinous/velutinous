@@ -3,7 +3,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { LINES, PROJECTS, START, byId, figures, linesOf } from "./projects.mjs";
+import { fileURLToPath } from "node:url";
+import { FORKS, LINES, PROJECTS, START, STARTED, byId, figures, linesOf, repoUrl } from "./projects.mjs";
 import { C } from "./draw.mjs";
 import { KEY_STOPS, overview, poster } from "./editions.mjs";
 import { profileBanner } from "./profile.mjs";
@@ -62,6 +63,14 @@ test("the front page has a tile for every project that opens its demo or its cod
     assert.equal(read(`assets/tiles/${p.id}.svg`).includes("M") && /<path d="M[\d.]+ 31v22l19-11z"/.test(read(`assets/tiles/${p.id}.svg`)), p.demo?.kind === "try", p.id);
   }
 });
+test("the rest of the account is linked once, and velvet leads the front page", () => {
+  const front = read("README.md");
+  for (const id of [...STARTED, ...FORKS]) {
+    assert.ok(!byId.has(id), id);
+    assert.equal(front.split(`<a href="${repoUrl(id)}"><img src="assets/tiles/${id}.svg"`).length, 2, id);
+  }
+  assert.ok(front.indexOf("assets/velvet.svg") < front.indexOf("## Browser experiments"));
+});
 test("the index lists each line's projects with a purpose, and START is real", () => {
   const md = read("MAP.md");
   for (const l of LINES) {
@@ -72,7 +81,7 @@ test("the index lists each line's projects with a purpose, and START is real", (
   for (const s of START) assert.ok(byId.has(s.id));
 });
 test("generated files are current and local links resolve", () => {
-  execFileSync(process.execPath, [new URL("scripts/build-map.mjs", root).pathname, "--check"]);
+  execFileSync(process.execPath, [fileURLToPath(new URL("scripts/build-map.mjs", root)), "--check"]);
   for (const f of ["README.md", "MAP.md"]) for (const [, u] of read(f).matchAll(/(?:src|srcset|href)="([^"#]+)"|\]\(([^)#]+)\)/g).map((m) => [0, m[1] ?? m[2]]))
     if (!/^(https?|mailto):/.test(u)) assert.ok(existsSync(new URL(u, root)), `${f}: ${u}`);
 });

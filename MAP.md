@@ -2,9 +2,9 @@
 
 # Open-source project map
 
-<a href="assets/map-poster.svg"><img src="assets/map-poster.svg" alt="Labelled map of 58 projects on 7 lines. The same projects are listed as text below." width="100%"></a>
+<a href="assets/map-poster.svg"><img src="assets/map-poster.svg" alt="Labelled map of 59 projects on 7 lines. The same projects are listed as text below." width="100%"></a>
 
-**58 projects, 7 lines, 10 interchanges.** 21 have a demo you can use in your browser, 11 show recorded or sample output, and 1 is a live status page. Every demo page was last opened on 2026-12-24.
+**59 projects, 7 lines, 10 interchanges.** 21 have a demo you can use in your browser, 11 show recorded or sample output, and 1 is a live status page. Every demo page was last opened on 2026-12-24.
 
 **Lines:** [S Ship](#ship) · [P Prove](#prove) · [T Toolkit](#toolkit) · [C Context](#context) · [G Guard](#guard) · [E Engine](#engine) · [W Wire](#wire)
 
@@ -162,7 +162,7 @@ G line, 7 projects: security.
 
 - **[weakspot](https://github.com/velutinous/weakspot)**<br>Finds security weaknesses in websites you own, proves them safely and says how to fix them.<br>[See sample output](https://velutinous.github.io/weakspot/)
 
-- **[repo-steward](https://github.com/velutinous/repo-steward)**<br>Triages issues, writes and tests fixes, and opens draft pull requests for a human to merge.
+- **[bulwark](https://github.com/velutinous/bulwark)**<br>Triages issues, writes and tests fixes, and opens draft pull requests for a human to merge.
 
 ## Engine
 
@@ -182,7 +182,7 @@ E line, 6 projects: algorithms, from scratch.
 
 ## Wire
 
-W line, 6 projects: protocols, from the bytes up.
+W line, 7 projects: protocols, from the bytes up.
 
 - **[minidns](https://github.com/velutinous/minidns)**<br>A DNS resolver that builds and decodes raw packets.<br>[Try it in your browser](https://velutinous.github.io/minidns/demo/)
 
@@ -193,6 +193,8 @@ W line, 6 projects: protocols, from the bytes up.
 - **[minilb](https://github.com/velutinous/minilb)**<br>A reverse proxy and load balancer with health checks.<br>[Try it in your browser](https://velutinous.github.io/minilb/demo/)
 
 - **[certwatch](https://github.com/velutinous/certwatch)**<br>Reads TLS certificates and warns before they or the domain expire.<br>[Try it in your browser](https://velutinous.github.io/certwatch/demo/)<br>Also on Ship
+
+- **[velvet](https://github.com/velutinous/iphone-webcam)**<br>Turns an iPhone into a free 4K webcam for Windows, sending video over its own protocol.
 
 - **[cidrlab](https://github.com/velutinous/cidrlab)**<br>Plans IPv4 and IPv6 subnets and summarises routes.<br>[Try it in your browser](https://velutinous.github.io/cidrlab/demo/)
 

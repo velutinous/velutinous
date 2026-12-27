@@ -121,13 +121,13 @@ export function network(g) {
   g.engY.forEach((y, i) => put(["regexlab", "difflab", "miniraft"][i], X.lit, y, { dir: right }));
   put("minidns", g.wire, top); put("miniws", g.miniws, top);
   put("miniresp", X.cert, g.wireY[0], { dir: left }); put("minilb", X.cert, g.wireY[1], { dir: left });
-  put("cidrlab", X.cert, g.cidr, { dir: left });
+  put("velvet", X.cert, g.velvet, { dir: left }); put("cidrlab", X.cert, g.cidr, { dir: left });
   put("datapeek", g.ctxStart, top); put("findmcp", g.findmcp, top);
   put("recall", ctx, g.recall, { dir: g.ctxDir }); put("toolmarshal", ctx, g.marshal, { dir: g.ctxDir });
   put("ownproof", own[0], own[1]);
   side.forEach((id, i) => put(id, xp(0), g.sideY[i], { dir: right }));
   ["logsift", "lanternkit", "tandemdesk", "tradedrill"].forEach((id, i) => put(id, ctx, g.ctxY[i], { dir: g.ctxDir }));
-  ["weakspot", "repo-steward"].forEach((id, i) => put(id, uturn, g.turnY[i], { dir: left }));
+  ["weakspot", "bulwark"].forEach((id, i) => put(id, uturn, g.turnY[i], { dir: left }));
   for (const id of g.above) st[id].dir = up;
   return { st, paths, off, ...g };
 }

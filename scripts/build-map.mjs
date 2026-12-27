@@ -5,8 +5,8 @@
 //   node scripts/build-map.mjs            write the files
 //   node scripts/build-map.mjs --check    fail if any file is out of date
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { profileBanner, experiment } from "./map/profile.mjs";
-import { LINES, PROJECTS, byId, figures, linesOf } from "./map/projects.mjs";
+import { profileBanner, experiment, feature } from "./map/profile.mjs";
+import { FORKS, LINES, PROJECTS, STARTED, byId, figures, linesOf, repoUrl } from "./map/projects.mjs";
 import { overview, poster } from "./map/editions.mjs";
 import { C, badge, strokes, text } from "./map/draw.mjs";
 
@@ -54,7 +54,8 @@ ${live ? `<path d="M${(x - 30).toFixed(1)} 31v22l19-11z" fill="${C.ink}"/>` : ""
 `;
 }
 for (const l of LINES) write(`assets/lines/${l.id}.svg`, lineStrip(l));
-for (const p of PROJECTS) write(`assets/tiles/${p.id}.svg`, tile(p));
+for (const p of [...PROJECTS, ...[...STARTED, ...FORKS].map((id) => ({ id }))]) write(`assets/tiles/${p.id}.svg`, tile(p));
+write("assets/velvet.svg", feature());
 
 // ---- data copy for other tools -----------------------------------------------------
 write("assets/network.json", JSON.stringify({ figures: figures(), lines: LINES.map(({ id, code, name, sub, stops }) => ({ id, code, name, sub, stations: stops })),
@@ -118,6 +119,10 @@ I build websites for events and communities. My open-source work explores how co
 
 [All ${f.projects} projects](MAP.md) &nbsp; · &nbsp; [${f.tryable} interactive demos](MAP.md#browser-demos) &nbsp; · &nbsp; [Contact](mailto:dev@noface.cc)
 
+<a href="${byId.get("velvet").repo}"><img src="assets/velvet.svg" alt="velvet · Your iPhone as a free 4K webcam for Windows" width="100%" /></a>
+
+My newest project turns an iPhone into a webcam for Zoom, Discord, OBS and other Windows apps, by cable or Wi-Fi. It's free, with no subscription. [Get Velvet](${byId.get("velvet").repo}#readme)
+
 ## Browser experiments
 
 <p align="center">
@@ -127,6 +132,7 @@ I build websites for events and communities. My open-source work explores how co
 Select a project to experiment with a neural network, run code in Quill or look inside a DNS packet.`);
 // every project, line by line, as black tiles
 const tileLink = (id) => { const p = byId.get(id), live = p.demo?.kind === "try"; return `<a href="${live ? p.demo.url : p.repo}"><img src="assets/tiles/${id}.svg" width="32%" alt="${id}${live ? " (live demo)" : ""}" /></a>`; };
+const repoLink = (id) => `<a href="${repoUrl(id)}"><img src="assets/tiles/${id}.svg" width="32%" alt="${id}" /></a>`;
 region("index", `## All ${f.projects} projects
 
 A triangle opens a demo you can use straight away. Every other tile opens the code.
@@ -135,7 +141,21 @@ ${LINES.map((l) => `<a href="MAP.md#${l.id}"><img src="assets/lines/${l.id}.svg"
 
 <p align="center">
   ${l.stops.map(tileLink).join("\n  ")}
-</p>`).join("\n\n")}`);
+</p>`).join("\n\n")}
+
+## Just started
+
+<p align="center">
+  ${STARTED.map(repoLink).join("\n  ")}
+</p>
+
+## Forks
+
+Other people's projects that I keep a copy of. The credit belongs to their authors.
+
+<p align="center">
+  ${FORKS.map(repoLink).join("\n  ")}
+</p>`);
 write("README.md", readme);
 
 if (check && stale.length) { console.error("out of date: " + stale.join(", ") + "\nrun: node scripts/build-map.mjs"); process.exit(1); }

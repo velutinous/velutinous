@@ -17,11 +17,11 @@ export const LINES = [
   { id: "context", code: "C", name: "Context", sub: "MCP servers and tooling", pattern: "grey", hue: "#a7adb4", ink: "#6b727b",
     stops: ["datapeek", "findmcp", "recall", "sitecheck-mcp", "repomap", "toolmarshal", "mcp-gauntlet", "logsift", "lanternkit", "tandemdesk", "tradedrill"] },
   { id: "guard", code: "G", name: "Guard", sub: "security", pattern: "chequer", hue: "#f4f5f6", ink: "#15171c",
-    stops: ["ownproof", "pages-gate", "siterisk", "claude-guard", "secretsentry", "weakspot", "repo-steward"] },
+    stops: ["ownproof", "pages-gate", "siterisk", "claude-guard", "secretsentry", "weakspot", "bulwark"] },
   { id: "engine", code: "E", name: "Engine", sub: "algorithms, from scratch", pattern: "sleepers", hue: "#f4f5f6", ink: "#15171c",
     stops: ["gradlab", "quill", "regexlab", "difflab", "miniraft", "litesearch"] },
   { id: "wire", code: "W", name: "Wire", sub: "protocols, from the bytes up", pattern: "dashes", hue: "#f4f5f6", ink: "#15171c",
-    stops: ["minidns", "miniws", "miniresp", "minilb", "certwatch", "cidrlab"] },
+    stops: ["minidns", "miniws", "miniresp", "minilb", "certwatch", "velvet", "cidrlab"] },
 ];
 
 const OWNER = "velutinous";
@@ -85,7 +85,7 @@ export const PROJECTS = [
   // Guard
   P("ownproof", "A practice security lab, plus audits only for sites you prove you own."),
   P("weakspot", "Finds security weaknesses in websites you own, proves them safely and says how to fix them.", sample("weakspot/")),
-  P("repo-steward", "Triages issues, writes and tests fixes, and opens draft pull requests for a human to merge."),
+  P("bulwark", "Triages issues, writes and tests fixes, and opens draft pull requests for a human to merge."),
   // Engine
   P("gradlab", "A neural network engine with models you can use in the browser.", tryIt("gradlab/")),
   P("quill", "A small programming language with a bytecode compiler and virtual machine.", tryIt("quill/demo/")),
@@ -97,8 +97,14 @@ export const PROJECTS = [
   P("miniws", "A WebSocket server and client written from the protocol up.", tryIt("miniws/demo/")),
   P("miniresp", "A server that speaks the Redis protocol.", tryIt("miniresp/demo/")),
   P("minilb", "A reverse proxy and load balancer with health checks.", tryIt("minilb/demo/")),
+  { ...P("velvet", "Turns an iPhone into a free 4K webcam for Windows, sending video over its own protocol."), repo: `https://github.com/${OWNER}/iphone-webcam` },
   P("cidrlab", "Plans IPv4 and IPv6 subnets and summarises routes.", tryIt("cidrlab/demo/")),
 ];
+
+// The rest of the public account, shown under the map: nothing to try yet, or somebody else's project.
+export const STARTED = ["reelwave"];
+export const FORKS = ["authentik", "autosubmit", "awesome-mcp-devtools", "claude-bughunter", "claude-code-action", "llm4s", "shelfmark", "tomlkit", "ttml-validator"];
+export const repoUrl = (name) => `https://github.com/${OWNER}/${name}`;
 
 // The three links under the overview: a verb, a short outcome, a project.
 export const START = [

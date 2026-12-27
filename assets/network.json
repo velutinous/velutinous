@@ -1,6 +1,6 @@
 {
   "figures": {
-    "projects": 58,
+    "projects": 59,
     "lines": 7,
     "interchanges": 10,
     "tryable": 21,
@@ -101,7 +101,7 @@
         "claude-guard",
         "secretsentry",
         "weakspot",
-        "repo-steward"
+        "bulwark"
       ]
     },
     {
@@ -129,6 +129,7 @@
         "miniresp",
         "minilb",
         "certwatch",
+        "velvet",
         "cidrlab"
       ]
     }
@@ -167,6 +168,15 @@
       },
       "lines": [
         "prove"
+      ]
+    },
+    {
+      "id": "bulwark",
+      "repo": "https://github.com/velutinous/bulwark",
+      "purpose": "Triages issues, writes and tests fixes, and opens draft pull requests for a human to merge.",
+      "demo": null,
+      "lines": [
+        "guard"
       ]
     },
     {
@@ -597,15 +607,6 @@
       ]
     },
     {
-      "id": "repo-steward",
-      "repo": "https://github.com/velutinous/repo-steward",
-      "purpose": "Triages issues, writes and tests fixes, and opens draft pull requests for a human to merge.",
-      "demo": null,
-      "lines": [
-        "guard"
-      ]
-    },
-    {
       "id": "repomap",
       "repo": "https://github.com/velutinous/repomap",
       "purpose": "Gives an AI assistant a map of a codebase's functions, types and exports.",
@@ -770,6 +771,15 @@
       "demo": null,
       "lines": [
         "prove"
+      ]
+    },
+    {
+      "id": "velvet",
+      "repo": "https://github.com/velutinous/iphone-webcam",
+      "purpose": "Turns an iPhone into a free 4K webcam for Windows, sending video over its own protocol.",
+      "demo": null,
+      "lines": [
+        "wire"
       ]
     },
     {

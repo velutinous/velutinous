@@ -133,3 +133,29 @@ export function experiment(id) {
   out.push(text(id,210,276,58,{weight:"regular",track:-2,anchor:"middle",fill:"#f3f4f5"}).svg,"</svg>\n");
   return out.join("\n");
 }
+
+// Velvet, the newest project: an iPhone, a cable and a laptop in front of a curtain.
+export function feature() {
+  const W = 1200, H = 330, ink = "#e8ebef", v = (x) => +x.toFixed(1);
+  const out = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">`,
+    '<title id="t">velvet</title><desc id="d">An iPhone sends its picture along a cable to a laptop, in front of a velvet curtain.</desc>',
+    `<defs><clipPath id="c"><rect width="${W}" height="${H}" rx="16"/></clipPath><linearGradient id="f"><stop offset=".36" stop-color="#0c0d0f"/><stop offset=".62" stop-color="#0c0d0f" stop-opacity="0"/></linearGradient></defs>`,
+    `<g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="#0c0d0f"/>`];
+  // the curtain: upright threads that crowd together in the folds
+  for (let i = 0; i <= 150; i++) {
+    const u = i / 150, x = 400 + 830 * u, fold = Math.sin(u * 46), pts = [];
+    for (let y = -6; y <= H + 6; y += 12) pts.push(v(x + 11 * Math.sin(u * 46 + 1.6) + 5 * Math.sin(y / 70 + u * 9) * (y / H)) + "," + y);
+    out.push(`<path d="M${pts.join(" ")}" fill="none" stroke="${ink}" stroke-width="1.3" stroke-opacity="${v(0.2 + 0.17 * fold)}"/>`);
+  }
+  out.push(`<rect width="${W}" height="${H}" fill="url(#f)"/>`);
+  const person = (x, y, s) => `<circle cx="${x}" cy="${v(y - 17 * s)}" r="${v(15 * s)}"/><path d="M${v(x - 31 * s)} ${v(y + 33 * s)}a${v(31 * s)} ${v(29 * s)} 0 0 1 ${v(62 * s)} 0"/>`;
+  out.push(`<g fill="#0c0d0f" stroke="${ink}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">`,
+    '<path d="M704 236v26q0 22 22 22h64q22 0 22-22v-20" fill="none"/>',
+    '<rect x="656" y="62" width="96" height="174" rx="17"/>', person(704, 150, 1), '<path d="M692 77h24"/>',
+    '<rect x="828" y="62" width="276" height="164" rx="11"/><path d="M800 226h332l-14 17H814z"/>', person(966, 152, 1.55), "</g>");
+  out.push(text("velvet", 56, 156, 112, { weight: "regular", track: -5, fill: "#f3f4f5" }).svg,
+    text("Your iPhone as a 4K webcam", 62, 212, 32, { weight: "regular", track: -0.5, fill: "#b6b9be" }).svg,
+    text("Free, for Windows", 62, 254, 32, { weight: "regular", track: -0.5, fill: "#b6b9be" }).svg,
+    `</g><rect x=".75" y=".75" width="${W - 1.5}" height="${H - 1.5}" rx="15.25" fill="none" stroke="#2a2d32" stroke-width="1.5"/>`, "</svg>\n");
+  return out.join("\n");
+}
