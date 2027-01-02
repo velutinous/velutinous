@@ -8,6 +8,8 @@ A coding assistant that runs on your own Windows PC. After setup it needs no int
 2. Say yes to the download. Setup checks your graphics card and memory, then picks the model that fits.
 3. Open a new PowerShell window and chat with it: `ollama run homecoder`
 
+On a PC without a large graphics card, `ollama run homecoder --think=false` answers sooner, because the model skips its thinking step. Close big apps first: it runs slowly when memory is nearly full.
+
 To see what it would do without changing anything, run `.\setup.cmd -Plan`.
 
 | Your PC | Model | Download |

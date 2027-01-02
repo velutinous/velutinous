@@ -132,6 +132,7 @@ function Invoke-Setup {
     Write-Host "Speed: $($t.Speed) tokens a second, with $($t.GpuPercent)% of the model on the graphics card."
     if ($t.Speed -lt 5) { Write-Host 'That is slow. For a faster, weaker model, run: .\setup.cmd -Model qwen3.5:2b' }
     Write-Host "`nReady. To chat, online or offline, open a new PowerShell window and type:  ollama run $Name"
+    if ($pick.Model -like 'qwen3.5*') { Write-Host "For quicker answers, skip its thinking step:  ollama run $Name --think=false" }
 }
 
 # Dot-sourcing (the tests do this) loads the functions and runs nothing.
