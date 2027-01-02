@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench: four tools</title>
+<meta name="claude:search" content="An interactive demo of four tools in black and silver: tapelens tests which trading price levels are real, spreadlab compares market-making strategies, signlens explains a crypto wallet request before you sign it, and soundbench cleans and masters audio. Everything runs in the page on sample or your own data.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+:root{--ink:#fff;--silver:#c6cad0;--grey:#969ba4;--line:#34373c;--panel:#121315}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:var(--silver);color-scheme:dark;font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+nav a{padding:20px 0 16px;color:var(--grey);text-decoration:none;font-size:clamp(14px,3.9vw,20px);font-stretch:80%;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav a:hover{color:var(--silver)}
+nav a[aria-current]{color:var(--ink);border-color:var(--ink)}
+section{padding:28px 0 72px}
+h1{margin:0;color:var(--ink);font-size:clamp(30px,4.6vw,46px);line-height:1.05;font-weight:600;font-stretch:82%;letter-spacing:-.01em;text-wrap:balance;max-width:22ch}
+h2{margin:36px 0 10px;color:var(--ink);font-size:20px;font-weight:600}
+p{margin:10px 0;max-width:68ch}
+.small{font-size:14px;color:var(--grey)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin:22px 0 18px}
+label,.field{display:grid;gap:4px;font-size:14px;color:var(--grey)}
+button,select,.file{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;background:var(--panel);color:var(--ink);border:1px solid #55595f;border-radius:4px;cursor:pointer}
+.file{display:inline-flex;align-items:center}.file input{position:absolute;opacity:0;width:1px;height:1px}
+button:hover,.file:hover,select:hover{border-color:var(--silver)}
+button[aria-pressed=true],button.go{background:var(--ink);color:#000;border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+input[type=range]{width:170px;height:44px;accent-color:#fff}
+input[type=checkbox]{width:22px;height:22px;accent-color:#fff}
+:focus-visible,.file:focus-within{outline:3px solid #fff;outline-offset:3px}
+textarea{width:100%;height:300px;padding:14px;background:var(--panel);color:var(--ink);border:1px solid #55595f;border-radius:4px;font:16px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+canvas,svg{display:block;width:100%}
+.plot{position:relative}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#000;font-size:14px;line-height:1.35;padding:7px 10px;border-radius:3px;white-space:pre-line;max-width:230px;z-index:2}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin:0 0 10px}
+.key i{display:inline-block;width:16px;height:12px;margin-right:7px;vertical-align:-1px}
+.solid{background:#fff}.hatch{background:repeating-linear-gradient(135deg,#aeb3ba 0 1.5px,#000 1.5px 4px);outline:1px solid #7b8088}
+table{border-collapse:collapse;width:100%}
+th{font-weight:400;font-size:14px;color:var(--grey);text-align:left}
+td,th{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+td:first-child{color:var(--ink)}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.verdict{font-size:clamp(23px,3vw,31px);line-height:1.15;font-weight:600;font-stretch:84%;color:var(--ink);margin:0 0 14px}
+.danger .verdict{background:#fff;color:#000;padding:14px 16px}
+.warning .verdict{border:2px solid #fff;padding:12px 14px}
+ul{list-style:none;padding:0;margin:0}
+.does li{color:var(--ink);font-size:18px;padding:5px 0;overflow-wrap:anywhere}
+.finds li{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.finds b{color:var(--ink)}.finds span{float:right;font-size:14px;color:var(--grey);margin-left:12px}
+code{overflow-wrap:anywhere;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 0;gap:12px}
+.stats dt{font-size:14px;color:var(--grey)}.stats dd{margin:0;color:var(--ink);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.stats small{font-size:14px;font-weight:400}
+.err{color:#fff;border:2px solid #fff;padding:12px 14px}
+.err:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}input[type=range]{width:100%}.bar>label{flex:1 1 140px}textarea{height:220px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Tools"><a href="#tapelens">tapelens</a><a href="#spreadlab">spreadlab</a><a href="#signlens">signlens</a><a href="#soundbench">soundbench</a></nav></header>
+<main>
+
+<section id="v-tapelens">
+<h1>Is that price level real, or luck?</h1>
+<p>See who bought and sold at every price. Then tapelens redraws the session 500 times from pieces of itself to show which levels hold up.</p>
+<div class="bar">
+  <div class="field">Sample session<div class="seg" id="t-shape"><button data-v="balanced">Balanced</button><button data-v="double">Two peaks</button><button data-v="trend">Trend</button></div></div>
+  <label>Bar length<select id="t-min"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option></select></label>
+  <label>Price step<select id="t-tick"></select></label>
+  <label class="file"><input type="file" id="t-file" accept=".csv,text/csv">Open a CSV</label>
+</div>
+<p class="err" id="t-err" role="alert"></p>
+<div class="key"><span><i class="solid"></i>Mostly buyers</span><span><i class="hatch"></i>Mostly sellers</span><span>Brighter or denser means more volume</span></div>
+<div class="plot"><canvas id="t-plot" role="img" aria-label="Buying and selling at each price over time, with the volume profile on the right"></canvas><div class="tip" hidden></div></div>
+<h2>How firm each level is</h2>
+<div class="scroll"><table><thead><tr><th>Level</th><th>Price</th><th>90% of redraws</th><th>Verdict</th></tr></thead><tbody id="t-rows"></tbody></table></div>
+<p class="small" id="t-note"></p>
+</section>
+
+<section id="v-spreadlab" hidden>
+<h1>Can you quote both sides and survive?</h1>
+<p>A market maker offers to buy and sell at once and keeps the gap. Some traders know more than it does. Raise their share and see who still earns.</p>
+<div class="bar">
+  <label><span>Price swings: <b id="s-volatility-v"></b></span><input type="range" id="s-volatility" min="0.2" max="2.4" step="0.2" value="1.2"></label>
+  <label><span>Reaction delay: <b id="s-latency-v"></b></span><input type="range" id="s-latency" min="0" max="5" step="1" value="1"></label>
+  <label><span>Quote distance: <b id="s-halfSpread-v"></b></span><input type="range" id="s-halfSpread" min="1" max="8" step="1" value="3"></label>
+  <button id="s-run" class="go">Run the markets</button>
+</div>
+<p class="small" id="s-status" role="status"></p>
+<div class="key" id="s-key"></div>
+<div class="plot"><svg id="s-plot" role="img" aria-label="Average profit of four strategies as the share of informed traders rises"></svg><div class="tip" hidden></div></div>
+<h2 id="s-head"></h2>
+<div class="bar"><label><span>Informed traders: <b id="s-informed-v"></b></span><input type="range" id="s-informed" min="0" max="5" step="1" value="2"></label></div>
+<div class="scroll"><table><thead><tr><th>Strategy</th><th>Average profit</th><th>95% range</th><th>Verdict</th></tr></thead><tbody id="s-rows"></tbody></table></div>
+<p class="small">Profit is in price steps per session. This is a simulation with invented traders. It says how the strategies compare here, not what they would earn in a real market.</p>
+</section>
+
+<section id="v-signlens" hidden>
+<h1>Know what you are signing</h1>
+<p>Paste what a crypto wallet asks you to approve. Nothing leaves this page, and it never needs your key or recovery phrase.</p>
+<div class="bar"><div class="field">Try an example<div class="seg" id="g-ex"></div></div></div>
+<div class="two">
+  <div><label for="g-in">Request</label><textarea id="g-in" spellcheck="false" autocomplete="off"></textarea>
+  <div class="bar" style="margin-top:12px"><label>Network you are on<select id="g-chain"><option value="">Not set</option><option value="1">Ethereum</option><option value="8453">Base</option><option value="42161">Arbitrum One</option><option value="137">Polygon</option></select></label></div></div>
+  <div id="g-out" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="v-soundbench" hidden>
+<h1>Clean it, level it, hear the difference</h1>
+<p>The sample has hiss and mains hum. Remove them and bring the recording to the loudness a platform expects. Your files stay on this device.</p>
+<div class="bar">
+  <label class="file"><input type="file" id="a-file" accept="audio/*">Open a recording</label>
+  <label>Loudness<select id="a-target"><option value="streaming">Music streaming, -14</option><option value="podcast" selected>Podcast, -16</option><option value="broadcast">European broadcast, -23</option></select></label>
+  <label><span>Noise reduction: <b id="a-noise-v"></b></span><input type="range" id="a-noise" min="0" max="30" step="3" value="15"></label>
+  <label>Remove hum<input type="checkbox" id="a-hum" checked></label>
+  <button id="a-run" class="go">Master it</button>
+</div>
+<p class="err" id="a-err" role="alert"></p>
+<p class="small" id="a-status" role="status"></p>
+<div class="two" id="a-two"></div>
+<ul id="a-steps" class="finds" style="margin-top:22px"></ul>
+<p id="a-save"></p>
+</section>
+</main>
+
+<script>
+{
+/* ENGINES */
+window.__lib = lib;
+}
+</script>
+<script>
+{
+const lib = window.__lib, $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const later = (ms = 20) => new Promise((r) => setTimeout(r, ms));
+const FONT = '"Instrument Sans",system-ui,sans-serif';
+const narrow = () => innerWidth < 600;
+function canvas(el, height) {
+  const w = el.clientWidth, r = devicePixelRatio || 1;
+  el.style.height = height + "px"; el.width = w * r; el.height = height * r;
+  const c = el.getContext("2d"); c.scale(r, r); c.font = `13px ${FONT}`; c.textBaseline = "middle";
+  return [c, w, height];
+}
+function tip(plot, x, y, text) {
+  const t = plot.querySelector(".tip"); t.hidden = !text; if (!text) return;
+  t.textContent = text;
+  t.style.left = Math.max(0, Math.min(x + 14, plot.clientWidth - t.offsetWidth)) + "px"; t.style.top = Math.max(0, y - t.offsetHeight - 10) + "px";
+}
+
+// ---------- tapelens ----------
+const T = { shape: "double", trades: null, name: "", inferred: 0 };
+const fmt = (k, tick) => (k * tick).toFixed(Math.max(0, Math.min(8, -Math.floor(Math.log10(tick) + 1e-9))));
+function tapeLoad(trades, name, inferred = 0) {
+  Object.assign(T, { trades, name, inferred });
+  const s = lib.tapelens.suggestTick(trades), lead = Number(s.toExponential()[0]), up = lead === 2 ? 2.5 : 2;
+  $("t-tick").innerHTML = [s, s * up, s * up * 2].map((v) => Number(v.toPrecision(3))).map((v) => `<option>${v}</option>`).join("");
+  tapeRun();
+}
+function tapeRun() {
+  const tick = Number($("t-tick").value), L = lib.tapelens;
+  Object.assign(T, { tick, vp: L.profile(T.trades, { tick }), bars: L.footprint(T.trades, { tick, barMs: $("t-min").value * 60e3 }), firm: L.stability(T.trades, { tick }) });
+  for (const b of $("t-shape").children) b.setAttribute("aria-pressed", String(!T.inferred && T.name === b.dataset.v));
+  const row = (n, l) => `<tr><td>${n}</td><td>${fmt(l.level, tick)}</td><td>${fmt(l.low, tick)} to ${fmt(l.high, tick)}</td><td>${l.verdict}</td></tr>`;
+  $("t-rows").innerHTML = row("Busiest price", T.firm.poc) + row("Top of value area", T.firm.vah) + row("Bottom of value area", T.firm.val);
+  $("t-note").textContent = `Firm means at least 80% of redraws land within two price steps. The value area holds 70% of the volume. ${$("t-shape").querySelector("[aria-pressed=true]") ? "These trades are made up." : `${T.trades.length.toLocaleString("en")} trades from ${T.name}.`}${T.inferred ? ` ${T.inferred.toLocaleString("en")} had no buyer or seller side, so it was worked out from the price move.` : ""}`;
+  T.note = $("t-note").textContent;
+  tapeDraw();
+}
+function tapeDraw() {
+  if (!T.vp || $("v-tapelens").hidden) return;
+  const [c, W, H] = canvas($("t-plot"), narrow() ? 430 : 540), { vp, tick, firm } = T;
+  const most = Math.max(1, Math.floor((W - 160) / 9)), bars = T.bars.slice(-most);
+  const right = narrow() ? 84 : 230, left = 54, top = 8, bottom = 28, n = vp.rows.length, rowH = (H - top - bottom) / n;
+  const y = (k) => top + (vp.high - k) * rowH, bw = (W - left - right - 14) / bars.length;
+  const p = document.createElement("canvas"); p.width = p.height = 5;
+  const pc = p.getContext("2d"); pc.strokeStyle = "#c6cad0"; pc.lineWidth = 1.3; pc.beginPath(); for (const o of [-5, 0, 5]) { pc.moveTo(o - 1, 6); pc.lineTo(o + 6, -1); } pc.stroke();
+  const hatch = c.createPattern(p, "repeat");
+  let max = 0; for (const b of bars) for (const v of b.cells.values()) max = Math.max(max, v.buy + v.sell);
+  c.fillStyle = "#0e0f11"; c.fillRect(left, y(firm.vah.level), W - left, y(firm.val.level) + rowH - y(firm.vah.level));
+  bars.forEach((b, i) => {
+    const x = left + i * bw;
+    for (const [k, v] of b.cells) {
+      c.globalAlpha = 0.12 + 0.88 * Math.sqrt((v.buy + v.sell) / max);
+      c.fillStyle = v.buy >= v.sell ? "#fff" : hatch;
+      c.fillRect(x + 1, y(k) + 0.5, Math.max(1, bw - 2), Math.max(0.8, rowH - 1));
+    }
+  });
+  c.globalAlpha = 1;
+  $("t-note").textContent = T.note + (bars.length < T.bars.length ? ` The chart shows the latest ${bars.length} of ${T.bars.length} bars. The totals use them all.` : "");
+  const px = W - right, pw = right - 4, pm = Math.max(...vp.rows.map((r) => r.volume));
+  for (const r of vp.rows) { const a = (r.buy / pm) * pw, b = (r.sell / pm) * pw, yy = y(r.level) + 0.5, h = Math.max(0.8, rowH - 1); c.fillStyle = "#fff"; c.fillRect(px, yy, a, h); c.fillStyle = hatch; c.fillRect(px + a + 1, yy, Math.max(0, b - 1), h); }
+  // The spread of the busiest price across redraws, as a bracket beside the profile.
+  c.strokeStyle = "#fff"; c.lineWidth = 2; c.beginPath(); c.moveTo(px - 7, y(firm.poc.high)); c.lineTo(px - 7, y(firm.poc.low) + rowH); c.stroke();
+  c.fillStyle = "#fff"; c.beginPath(); c.arc(px - 7, y(firm.poc.level) + rowH / 2, 5, 0, 7); c.fill();
+  c.textAlign = "right"; c.fillStyle = "#969ba4";
+  const gap = Math.max(1, Math.ceil(34 / rowH)), marks = [firm.poc.level, firm.vah.level, firm.val.level];
+  for (let k = vp.low; k <= vp.high; k += gap) if (marks.every((m) => Math.abs(m - k) * rowH > 15)) c.fillText(fmt(k, tick), left - 8, y(k) + rowH / 2);
+  c.fillStyle = "#fff"; const used = [];
+  for (const m of marks) { const yy = y(m) + rowH / 2; if (used.every((u) => Math.abs(u - yy) > 14)) { c.fillText(fmt(m, tick), left - 8, yy); used.push(yy); } }
+  c.fillStyle = "#969ba4"; c.textAlign = "left"; let last = -99;
+  bars.forEach((b, i) => { const x = left + i * bw; if (x - last > 62 && x + 40 < px) { c.fillText(new Date(b.start).toISOString().slice(11, 16), x, H - 10); last = x; } });
+  c.fillText(narrow() ? "Total" : "Whole session", px, H - 10);
+  T.hit = (mx, my) => {
+    const k = vp.high - Math.floor((my - top) / rowH); if (k < vp.low || k > vp.high) return "";
+    if (mx >= px) { const r = vp.rows[vp.high - k]; return `${fmt(k, tick)}\nBought ${r.buy}\nSold ${r.sell}`; }
+    const b = bars[Math.floor((mx - left) / bw)], v = b?.cells.get(k); return v ? `${fmt(k, tick)} at ${new Date(b.start).toISOString().slice(11, 16)} UTC\nBought ${v.buy}\nSold ${v.sell}` : "";
+  };
+}
+$("t-shape").onclick = (e) => { const v = e.target.dataset.v; if (v) { $("t-err").textContent = ""; tapeLoad(lib.tapelens.sampleTrades({ shape: v }), v); } };
+$("t-min").onchange = $("t-tick").onchange = () => { try { $("t-err").textContent = ""; tapeRun(); } catch (e) { $("t-err").textContent = e.message; } };
+$("t-file").onchange = async (e) => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { $("t-err").textContent = ""; const r = lib.tapelens.parseTrades(await f.text()); tapeLoad(r.trades, f.name, r.inferred); } catch (x) { $("t-err").textContent = x.message; } };
+$("t-plot").onpointermove = $("t-plot").onpointerdown = (e) => { const r = $("t-plot").getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; tip($("t-plot").parentNode, x, y, T.hit?.(x, y)); };
+$("t-plot").onpointerleave = () => tip($("t-plot").parentNode, 0, 0, "");
+
+// ---------- spreadlab ----------
+const S = { points: [0, 0.1, 0.2, 0.3, 0.45, 0.6], data: [], run: 0 };
+const styles = { fixed: ["#fff", "", 3], lean: ["#fff", "2 6", 3], guarded: ["#a3a8b0", "", 1.5], avellaneda: ["#c6cad0", "11 5", 2.5] };
+const label = (n) => lib.spreadlab.strategies[n].label;
+$("s-key").innerHTML = Object.entries(styles).map(([n, [c, d, w]]) => `<span title="${esc(lib.spreadlab.strategies[n].about)}"><svg style="display:inline-block;width:34px;height:10px;vertical-align:1px;margin-right:7px" aria-hidden="true"><line x1="0" x2="34" y1="5" y2="5" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}" ${n === "lean" ? 'stroke-linecap="round"' : ""}/></svg>${esc(label(n))}</span>`).join("");
+const settings = () => Object.fromEntries(["volatility", "latency", "halfSpread"].map((k) => [k, Number($("s-" + k).value)]));
+function spreadLabels() {
+  const s = settings();
+  $("s-volatility-v").textContent = s.volatility.toFixed(1); $("s-latency-v").textContent = `${s.latency} step${s.latency === 1 ? "" : "s"}`; $("s-halfSpread-v").textContent = s.halfSpread;
+}
+async function spreadRun() {
+  const me = ++S.run, o = settings(), data = [], sessions = 16;
+  $("s-run").disabled = true;
+  for (const informed of S.points) {
+    $("s-status").textContent = `Playing market ${data.length * sessions + 1} of ${S.points.length * sessions}`;
+    await later();
+    if (me !== S.run) return;
+    data.push({ informed, ...lib.spreadlab.compare(Object.keys(styles), { ...o, informed }, sessions) });
+  }
+  S.data = data; $("s-run").disabled = false;
+  $("s-status").textContent = `${S.points.length * sessions} markets played. All four strategies faced the same ones.`;
+  spreadDraw(); spreadTable();
+}
+function spreadDraw() {
+  const el = $("s-plot"); if (!S.data.length || $("v-spreadlab").hidden) return;
+  const W = el.clientWidth, H = narrow() ? 330 : 430, l = 52, r = 14, t = 14, b = 44;
+  el.setAttribute("viewBox", `0 0 ${W} ${H}`); el.style.height = H + "px";
+  const all = S.data.flatMap((d) => d.rows.flatMap((x) => [x.total.mean])), pad = (Math.max(0, ...all) - Math.min(0, ...all)) * 0.08 || 1;
+  const lo = Math.min(0, ...all) - pad, hi = Math.max(0, ...all) + pad, x = (i) => l + (i / 0.6) * (W - l - r), y = (v) => t + ((hi - v) / (hi - lo)) * (H - t - b);
+  const raw = (hi - lo) / 5, p10 = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 5, 10].map((m) => m * p10).find((s) => s >= raw);
+  let g = "";
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="${Math.abs(v) < 1e-9 ? "#969ba4" : "#26282c"}"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${Math.round(v)}</text>`;
+  for (const i of S.points) g += `<text x="${x(i)}" y="${H - 24}" text-anchor="${i === 0.6 ? "end" : i ? "middle" : "start"}">${i * 100 | 0}%</text>`;
+  g += `<text x="${l}" y="${H - 6}">Chance that an informed trader acts each step</text>`;
+  const pick = S.points[$("s-informed").value]; g += `<line x1="${x(pick)}" x2="${x(pick)}" y1="${t}" y2="${H - b}" stroke="#70757d"/>`;
+  for (const [n, [c, d, w]] of Object.entries(styles)) {
+    const pts = S.data.map((e) => [x(e.informed), y(e.rows.find((q) => q.name === n).total.mean)]);
+    g += `<polyline points="${pts.join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}" stroke-linejoin="round" ${n === "lean" ? 'stroke-linecap="round"' : ""}/>`;
+    const at = pts[$("s-informed").value]; g += `<circle cx="${at[0]}" cy="${at[1]}" r="5" fill="${c}" stroke="#000" stroke-width="2"/>`;
+  }
+  el.innerHTML = `<g fill="#969ba4" font-size="13">${g}</g>`;
+  el.onpointermove = el.onpointerdown = (e) => {
+    const q = el.getBoundingClientRect(), mx = e.clientX - q.left; let i = 0; S.points.forEach((v, j) => { if (Math.abs(x(v) - mx) < Math.abs(x(S.points[i]) - mx)) i = j; });
+    tip(el.parentNode, mx, e.clientY - q.top, `${Math.round(S.points[i] * 100)}% informed\n` + [...S.data[i].rows].sort((a, c) => c.total.mean - a.total.mean).map((z) => `${label(z.name)} ${z.total.mean.toFixed(0)}`).join("\n"));
+    if (e.type === "pointerdown") { $("s-informed").value = i; spreadTable(); spreadDraw(); }
+  };
+  el.onpointerleave = () => tip(el.parentNode, 0, 0, "");
+}
+function spreadTable() {
+  const d = S.data[$("s-informed").value]; $("s-informed-v").textContent = `${Math.round(S.points[$("s-informed").value] * 100)}%`; if (!d) return;
+  $("s-head").textContent = d.clear ? `${label(d.best)} wins clearly here` : `${label(d.best)} leads, but not clearly`;
+  $("s-rows").innerHTML = d.rows.map((r) => `<tr><td>${esc(label(r.name))}</td><td>${r.total.mean.toFixed(0)}</td><td>${r.total.low.toFixed(0)} to ${r.total.high.toFixed(0)}</td><td>${r.verdict}</td></tr>`).join("");
+}
+for (const k of ["volatility", "latency", "halfSpread"]) $("s-" + k).oninput = () => { spreadLabels(); $("s-status").textContent = "Settings changed. Run the markets to update the chart."; };
+$("s-run").onclick = spreadRun;
+$("s-informed").oninput = () => { spreadTable(); spreadDraw(); };
+
+// ---------- signlens ----------
+const A = lib.signlens.checksum("0x7a3f" + "91c2".repeat(9)), ME = lib.signlens.checksum("0x51d0" + "4be8".repeat(9)), C = lib.signlens.checksum("0xc4a7" + "06fd".repeat(9));
+const w = (n) => BigInt(n).toString(16).padStart(64, "0"), MAXU = (1n << 256n) - 1n, soon = String(Math.floor(Date.now() / 1000) + 1200);
+const F = (s) => s.split(",").map((x) => { const [type, name] = x.split(" "); return { type, name }; }), item = "uint8 itemType,address token,uint256 identifierOrCriteria,uint256 startAmount,uint256 endAmount";
+const examples = {
+  "Free listing trick": { types: { OrderComponents: F("address offerer,OfferItem[] offer,ConsiderationItem[] consideration,uint256 endTime"), OfferItem: F(item), ConsiderationItem: F(item + ",address recipient") }, primaryType: "OrderComponents", domain: { name: "Example Market", version: "1", chainId: 1, verifyingContract: C }, message: { offerer: ME, offer: [{ itemType: 2, token: C, identifierOrCriteria: "8817", startAmount: "1", endAmount: "1" }], consideration: [{ itemType: 0, token: "0x" + "0".repeat(40), identifierOrCriteria: "0", startAmount: "1", endAmount: "1", recipient: ME }], endTime: soon } },
+  "Unlimited approval": { chainId: 1, to: C, value: "0x0", data: "0x095ea7b3" + w(A) + w(MAXU) },
+  "Hidden in a bundle": { chainId: 8453, to: C, data: "0xac9650d8" + w(32) + w(1) + w(32) + w(68) + ("a22cb465" + w(A) + w(1)).padEnd(192, "0") },
+  "Small permit": { types: { Permit: F("address owner,address spender,uint256 value,uint256 nonce,uint256 deadline") }, primaryType: "Permit", domain: { name: "Example Coin", version: "1", chainId: 1, verifyingContract: C }, message: { owner: ME, spender: A, value: "25000000", nonce: "3", deadline: soon } },
+  "Plain sign-in": { method: "personal_sign", params: ["example.org wants you to sign in.\nNonce: 48151623", ME] },
+};
+$("g-ex").innerHTML = Object.keys(examples).map((n) => `<button data-n="${n}">${n}</button>`).join("");
+function signRun() {
+  const text = $("g-in").value.trim(), out = $("g-out");
+  for (const b of $("g-ex").children) b.setAttribute("aria-pressed", String(text === JSON.stringify(examples[b.dataset.n], null, 2)));
+  if (!text) { out.className = ""; out.innerHTML = "<p>Paste typed data, a transaction or call data to see what it does.</p>"; return; }
+  try {
+    const r = lib.signlens.explain(text, $("g-chain").value ? { chainId: Number($("g-chain").value) } : {});
+    out.className = r.level;
+    out.innerHTML = `<p class="verdict">${esc(r.verdict)}</p><ul class="does">${r.does.map((d) => `<li>${esc(d)}</li>`).join("")}</ul><ul class="finds" style="margin-top:14px">${r.findings.map((f) => `<li><span>${f.level}</span><b>${esc(f.title)}.</b> ${esc(f.why)}</li>`).join("")}</ul>${r.network ? `<p class="small">Network: ${esc(r.network)}</p>` : ""}${r.digest ? `<p class="small">Hash you would sign: <code>${r.digest}</code></p>` : ""}<p class="small">${esc(r.limits)}</p>`;
+  } catch (e) { out.className = ""; out.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+$("g-ex").onclick = (e) => { const n = e.target.dataset.n; if (n) { $("g-in").value = JSON.stringify(examples[n], null, 2); signRun(); } };
+$("g-in").oninput = $("g-chain").onchange = signRun;
+$("g-in").value = JSON.stringify(examples["Free listing trick"], null, 2);
+
+// ---------- soundbench ----------
+const B = { before: null, after: null, name: "sample", play: null };
+const framed = window.self !== window.top;
+$("a-two").innerHTML = [["before", "Before"], ["after", "After"]].map(([k, n]) => `<div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0">${n}</h2><button id="a-play-${k}" disabled>Play</button></div><canvas id="a-${k}" role="img" aria-label="${n}: pitch over time, brighter is louder"></canvas><dl class="stats" id="a-stats-${k}"></dl></div>`).join("");
+const one = (x) => (x === null ? "none" : x.toFixed(1));
+function soundSide(k) {
+  const s = B[k]; if (!s || $("v-soundbench").hidden) return;
+  const [c, W, H] = canvas($("a-" + k), narrow() ? 190 : 270), cols = Math.min(360, Math.round(W / 1.5)), rows = 110;
+  s.spec ??= lib.soundbench.spectrogram(s.audio, { columns: 360, rows });
+  const img = new ImageData(360, rows);
+  s.spec.forEach((col, x) => col.forEach((d, r) => { const v = Math.max(0, Math.min(1, (d + 95) / 75)) ** 1.25 * 255, i = ((rows - 1 - r) * 360 + x) * 4; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }));
+  const o = document.createElement("canvas"); o.width = 360; o.height = rows; o.getContext("2d").putImageData(img, 0, 0);
+  c.drawImage(o, 0, 0, W, H);
+  const top = Math.min(20000, s.audio.rate / 2);
+  for (const [f, n] of [[100, "100 Hz"], [1000, "1 kHz"], [8000, "8 kHz"]]) if (f < top) { const y = H - (Math.log(f / 40) / Math.log(top / 40)) * H; c.fillStyle = "#000"; c.fillRect(0, y - 9, c.measureText(n).width + 10, 18); c.fillStyle = "#c6cad0"; c.fillText(n, 5, y); }
+  $("a-stats-" + k).innerHTML = [["Loudness", one(s.m.integrated), "LUFS"], ["True peak", one(s.m.truePeak), "dBTP"], ["Loudness range", one(s.m.loudnessRange), "LU"]].map(([a, b, u]) => `<div><dt>${a}</dt><dd>${b} <small>${b === "none" ? "" : u}</small></dd></div>`).join("");
+  $("a-play-" + k).disabled = false;
+}
+function stop() { if (B.play) { B.play.src.onended = null; try { B.play.src.stop(); } catch {} $("a-play-" + B.play.k).textContent = "Play"; B.play = null; } }
+for (const k of ["before", "after"]) $("a-play-" + k).onclick = async () => {
+  const was = B.play?.k; stop(); if (was === k) return;
+  try {
+    B.ctx ??= new AudioContext(); await B.ctx.resume();
+    const { rate, channels } = B[k].audio, buf = B.ctx.createBuffer(channels.length, channels[0].length, rate);
+    channels.forEach((x, i) => buf.copyToChannel(x, i));
+    const src = B.ctx.createBufferSource(); src.buffer = buf; src.connect(B.ctx.destination); src.onended = stop; src.start();
+    B.play = { k, src }; $("a-play-" + k).textContent = "Stop";
+  } catch { $("a-err").textContent = "This browser would not play the sound. Try pressing Play again."; }
+};
+async function soundRun() {
+  $("a-run").disabled = true; $("a-err").textContent = ""; stop(); $("a-status").textContent = "Working on it"; await later(40);
+  try {
+    const t = lib.soundbench.targets[$("a-target").value];
+    const r = lib.soundbench.master(B.before.audio, { lufs: t.lufs, peak: t.peak, noise: Number($("a-noise").value), hum: $("a-hum").checked });
+    B.after = { audio: r.audio, m: r.after }; soundSide("after");
+    $("a-steps").innerHTML = [...r.steps, ...r.warnings].map((s) => `<li>${esc(s)}</li>`).join("");
+    $("a-status").textContent = B.name === "sample" ? "The sample is a generated tune with added hiss and hum." : B.name;
+    if (B.url) URL.revokeObjectURL(B.url);
+    if (framed) $("a-save").textContent = "To save the result, open this demo from the repository. This preview cannot save files.";
+    else { B.url = URL.createObjectURL(new Blob([lib.soundbench.writeWav(r.audio)], { type: "audio/wav" })); $("a-save").innerHTML = `<a style="color:#fff" download="${esc(B.name.replace(/\.[^.]+$/, ""))}-mastered.wav" href="${B.url}">Save the 24-bit WAV</a>`; }
+  } catch (e) { $("a-err").textContent = e.message; $("a-status").textContent = ""; }
+  $("a-run").disabled = false;
+}
+async function soundLoad(audio, name) { stop(); const m = lib.soundbench.measure(audio); B.before = { audio, m }; B.after = null; B.name = name; soundSide("before"); await soundRun(); }
+$("a-noise").oninput = () => { $("a-noise-v").textContent = `${$("a-noise").value} dB`; };
+$("a-run").onclick = soundRun;
+$("a-file").onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return; $("a-err").textContent = ""; $("a-status").textContent = "Reading the file"; 
+  try {
+    B.ctx ??= new AudioContext();
+    let b; try { b = await B.ctx.decodeAudioData(await f.arrayBuffer()); } catch { throw new Error("This browser cannot read that file. Try a WAV or MP3."); }
+    if (b.duration > 300) throw new Error("This demo takes up to 5 minutes of sound. The command line has no such limit.");
+    await later(); await soundLoad({ rate: b.sampleRate, channels: Array.from({ length: Math.min(2, b.numberOfChannels) }, (_, i) => b.getChannelData(i).slice()) }, f.name);
+  } catch (x) { $("a-err").textContent = x.message; $("a-status").textContent = ""; }
+};
+
+// ---------- views ----------
+const views = {
+  tapelens: () => (T.vp ? tapeDraw() : tapeLoad(lib.tapelens.sampleTrades({ shape: T.shape }), T.shape)),
+  spreadlab: () => { spreadLabels(); spreadTable(); if (S.data.length) spreadDraw(); else if (!S.run) spreadRun(); },
+  signlens: signRun,
+  soundbench: () => { $("a-noise").oninput(); if (B.before) { soundSide("before"); soundSide("after"); } else soundLoad(lib.soundbench.sampleAudio({ seconds: 6 }), "sample"); },
+};
+function show() {
+  const v = Object.hasOwn(views, location.hash.slice(1)) ? location.hash.slice(1) : "tapelens";
+  if (v !== "soundbench") stop();
+  for (const k of Object.keys(views)) $("v-" + k).hidden = k !== v;
+  for (const a of document.querySelectorAll("nav a")) a.hash.slice(1) === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  views[v]();
+}
+addEventListener("hashchange", () => { show(); scrollTo(0, 0); });
+let wide = innerWidth, timer;
+addEventListener("resize", () => { if (innerWidth === wide) return; wide = innerWidth; clearTimeout(timer); timer = setTimeout(() => { tapeDraw(); spreadDraw(); soundSide("before"); soundSide("after"); }, 120); });
+window.claude?.hot?.snapshot(() => ({ request: $("g-in").value }));
+window.claude?.hot?.ready?.((d) => { if (d?.request) { $("g-in").value = d.request; if (!$("v-signlens").hidden) signRun(); } });
+show();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{ "name": "workbench", "version": "0.1.0", "description": "Four tools for an AI agent: price levels, market making, wallet requests and audio mastering.", "author": { "name": "velutinous" }, "license": "MIT" }
