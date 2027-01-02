@@ -1,0 +1,34 @@
+name: homecoder on Windows
+
+on:
+  push:
+    branches: [main]
+    paths: ["homecoder/**", ".github/workflows/homecoder.yml"]
+  pull_request:
+    paths: ["homecoder/**", ".github/workflows/homecoder.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: powershell # Windows PowerShell 5.1, which every Windows PC has
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: .\homecoder\test\setup.test.ps1
+      - name: Show the plan
+        run: .\homecoder\setup.ps1 -Plan
+      # The real thing: installs Ollama, downloads the automatic pick and asks it for code.
+      - name: Full setup
+        run: .\homecoder\setup.ps1 -Yes
+      - name: The model exists and keeps its instructions
+        run: |
+          $m = ollama show homecoder --modelfile | Out-String
+          if ($m -notmatch 'You are homecoder' -or $m -notmatch 'num_ctx') { $m; exit 1 }
+      - name: Running setup again works
+        run: .\homecoder\setup.ps1 -Yes
