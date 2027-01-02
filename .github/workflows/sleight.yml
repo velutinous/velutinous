@@ -1,0 +1,39 @@
+name: sleight tests
+
+on:
+  push:
+    branches: [main]
+    paths: ["sleight/**", ".github/workflows/sleight.yml"]
+  pull_request:
+    paths: ["sleight/**", ".github/workflows/sleight.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  gestures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: sleight
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: node scripts/build.mjs --check
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: sleight
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build.mjs
+      - run: powershell -NoProfile -ExecutionPolicy Bypass -File test\windows.ps1
