@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" data-preview="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleight</title>
+<meta name="claude:search" content="Sleight turns your hands into the mouse for a Windows PC, using only a webcam. This page shows a hand drawn as raised engraved lines in black and silver, performing each gesture: pointing, pinching to click and drag, scrolling, turning a volume knob, swiping and closing a fist.">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{background:#000}
+body{margin:0;background:#000;color:#c6cad0;color-scheme:dark;font:16px/1.45 Bahnschrift,"DIN Alternate","Barlow","Segoe UI",system-ui,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:clip}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+#video{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none}
+main{position:relative;min-height:100vh;min-height:100dvh;padding:24px clamp(18px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto;gap:14px 24px}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+header b{color:#fff;font-size:24px;letter-spacing:-.01em}
+#state{background:#000;padding:3px 9px}
+#intro{align-self:center;max-width:440px;background:radial-gradient(closest-side,#000 62%,transparent);margin:-60px;padding:60px}
+h1{color:#fff;margin:0;font-size:clamp(44px,6.4vw,84px);line-height:.94;font-weight:700;font-stretch:75%;letter-spacing:-.025em;text-wrap:balance}
+#intro p{margin:18px 0;font-size:19px;max-width:30ch}
+#intro .small{font-size:15px;margin:14px 0 0}
+#said{grid-column:1;grid-row:3;align-self:end;color:#fff;font-size:clamp(40px,7vw,92px);line-height:1;font-weight:700;font-stretch:75%;letter-spacing:-.025em;min-height:1em;text-shadow:0 0 22px #000,0 0 8px #000,0 0 3px #000}
+#moves{grid-column:2;grid-row:2/4;align-self:end;list-style:none;margin:0;padding:12px 16px;background:#000c;width:270px;display:grid;gap:2px}
+#moves li{display:flex;gap:11px;align-items:baseline;padding:5px 0;color:#a3a8b0;font-size:15px}
+#moves li b{color:#fff;font-weight:600;display:block;font-size:17px}
+#moves li::before{content:"";flex:none;width:11px;height:11px;border:2px solid #7b8088;border-radius:50%}
+#moves li.done::before{background:#fff;border-color:#fff}
+footer{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.seg,.row{display:flex;flex-wrap:wrap;gap:6px}
+button,select{font:inherit;min-height:44px;padding:8px 16px;background:#000;color:#fff;border:1px solid #7b8088;border-radius:3px;cursor:pointer;max-width:240px}
+button:hover,select:hover{border-color:#fff}
+button[aria-pressed=true],.go{background:#fff;color:#000;border-color:#fff}
+.go{font-size:19px;min-height:54px;padding:10px 24px;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.err{color:#fff;border:2px solid #fff;padding:10px 12px;background:#000}.err:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:760px){
+  main{display:flex;flex-direction:column;padding-block:18px}
+  #scene{height:62vh;height:62svh}
+  #intro{max-width:none;align-self:stretch;margin:calc(40svh - 20px) -18px 0;padding:26px 18px 0;background:linear-gradient(transparent,#000 46px)}
+  #said{position:absolute;top:calc(36svh - 10px);left:18px}
+  .live #said{top:calc(50svh)}
+  .live #moves{margin-top:calc(60svh - 60px)}
+  #moves{width:auto;align-self:stretch;padding:10px 0;background:#000}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="A hand drawn in raised silver lines"></canvas>
+<main>
+  <header><b>sleight</b><span id="state" role="status"></span></header>
+  <div id="intro">
+    <h1>Your hands are the mouse</h1>
+    <p id="lead">Point to move. Pinch to click. All you need is a webcam.</p>
+    <div class="row"><button id="start" class="go">Start the camera</button></div>
+    <p class="small" id="promise">The picture never leaves this computer and is never saved.</p>
+    <p class="err" id="err" role="alert"></p>
+  </div>
+  <div id="said" aria-live="off"></div>
+  <ol id="moves"></ol>
+  <footer>
+    <div class="seg" id="layout" role="group" aria-label="What your hands control"></div>
+    <div class="seg" id="tools" hidden>
+      <button id="control" hidden aria-pressed="true">Control this PC</button>
+      <select id="camera" aria-label="Camera" hidden></select>
+      <button id="float" hidden>Float on top</button>
+      <button id="stop">Stop the camera</button>
+    </div>
+  </footer>
+</main>
+<video id="video" playsinline muted></video>
+<script type="module">
+const lib = {};
+lib.poses = (() => {
+// Hand shapes as 21 points: wrist at 0,0, fingers up, sized so wrist to middle knuckle is 1.
+// Measured with the tracker from Google's MediaPipe sample photos.
+const poses = {
+  palm: [[0,0,0],[-0.385,-0.353,-0.132],[-0.568,-0.768,-0.141],[-0.504,-1.165,-0.152],[-0.268,-1.303,-0.166],[-0.252,-1.036,0.09],[-0.223,-1.356,0.015],[-0.178,-1.527,-0.099],[-0.131,-1.674,-0.192],[0,-1,0.077],[0.066,-1.329,0.005],[0.111,-1.542,-0.141],[0.163,-1.709,-0.258],[0.228,-0.881,0.034],[0.321,-1.178,-0.063],[0.351,-1.352,-0.193],[0.374,-1.481,-0.283],[0.458,-0.703,-0.026],[0.555,-0.949,-0.112],[0.58,-1.11,-0.183],[0.578,-1.246,-0.239]],
+  point: [[0,0,0],[-0.281,-0.214,-0.135],[-0.5,-0.521,-0.233],[-0.398,-0.772,-0.328],[-0.133,-0.867,-0.423],[-0.286,-1.029,-0.189],[-0.424,-1.402,-0.327],[-0.509,-1.625,-0.414],[-0.548,-1.844,-0.487],[0,-1,-0.229],[-0.137,-1.142,-0.435],[-0.168,-0.773,-0.477],[-0.12,-0.654,-0.473],[0.237,-0.904,-0.28],[0.118,-0.981,-0.496],[0.047,-0.647,-0.443],[0.088,-0.573,-0.366],[0.465,-0.77,-0.34],[0.34,-0.863,-0.475],[0.245,-0.642,-0.406],[0.271,-0.568,-0.334]],
+  two: [[0,0,0],[-0.272,-0.235,-0.119],[-0.375,-0.573,-0.171],[-0.134,-0.803,-0.235],[0.129,-0.908,-0.297],[-0.248,-0.996,-0.048],[-0.337,-1.354,-0.141],[-0.377,-1.576,-0.207],[-0.413,-1.782,-0.255],[0,-1,-0.092],[0.02,-1.421,-0.215],[0.027,-1.694,-0.303],[0.049,-1.931,-0.354],[0.214,-0.896,-0.154],[0.278,-1.106,-0.356],[0.162,-0.83,-0.398],[0.091,-0.622,-0.367],[0.409,-0.728,-0.225],[0.443,-0.926,-0.362],[0.338,-0.756,-0.348],[0.256,-0.593,-0.307]],
+  fist: [[0,0,0],[-0.352,-0.343,-0.123],[-0.61,-0.736,-0.19],[-0.503,-1.048,-0.252],[-0.145,-1.009,-0.277],[-0.27,-1.077,-0.05],[-0.303,-1.338,-0.189],[-0.321,-0.993,-0.266],[-0.289,-0.884,-0.311],[0,-1,-0.067],[-0.025,-1.213,-0.196],[-0.124,-0.83,-0.226],[-0.109,-0.807,-0.243],[0.235,-0.895,-0.11],[0.201,-1.109,-0.242],[0.079,-0.761,-0.193],[0.105,-0.721,-0.146],[0.462,-0.789,-0.165],[0.364,-0.932,-0.208],[0.271,-0.737,-0.136],[0.317,-0.695,-0.083]],
+};
+
+return { poses };
+})();
+
+lib.gestures = (() => {
+// Turns tracked hand points into intentions. No camera, screen or clock in here,
+// so the same code runs in the app, the practice mode and the tests.
+// Each hand is 21 [x, y] points, mirrored, in units of the picture's height.
+
+const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+/** Smooths hard when the hand is still and barely at all when it moves (One Euro filter). */
+class Smooth {
+  constructor(min = 1.1, beta = 9) { this.min = min; this.beta = beta; this.x = null; }
+  next(v, dt) {
+    if (this.x === null || dt > 0.3) { this.x = v; this.v = 0; return v; }
+    const a = (f) => 1 / (1 + 1 / (2 * Math.PI * f * dt));
+    this.v += a(1) * ((v - this.x) / dt - this.v);
+    this.x += a(this.min + this.beta * Math.abs(this.v)) * (v - this.x);
+    return this.x;
+  }
+}
+
+/** What shape is this hand in, whatever its size or tilt? */
+function shape(p, wasPinched = false) {
+  const palm = Math.max(d(p[0], p[9]), d(p[5], p[17]) * 1.25, 1e-6);
+  const open = [8, 12, 16, 20].map((t) => d(p[t], p[0]) / Math.max(1e-6, d(p[t - 2], p[0])));
+  const gap = d(p[4], p[8]) / palm;
+  const fist = open.every((o) => o < 0.9) && d(p[8], p[0]) / palm < 1.25;
+  const pinch = !fist && gap < (wasPinched ? 0.36 : 0.22);
+  const up = open.map((o) => o > 1.08), down = open.map((o) => o < 0.95);
+  let pose = "other";
+  if (fist) pose = "fist";
+  else if (pinch) pose = "pinch";
+  else if (up.every(Boolean)) pose = "palm";
+  else if (up[0] && up[1] && down[2] && down[3]) pose = "two";
+  else if (up[0] && down[1] && down[2]) pose = "point";
+  return {
+    pose, palm, gap,
+    spread: up[1] && up[2] && up[3],
+    centre: [(p[0][0] + p[5][0] + p[17][0]) / 3, (p[0][1] + p[5][1] + p[17][1]) / 3],
+    knuckle: p[5],
+    raised: p[9][1] < p[0][1],
+    angle: Math.atan2(p[9][0] - p[0][0], p[0][1] - p[9][1]),
+  };
+}
+
+const HOLD = 70; // a shape must last this long before it counts
+
+class Gestures {
+  /** `aspect` is picture width over height. `reach` is how much of the picture covers the whole screen. */
+  constructor({ aspect = 4 / 3, reach = 0.6 } = {}) { Object.assign(this, { aspect, reach }); this.reset(); }
+  reset() {
+    Object.assign(this, { awake: false, pose: "none", mode: "none", last: null, t: null, seen: 0, raw: "none", rawAt: 0, palmAt: null, trail: [], quietUntil: 0, rearm: true, played: false, zoom: null, pinched: false });
+    this.sx = new Smooth(); this.sy = new Smooth(); this.sa = new Smooth(2, 2); this.sc = new Smooth(1.5, 9);
+  }
+  /** Feed one picture's hands and the time in ms. Returns what the person meant. */
+  update(hands, t) {
+    const out = [], say = (type, more) => out.push({ type, ...more });
+    const dt = this.t === null ? 1 / 30 : Math.max(0.001, (t - this.t) / 1000);
+    this.t = t;
+    if (!hands.length) {
+      if (this.seen && t - this.seen > 120) this.leave(say); // one missed picture is not a goodbye
+      if (this.awake && t - this.seen > 900) { this.awake = false; say("sleep"); }
+      if (this.seen && t - this.seen > 900) { this.palmAt = null; this.last = null; this.pose = "none"; }
+      return out;
+    }
+    // Stay with the same hand from picture to picture.
+    const all = hands.map((p) => ({ p, c: p[5] }));
+    if (this.last) all.sort((a, b) => d(a.c, this.last) - d(b.c, this.last));
+    const h = shape(all[0].p, this.pinched);
+    this.last = h.knuckle; this.seen = t; this.pinched = h.pose === "pinch";
+
+    if (h.pose !== this.raw) { this.raw = h.pose; this.rawAt = t; }
+    const settled = t - this.rawAt >= HOLD;
+    if (!this.awake) {
+      this.pose = h.pose;
+      if (h.pose === "palm" && h.raised) { this.palmAt ??= t; if (t - this.palmAt >= 350) { this.awake = true; this.pose = "palm"; this.trail = []; this.quietUntil = t + 400; say("wake"); } } else this.palmAt = null;
+      return out;
+    }
+
+    // Two pinching hands stretch the page.
+    const other = all[1] && shape(all[1].p, !!this.zoom);
+    if (h.pose === "pinch" && other?.pose === "pinch") {
+      const gap = d(h.knuckle, other.knuckle);
+      if (!this.zoom) { this.leave(say); this.mode = "zoom"; this.zoom = gap; }
+      const steps = Math.trunc(Math.log(gap / this.zoom) / Math.log(1.12));
+      if (steps) { say("zoom", { steps }); this.zoom *= 1.12 ** steps; }
+      return out;
+    }
+    if (this.zoom) { this.zoom = null; this.mode = "wait"; }
+    if (this.mode === "wait") { if (h.pose === "pinch") return out; this.mode = "none"; }
+
+    const was = this.pose;
+    if (settled && h.pose !== was && h.pose !== "other") {
+      if (this.mode === "drag" && h.pose !== "pinch") { this.mode = "none"; say("up"); }
+      if (this.mode === "knob" && h.pose !== "pinch") this.mode = "none";
+      if (h.pose === "pinch" && this.mode === "none") {
+        // An open hand that closes finger and thumb holds a knob. A pointing one clicks.
+        if (was === "palm" && h.spread) { this.mode = "knob"; this.sa.x = null; this.from = this.sa.next(h.angle, dt); say("grip"); }
+        else { this.mode = "drag"; say("down"); }
+      }
+      if (h.pose === "fist" && was === "palm" && t - this.palmLast < 600 && t > this.quietUntil) { say("fist"); this.quietUntil = t + 500; }
+      if (h.pose === "palm") { this.trail = []; this.rearm = false; this.restAt = t; }
+      this.pose = h.pose;
+    } else if (settled && this.mode === "drag" && h.pose === "other") { this.mode = "none"; say("up"); this.pose = "point"; }
+    else if (settled && this.mode === "knob" && h.pose === "other") { this.mode = "none"; this.pose = "other"; }
+    if (h.pose === "palm") this.palmLast = t;
+
+    // The pointer follows the index knuckle, which stays still while the finger pinches.
+    const moving = this.mode === "drag" || this.pose === "point" || (this.pose === "pinch" && this.mode !== "knob");
+    if (moving) {
+      const k = this.reach, x = (h.knuckle[0] / this.aspect - 0.5) / k + 0.5, y = (h.knuckle[1] - 0.52) / k + 0.5;
+      const at = (s, v) => Math.min(1, Math.max(0, s.next(v, dt)));
+      const pos = { x: at(this.sx, x), y: at(this.sy, y) };
+      // Hold still while finger and thumb are closing, so the click lands where it was aimed.
+      const closing = this.mode !== "drag" && h.gap < 0.45 && this.pose === "point";
+      if (!closing) say("move", pos);
+    } else { this.sx.x = null; this.sy.x = null; }
+
+    if (this.pose === "two" && h.pose === "two") {
+      const y = this.sc.next(h.centre[1], dt);
+      if (this.scroll == null) this.scroll = y;
+      const steps = Math.trunc((y - this.scroll) / 0.012);
+      if (steps) { say("scroll", { steps }); this.scroll += steps * 0.012; }
+    } else { this.scroll = null; this.sc.x = null; }
+
+    // Letting go twists the hand a little, so stop turning once the fingers start to part.
+    if (this.mode === "knob" && h.gap > 0.24) this.from = null;
+    else if (this.mode === "knob") {
+      const a = this.sa.next(h.angle, dt), step = (7 * Math.PI) / 180;
+      this.from ??= a;
+      const steps = Math.trunc((a - this.from) / step);
+      if (steps) { say("volume", { steps }); this.from += steps * step; }
+    }
+
+    if (this.pose === "palm" && h.pose === "palm") {
+      this.trail.push([t, ...h.centre]);
+      while (this.trail.length && t - this.trail[0][0] > 260) this.trail.shift();
+      const [t0, x0, y0] = this.trail[0], dx = (h.centre[0] - x0) / h.palm, dy = (h.centre[1] - y0) / h.palm;
+      // After a swipe the hand has to come to rest, so the way back is not a second swipe.
+      if (!this.rearm) { if (Math.abs(dx) > 0.35) this.restAt = t; else if (t - this.restAt > 160) this.rearm = true; }
+      else if (t > this.quietUntil && t - t0 > 60 && Math.abs(dx) > 1.15 && Math.abs(dx) > 2 * Math.abs(dy)) {
+        say("swipe", { direction: dx < 0 ? "left" : "right" });
+        this.rearm = false; this.restAt = t; this.trail = [];
+      }
+    }
+    return out;
+  }
+  leave(say) {
+    if (this.mode === "drag") say("up");
+    this.mode = "none"; this.zoom = null; this.scroll = null; this.trail = []; this.pinched = false;
+    this.sx.x = null; this.sy.x = null;
+  }
+}
+
+/** What each intention does on the computer, by what the person is doing. */
+const layouts = {
+  desktop: { label: "Desktop", left: ["next-desktop", "Next desktop"], right: ["last-desktop", "Previous desktop"], fist: ["play", "Play or pause"] },
+  music: { label: "Music", left: ["next-track", "Next track"], right: ["last-track", "Previous track"], fist: ["play", "Play or pause"] },
+  slides: { label: "Slides", left: ["right", "Next slide"], right: ["left", "Previous slide"], fist: ["black", "Black screen"] },
+};
+/** The command line sent to the Windows half, or null when nothing should happen. */
+function command(e, layout) {
+  const l = layouts[layout];
+  switch (e.type) {
+    case "move": return `move ${e.x.toFixed(5)} ${e.y.toFixed(5)}`;
+    case "down": case "up": return e.type;
+    case "sleep": return "up";
+    case "scroll": return `scroll ${Math.max(-20, Math.min(20, e.steps)) * 40}`;
+    case "zoom": return `zoom ${Math.max(-5, Math.min(5, e.steps))}`;
+    case "volume": return `volume ${Math.max(-10, Math.min(10, e.steps))}`;
+    case "swipe": return `key ${l[e.direction][0]}`;
+    case "fist": return `key ${l.fist[0]}`;
+    default: return null;
+  }
+}
+
+return { Smooth, shape, Gestures, layouts, command };
+})();
+
+lib.performer = (() => {
+// A scripted pair of hands, for practice without a camera and for the tests.
+const { poses } = lib.poses;
+
+const mix = (a, b, k) => a.map((p, i) => p.map((v, j) => v + (b[i][j] - v) * k));
+const ease = (k) => k * k * (3 - 2 * k);
+
+/** Bring thumb and index tips together, leaving the other fingers alone. */
+function pinched(from) {
+  const p = from.map((q) => [...q]), m = [(p[4][0] + p[6][0]) / 2, (p[4][1] + p[6][1]) / 2 - 0.12, 0];
+  p[8] = [m[0] + 0.03, m[1], p[8][2]]; p[4] = [m[0] - 0.03, m[1], p[4][2]];
+  p[7] = [(p[6][0] + m[0]) / 2 + 0.06, (p[6][1] + m[1]) / 2 - 0.1, p[7][2]]; p[3] = [(p[2][0] + m[0]) / 2 - 0.06, (p[2][1] + m[1]) / 2, p[3][2]];
+  return p;
+}
+const shapes = { ...poses, click: pinched(poses.point), knob: pinched(poses.palm) };
+
+/** Put a hand shape into the picture. x and y are where the middle knuckle goes. */
+function place(p, { x, y, size = 0.24, tilt = 0 }) {
+  const c = Math.cos(tilt), s = Math.sin(tilt);
+  // Turn about the middle knuckle's base so a twist does not also travel.
+  return p.map(([a, b, z]) => { const u = a - p[9][0], v = b - p[9][1]; return [x + (u * c - v * s) * size, y + (u * s + v * c) * size, (z ?? 0) * size]; });
+}
+
+// Each step: what to call it, the shape, where the hand ends up, and how long it takes in ms.
+const A = 4 / 3, mid = A / 2;
+const routine = [
+  { shape: "palm", x: mid, y: 0.5, ms: 1300 },
+  { shape: "point", x: mid - 0.2, y: 0.45, ms: 700 }, { shape: "point", x: mid + 0.18, y: 0.38, ms: 900 }, { shape: "point", x: mid + 0.18, y: 0.38, ms: 250 },
+  { shape: "click", x: mid + 0.18, y: 0.38, ms: 260 }, { shape: "click", x: mid - 0.12, y: 0.45, ms: 1000 }, { shape: "point", x: mid - 0.12, y: 0.45, ms: 400 },
+  { shape: "two", x: mid, y: 0.45, ms: 700 }, { shape: "two", x: mid, y: 0.65, ms: 800 }, { shape: "two", x: mid, y: 0.45, ms: 800 },
+  { shape: "palm", x: mid, y: 0.52, ms: 600 }, { shape: "knob", x: mid, y: 0.52, ms: 350 }, { shape: "knob", x: mid, y: 0.52, tilt: 0.75, ms: 1000 }, { shape: "knob", x: mid, y: 0.52, tilt: -0.5, ms: 1300 }, { shape: "palm", x: mid, y: 0.52, ms: 500 },
+  { shape: "palm", x: mid + 0.34, y: 0.5, ms: 1000 }, { shape: "palm", x: mid + 0.34, y: 0.5, ms: 500 }, { shape: "palm", x: mid - 0.36, y: 0.5, ms: 320 }, { shape: "palm", x: mid - 0.36, y: 0.5, ms: 700 },
+  { shape: "palm", x: mid, y: 0.52, ms: 1100 }, { shape: "palm", x: mid, y: 0.52, ms: 500 }, { shape: "fist", x: mid, y: 0.52, ms: 260 }, { shape: "fist", x: mid, y: 0.52, ms: 800 },
+];
+
+/** Hands at a moment of a routine. Loops. */
+function perform(t, steps = routine) {
+  const total = steps.reduce((s, r) => s + r.ms, 0);
+  let u = t % total, i = 0;
+  while (u >= steps[i].ms) u -= steps[i++].ms;
+  const to = steps[i], from = steps[(i + steps.length - 1) % steps.length], k = ease(u / to.ms);
+  // Fingers change shape early in a move, and with a little life in them when still.
+  const s = ease(Math.min(1, u / Math.min(to.ms, 260))), lerp = (n, z = 0) => (from[n] ?? z) + ((to[n] ?? z) - (from[n] ?? z)) * k;
+  return [place(mix(shapes[from.shape], shapes[to.shape], s), { x: lerp("x") + Math.sin(t / 700) * 0.002, y: lerp("y") + Math.cos(t / 900) * 0.002, size: 0.23, tilt: lerp("tilt") })];
+}
+
+return { shapes, place, routine, perform };
+})();
+
+lib.relief = (() => {
+// Draws the scene as engraved lines. A hand lifts the lines like land under a cloth.
+
+const BONES = [[0, 1, .2], [1, 2, .17], [2, 3, .125], [3, 4, .105], [0, 5, .24], [0, 9, .26], [0, 13, .26], [0, 17, .24], [5, 9, .2], [9, 13, .2], [13, 17, .19], [5, 6, .13], [6, 7, .115], [7, 8, .1], [9, 10, .135], [10, 11, .12], [11, 12, .1], [13, 14, .13], [14, 15, .115], [15, 16, .098], [17, 18, .115], [18, 19, .1], [19, 20, .088]];
+
+class Relief {
+  constructor(canvas) { this.canvas = canvas; this.c = canvas.getContext("2d"); this.waves = []; this.turn = null; this.lift = 0; }
+  /** A mark that travels through the lines. kind is "ring", "left", "right" or "drop". */
+  wave(kind, x, y, t) { this.waves.push({ kind, x, y, t }); if (this.waves.length > 6) this.waves.shift(); }
+  draw(t, hands, { pointer, held, level, still, box = [0, 0, 1, 1] } = {}) {
+    const { canvas, c } = this, ratio = Math.min(2, devicePixelRatio || 1), W = canvas.clientWidth, H = canvas.clientHeight;
+    if (!W || !H) return;
+    if (canvas.width !== Math.round(W * ratio) || canvas.height !== Math.round(H * ratio)) { canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio); }
+    c.setTransform(ratio, 0, 0, ratio, 0, 0);
+    c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
+    // Hands live in a box of the canvas, so words can sit beside them.
+    const bx = box[0] * W, by = box[1] * H, bw = box[2] * W, bh = box[3] * H, scale = Math.min(bw / (4 / 3), bh), ox = bx + (bw - scale * 4 / 3) / 2, oy = by + (bh - scale) / 2;
+    const toX = (x) => ox + x * scale, toY = (y) => oy + y * scale;
+    this.lift += ((hands.length ? 1 : 0) - this.lift) * 0.12;
+    if (hands.length) this.hands = hands;
+    const parts = [];
+    for (const h of this.hands ?? []) {
+      const palm = Math.hypot(h[0][0] - h[9][0], h[0][1] - h[9][1]) * scale;
+      for (const [a, b, r] of BONES) {
+        const x1 = toX(h[a][0]), y1 = toY(h[a][1]), x2 = toX(h[b][0]), y2 = toY(h[b][1]), R = r * palm * 1.25;
+        parts.push({ x1, y1, dx: x2 - x1, dy: y2 - y1, l: (x2 - x1) ** 2 + (y2 - y1) ** 2 || 1, R, top: Math.min(y1, y2) - R, end: Math.max(y1, y2) + R, left: Math.min(x1, x2) - R, right: Math.max(x1, x2) + R, tall: R * 1.05 });
+      }
+    }
+    this.waves = this.waves.filter((w) => t - w.t < 1100);
+    const gap = Math.max(5.5, H / 120), step = Math.max(3, W / 360), cols = Math.ceil(W / step) + 1, slow = still ? 0 : t / 5200;
+    for (let y = gap; y < H + 60; y += gap) {
+      const near = parts.filter((p) => p.top < y && p.end > y), hi = new Float32Array(cols);
+      const path = new Path2D();
+      for (let i = 0; i < cols; i++) {
+        const x = i * step;
+        let h = (Math.sin(x / 210 + slow + y / 95) + Math.sin(x / 83 - slow * 1.7 + y / 140)) * 2.6;
+        let up = 0;
+        for (const p of near) {
+          if (x < p.left || x > p.right) continue;
+          const k = Math.max(0, Math.min(1, ((x - p.x1) * p.dx + (y - p.y1) * p.dy) / p.l)), q = ((x - p.x1 - k * p.dx) ** 2 + (y - p.y1 - k * p.dy) ** 2) / (p.R * p.R);
+          if (q < 1) up = Math.max(up, p.tall * (1 - q) ** 0.62);
+        }
+        up *= this.lift;
+        for (const w of this.waves) {
+          const a = (t - w.t) / 1100, fade = (1 - a) ** 2;
+          if (w.kind === "left" || w.kind === "right") { const at = (w.kind === "left" ? 1 - a * 1.35 : a * 1.35) * W, u = (x - at) / (W * 0.07); h += 34 * fade * Math.exp(-u * u); }
+          else { const u = (Math.hypot(x - toX(w.x), (y - toY(w.y)) * 1.15) - a * (w.kind === "drop" ? 520 : 240)) / 20; h += (w.kind === "drop" ? 26 : 13) * fade * Math.exp(-u * u); }
+        }
+        hi[i] = up; const yy = y - h - up;
+        if (i) path.lineTo(x, yy); else path.moveTo(x, yy);
+      }
+      // Each line hides what is behind it.
+      const fill = new Path2D(path); fill.lineTo(W + 9, y + 60); fill.lineTo(-9, y + 60); fill.closePath();
+      c.fillStyle = "#000"; c.fill(fill);
+      c.lineWidth = 1; c.strokeStyle = "#45494f"; c.stroke(path);
+      if (near.length && this.lift > 0.02) {
+        // Bright where the land is high.
+        c.beginPath(); let on = false;
+        for (let i = 0; i < cols; i++) {
+          if (hi[i] > 1.5) { const x = i * step; let h = (Math.sin(x / 210 + slow + y / 95) + Math.sin(x / 83 - slow * 1.7 + y / 140)) * 2.6 + hi[i]; if (on) c.lineTo(x, y - h); else c.moveTo(x, y - h); on = true; } else on = false;
+        }
+        c.globalAlpha = this.lift; c.strokeStyle = "#fff"; c.lineWidth = 1.35; c.stroke(); c.globalAlpha = 1;
+      }
+    }
+    if (pointer) {
+      const x = pointer.x * W, y = pointer.y * H;
+      c.beginPath(); c.arc(x, y, held ? 7 : 13, 0, 7); c.fillStyle = "#000"; c.fill(); c.lineWidth = 3; c.strokeStyle = "#fff"; c.stroke();
+      if (held) { c.fillStyle = "#fff"; c.fill(); }
+    }
+    if (level != null && hands.length) {
+      const h = hands[0], x = toX((h[9][0] + h[0][0]) / 2), y = toY((h[9][1] + h[0][1]) / 2), r = Math.hypot(h[0][0] - h[9][0], h[0][1] - h[9][1]) * scale * 1.75;
+      const a = Math.PI * 0.75, full = Math.PI * 1.5;
+      for (let i = 0; i <= 50; i++) { const on = i / 50 <= level, q = a + full * (i / 50), l = on ? 20 : 11; c.beginPath(); c.moveTo(x + Math.cos(q) * r, y + Math.sin(q) * r); c.lineTo(x + Math.cos(q) * (r + l), y + Math.sin(q) * (r + l)); c.lineWidth = on ? 3.5 : 2; c.strokeStyle = on ? "#fff" : "#70757d"; c.stroke(); }
+    }
+  }
+}
+
+return { Relief };
+})();
+
+lib.link = (() => {
+// Talks to the Windows half. Keeps one request going at a time, so commands stay
+// in order, and drops pointer moves that are already out of date.
+class Link {
+  constructor(token) { this.token = token; this.queue = []; this.busy = false; this.on = false; this.lost = null; this.mouse = null; this.held = false; this.sent = 0; }
+  async open() { if (!/^[0-9a-f]{48}$/.test(this.token)) return false; try { await this.post(""); this.on = true; } catch { this.on = false; } return this.on; }
+  async post(body) {
+    const r = await fetch("/do", { method: "POST", headers: { "X-Sleight": this.token }, body });
+    if (!r.ok) throw new Error(`The Windows half refused a command (${r.status})`);
+    return r.text();
+  }
+  send(line) {
+    if (!this.on || !line) return;
+    if (line === "down") this.held = true; if (line === "up") this.held = false;
+    if (line.startsWith("move") && this.queue.at(-1)?.startsWith("move")) this.queue.pop();
+    this.queue.push(line);
+    if (this.queue.length > 60) this.queue.splice(0, this.queue.length - 60);
+    this.flush();
+  }
+  /** Keep saying hello while a button is held, or the Windows half lets go. */
+  beat(now) { if (this.on && this.held && !this.busy && now - this.sent > 200) { this.sent = now; this.queue.push(""); this.flush(); } }
+  async flush() {
+    if (this.busy) return;
+    this.busy = true;
+    try {
+      while (this.queue.length && this.on) {
+        const now = this.queue.splice(0, 24).join("\n"); this.sent = performance.now();
+        const answer = await this.post(now);
+        if (answer === "mouse") this.mouse?.();
+      }
+    } catch (e) { this.on = false; this.queue = []; this.lost?.(e); }
+    this.busy = false;
+  }
+}
+
+return { Link };
+})();
+
+lib.app = (() => {
+const { command, Gestures, layouts } = lib.gestures;
+const { Link } = lib.link;
+const { perform } = lib.performer;
+const { Relief } = lib.relief;
+
+const $ = (id) => document.getElementById(id), preview = !!document.documentElement.dataset.preview;
+const relief = new Relief($("scene")), link = new Link(location.hash.slice(1));
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let layout = "desktop"; try { const l = localStorage.getItem("sleight-layout"); if (Object.hasOwn(layouts, l)) layout = l; } catch {}
+let gestures = new Gestures(), live = false, hands = [], pointer = null, held = false, level = null, volume = 0.45, tracker = null, stream = null, ticker = null, pip = null, sayUntil = 0, run = 0;
+
+const moves = [
+  ["wake", "Open hand", () => "Hold it up to begin"], ["move", "Point", () => "Move the pointer"], ["down", "Pinch", () => "Click, or hold to drag"],
+  ["scroll", "Two fingers", () => "Move up or down to scroll"], ["volume", "Turn a knob", () => "Open hand, pinch, twist: volume"],
+  ["swipe", "Swipe", () => `${layouts[layout].left[1]}, or back`], ["fist", "Close your fist", () => layouts[layout].fist[1]], ["zoom", "Pinch with both", () => "Pull apart to zoom"],
+];
+const done = new Set();
+function list() { $("moves").innerHTML = moves.map(([k, a, b]) => `<li${done.has(k) ? ' class="done"' : ""}><span><b>${a}</b>${b()}</span></li>`).join(""); for (const b of $("layout").children) b.setAttribute("aria-pressed", String(b.dataset.l === layout)); }
+$("layout").innerHTML = Object.entries(layouts).map(([k, l]) => `<button data-l="${k}">${l.label}</button>`).join("");
+$("layout").onclick = (e) => { if (e.target.dataset.l) { layout = e.target.dataset.l; try { localStorage.setItem("sleight-layout", layout); } catch {} list(); } };
+
+function say(text, t, ms = 1100) { $("said").textContent = text; sayUntil = t + ms; }
+function meant(e, t) {
+  const at = hands[0]?.[5] ?? [2 / 3, 0.5], first = !done.has(e.type);
+  done.add(e.type); if (first) list();
+  switch (e.type) {
+    case "move": pointer = e; break;
+    case "wake": say("Hello", t); relief.wave("ring", at[0], at[1], t); break;
+    case "sleep": pointer = null; held = false; level = null; say("Resting", t, 1600); break;
+    case "down": held = true; relief.wave("ring", at[0], at[1], t); say("Click", t); break;
+    case "up": held = false; break;
+    case "scroll": say(e.steps > 0 ? "Scroll up" : "Scroll down", t, 400); break;
+    case "grip": level = volume; say("Volume", t, 900); break;
+    case "volume": volume = Math.min(1, Math.max(0, volume + e.steps * 0.02)); level = volume; say(e.steps > 0 ? "Louder" : "Quieter", t, 500); break;
+    case "zoom": say(e.steps > 0 ? "Zoom in" : "Zoom out", t, 500); break;
+    case "swipe": relief.wave(e.direction, 0, 0, t); say(layouts[layout][e.direction][1], t); break;
+    case "fist": relief.wave("drop", at[0], at[1], t); say(layouts[layout].fist[1], t); break;
+  }
+  if (live && $("control").getAttribute("aria-pressed") === "true") link.send(command(e, layout));
+}
+function feed(now, t) {
+  hands = now;
+  for (const e of gestures.update(now, t)) meant(e, t);
+  if (gestures.mode !== "knob") level = null;
+  if (!held && gestures.pose !== "point" && gestures.pose !== "pinch") pointer = null;
+}
+function status() {
+  $("state").textContent = !live ? (preview ? "Demonstration" : link.on ? "Ready to control this PC" : "Practice only") : !gestures.awake ? "Hold up an open hand" : link.on ? ($("control").getAttribute("aria-pressed") === "true" ? "Controlling this PC" : "Practising, PC control is off") : "Practice only";
+}
+
+// ---- drawing ----
+const wide = () => innerWidth > 760;
+let shown = 0;
+function frame(t) {
+  (pip ?? window).requestAnimationFrame(frame);
+  if (!live) feed(perform(still ? 400 : t + 700), t);
+  if (t > sayUntil && $("said").textContent) $("said").textContent = "";
+  relief.draw(t, hands, { pointer: live ? pointer : null, held, level, still, box: pip ? [0, 0, 1, 1] : live ? (wide() ? [0, -0.06, 0.8, 1.14] : [0, 0.1, 1, 0.86]) : wide() ? [0.16, -0.12, 0.8, 1.24] : [-0.12, 0.02, 1.24, 0.98] });
+  if (t - shown > 200) { shown = t; status(); }
+}
+
+// ---- camera ----
+async function load() {
+  if (tracker) return tracker;
+  const { FilesetResolver, HandLandmarker } = await import("./tracker/vision_bundle.js");
+  const files = await FilesetResolver.forVisionTasks("./tracker/wasm");
+  const make = (delegate) => HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: "./tracker/hand_landmarker.task", delegate }, numHands: 2, runningMode: "VIDEO", minHandDetectionConfidence: 0.6, minTrackingConfidence: 0.55 });
+  // Use the graphics card, unless it turns out slower than the processor on a blank picture.
+  const blank = new OffscreenCanvas(640, 480); blank.getContext("2d").fillRect(0, 0, 640, 480);
+  const time = (m) => { let at; for (let i = 0; i < 4; i++) { if (i === 1) at = performance.now(); m.detectForVideo(blank, i + 1); } return performance.now() - at; };
+  let fast = null, speed = Infinity;
+  for (const how of ["GPU", "CPU"]) {
+    try { const m = await make(how), ms = time(m); if (ms < speed) { fast?.close(); fast = m; speed = ms; } else m.close(); } catch { /* not available here */ }
+    if (speed < 60) break;
+  }
+  if (!fast) throw new Error("Hand tracking could not start on this computer.");
+  return (tracker = fast);
+}
+async function start(deviceId) {
+  const me = ++run, v = $("video");
+  $("err").textContent = ""; $("start").disabled = true; $("start").textContent = "Starting";
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error("This browser cannot use a camera here. Open sleight from its own window.");
+    stream?.getTracks().forEach((s) => s.stop());
+    stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 60 }, ...(deviceId ? { deviceId: { exact: deviceId } } : {}) } });
+    const track = stream.getVideoTracks()[0];
+    track.onended = () => { if (me === run) { stop(); $("err").textContent = "The camera was unplugged or taken by another app."; } };
+    v.srcObject = stream; await v.play();
+    const t = await load();
+    if (me !== run) return;
+    gestures = new Gestures({ aspect: v.videoWidth / v.videoHeight }); done.clear(); hands = []; pointer = null; held = false; live = true; $("said").textContent = "";
+    document.body.classList.add("live"); $("intro").hidden = true; $("tools").hidden = false; $("control").hidden = !link.on; $("float").hidden = !("documentPictureInPicture" in window); list();
+    const cams = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+    $("camera").hidden = cams.length < 2; $("camera").replaceChildren(...cams.map((d, i) => new Option(d.label || `Camera ${i + 1}`, d.deviceId, false, d.deviceId === track.getSettings().deviceId)));
+    // A worker keeps time, because browsers slow a page's own timers once other windows cover it.
+    ticker?.terminate(); ticker = new Worker(URL.createObjectURL(new Blob(["onmessage=()=>setTimeout(()=>postMessage(0),6)"], { type: "text/javascript" })));
+    let seen = -1, lastAt = 0;
+    // The worker waits for an answer each time, so a slow computer never builds up a backlog.
+    ticker.onmessage = () => { try { look(); } finally { ticker?.postMessage(0); } };
+    ticker.postMessage(0);
+    const look = () => {
+      const now = performance.now(); link.beat(now);
+      if (!live || v.currentTime === seen || v.readyState < 2 || now <= lastAt) return;
+      seen = v.currentTime; lastAt = now;
+      const a = v.videoWidth / v.videoHeight;
+      feed(t.detectForVideo(v, now).landmarks.map((h) => h.map((p) => [(1 - p.x) * a, p.y, p.z])), now);
+    };
+  } catch (e) {
+    if (me === run) { stop(); $("err").textContent = e.name === "NotAllowedError" ? "Camera access is blocked. Allow it from the camera icon in the address bar or Windows privacy settings, then try again." : e.name === "NotFoundError" ? "No camera was found. Plug one in and try again." : e.name === "NotReadableError" ? "Another app is using the camera. Close it and try again." : e.message; }
+  }
+  $("start").disabled = false; $("start").textContent = "Start the camera";
+}
+function stop() {
+  run++; if (held) link.send("up");
+  ticker?.terminate(); ticker = null; stream?.getTracks().forEach((s) => { s.onended = null; s.stop(); }); stream = null; $("video").srcObject = null; pip?.close();
+  live = false; gestures = new Gestures(); pointer = null; held = false; level = null; hands = []; done.clear(); list();
+  document.body.classList.remove("live"); $("intro").hidden = false; $("tools").hidden = true;
+}
+$("start").onclick = () => start();
+$("stop").onclick = stop;
+$("camera").onchange = () => start($("camera").value);
+$("control").onclick = () => { const on = $("control").getAttribute("aria-pressed") !== "true"; if (!on) link.send("up"); $("control").setAttribute("aria-pressed", String(on)); };
+$("float").onclick = async () => {
+  if (pip) return pip.close();
+  try {
+    const w = await documentPictureInPicture.requestWindow({ width: 360, height: 280 }), c = $("scene");
+    w.document.body.style.cssText = "margin:0;background:#000;overflow:hidden"; c.style.cssText = "width:100vw;height:100vh;display:block"; w.document.body.append(c); pip = w; $("float").textContent = "Back to the window";
+    w.addEventListener("pagehide", () => { pip = null; c.style.cssText = ""; document.body.prepend(c); $("float").textContent = "Float on top"; requestAnimationFrame(frame); });
+  } catch { /* the browser refused: nothing changes */ }
+};
+link.mouse = () => say("Your mouse has it", performance.now(), 500);
+link.lost = () => { $("control").hidden = true; say("PC control stopped", performance.now(), 4000); };
+addEventListener("pagehide", stop);
+
+if (preview) { $("start").hidden = true; $("promise").textContent = "This is a demonstration. The camera works in the version you run on your PC."; }
+list(); status(); link.open().then(status); requestAnimationFrame(frame);
+
+return {  };
+})();
+</script>
+</body>
+</html>

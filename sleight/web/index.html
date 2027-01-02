@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleight</title>
+<meta name="claude:search" content="Sleight turns your hands into the mouse for a Windows PC, using only a webcam. This page shows a hand drawn as raised engraved lines in black and silver, performing each gesture: pointing, pinching to click and drag, scrolling, turning a volume knob, swiping and closing a fist.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="A hand drawn in raised silver lines"></canvas>
+<main>
+  <header><b>sleight</b><span id="state" role="status"></span></header>
+  <div id="intro">
+    <h1>Your hands are the mouse</h1>
+    <p id="lead">Point to move. Pinch to click. All you need is a webcam.</p>
+    <div class="row"><button id="start" class="go">Start the camera</button></div>
+    <p class="small" id="promise">The picture never leaves this computer and is never saved.</p>
+    <p class="err" id="err" role="alert"></p>
+  </div>
+  <div id="said" aria-live="off"></div>
+  <ol id="moves"></ol>
+  <footer>
+    <div class="seg" id="layout" role="group" aria-label="What your hands control"></div>
+    <div class="seg" id="tools" hidden>
+      <button id="control" hidden aria-pressed="true">Control this PC</button>
+      <select id="camera" aria-label="Camera" hidden></select>
+      <button id="float" hidden>Float on top</button>
+      <button id="stop">Stop the camera</button>
+    </div>
+  </footer>
+</main>
+<video id="video" playsinline muted></video>
+<script type="module" src="app.js"></script>
+</body>
+</html>
