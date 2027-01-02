@@ -28,6 +28,8 @@ jobs:
         run: .\homecoder\setup.ps1 -Yes
       - name: The model exists and keeps its instructions
         run: |
+          # The path a newly opened window gets.
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
           $m = ollama show homecoder --modelfile | Out-String
           if ($m -notmatch 'You are homecoder' -or $m -notmatch 'num_ctx') { $m; exit 1 }
       - name: Running setup again works

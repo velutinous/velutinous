@@ -100,6 +100,8 @@ function Invoke-Setup {
     if ($pick.GB) { Write-Host "Size:    up to $($pick.GB) GB to download once." }
     if ($Plan) { Write-Host "`n$modelfile"; return }
 
+    # A window opened before Ollama was installed does not have it on the path.
+    $env:Path += ";$env:LOCALAPPDATA\Programs\Ollama"
     $haveOllama = [bool](Get-Command ollama -ErrorAction SilentlyContinue)
     $need = $pick.GB + 2
     if (-not $haveOllama) { $need += 4 }
@@ -108,8 +110,7 @@ function Invoke-Setup {
     if (-not $haveOllama) {
         Confirm-Step 'Ollama, the free program that runs the model, is not installed. Install it from ollama.com?'
         Invoke-Expression (Invoke-RestMethod 'https://ollama.com/install.ps1')
-        $env:Path += ";$env:LOCALAPPDATA\Programs\Ollama"
-        if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) { throw 'Ollama was installed but is not on the path yet. Restart the PC and run this again.' }
+        if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) { throw 'Ollama was installed but was not found where it normally goes. Restart the PC and run this again.' }
         $null = Wait-Server 20
     }
     if (-not (Test-Server)) {
@@ -130,7 +131,7 @@ function Invoke-Setup {
     Write-Host "`n$($t.Text)`n"
     Write-Host "Speed: $($t.Speed) tokens a second, with $($t.GpuPercent)% of the model on the graphics card."
     if ($t.Speed -lt 5) { Write-Host 'That is slow. For a faster, weaker model, run: .\setup.cmd -Model qwen3.5:2b' }
-    Write-Host "`nReady. Chat with it any time, online or offline:  ollama run $Name"
+    Write-Host "`nReady. To chat, online or offline, open a new PowerShell window and type:  ollama run $Name"
 }
 
 # Dot-sourcing (the tests do this) loads the functions and runs nothing.
